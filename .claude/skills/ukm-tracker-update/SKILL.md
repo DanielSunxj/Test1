@@ -33,11 +33,11 @@ description: |
 ### 日期格式
 
 使用标准日期格式 `YYYY-MM-DD`：
-- `2025-06-30` = 2025年6月30日
-- `2025-07-30` = 2025年7月30日
-- `2025-09-30` = 2025年9月30日
-- `2025-12-30` = 2025年12月30日
-- `2026-03-30` = 2026年3月30日
+- `2026-06-30` = 2026年6月30日
+- `2026-07-30` = 2026年7月30日
+- `2026-10-12` = 2026年10月12日
+- `2027-01-15` = 2027年1月15日
+- `2027-03-30` = 2027年3月30日
 
 ### 类型标记
 
@@ -68,15 +68,24 @@ description: |
 ```markdown
 ## SSOT
 
-- [里程碑][Go live] 2025-06-30: modularpd+支持消费 (Jinrui)
-- [里程碑][MVP Solution Finish] 2025-07-30: MBG 90%完成 (Theo+Jiayuan)
-- [时间段] 2025-07-30-2025-09-30: ukm chatbot (Jiayuan) [进行中]
-- [里程碑] 2025-09-30: 支持lupe+pc (Daniel)
+- [里程碑][Go live] 2026-06-30: modularpd+支持消费 (Jinrui)
+- [里程碑][MVP Solution Finish] 2026-07-30: MBG 90%完成 (Theo+Jiayuan)
+- [里程碑][MVP Design] 2026-07-30: ukm chatbot (Jiayuan)
+- [里程碑][SIT Start] 2026-10-12: 支持lupe+pc (Daniel)
+- [里程碑][UAT Start] 2026-10-12: KMP迁移（alex需求）
+- [里程碑][Go live] 2026-10-12: contributor运营 (Alex)
+- [里程碑][Req. Signoff] 2027-01-15: isg
+- [里程碑][Spec. Sign Off] 2027-01-15: Governence (Cary)
+- [里程碑][Go live] 2027-01-15: ESS sunset (Alex,GL)
+- [里程碑][Go live] 2027-03-30: AI Editor (Jiayuan)
 
 ## Knowledge Agent
 
-- [里程碑] 2025-06-30: lite支持superagent (GL)
-- [时间段] 2025-09-30-2025-12-30: Ontology based KA (Alex)
+- [里程碑][Go live] 2026-06-30: lite支持superagent (GL)
+- [里程碑][SIT Start] 2026-10-12: Ontology based KA
+- [里程碑][UAT Start] 2026-10-12: KAAS 支持 多种下游应用
+    - Super Agent (GL)
+    - PD Guide (Summer)
 ```
 
 ## 转换流程
@@ -117,7 +126,8 @@ description: |
 - 颜色含义
 
 ### 时间轴
-- 月份标签使用 YYYY-MM 格式（如 2025-06、2025-07）
+- 时间轴范围：2026-05 至 2027-03（11个月）
+- 月份标签使用 YYYY-MM 格式（如 2026-05、2026-06）
 - 今日标记线使用 `position: absolute` 贯穿整个甘特图
 - 今日标签显示 "今天 YYYY-MM-DD" 格式
 
@@ -149,7 +159,7 @@ grid-template-columns: 240px 1fr 60px;
 ```html
 <div class="gantt-wrapper" style="position: relative;">
     <div class="gantt-today-line" style="left: 264px; position: absolute; top: 0; bottom: 0;"></div>
-    <div class="gantt-today-label" style="left: 264px;">今天 2025-05-29</div>
+    <div class="gantt-today-label" style="left: 264px;">今天 2026-05-29</div>
     <!-- 其他内容 -->
 </div>
 ```
