@@ -2,28 +2,28 @@
 
 ## SSOT
 
-### modularpd+支持消费 (Jinrui)
+### modular PD support downstream (Jinrui)
 - [里程碑][Go live] 2026-06-30: Go live
 
-### MBG 90%完成 (Theo+Jiayuan)
+### 90% of MBG Onboarding (Theo+Jiayuan)
 - [里程碑][Go live] 2026-07-30: Go live
 
 ### ukm chatbot (Jiayuan)
 - [里程碑][Go live] 2026-07-30: Go live
 
-### 支持lupe+pc (Daniel)
+### KMP Migration: Feature & Knowledge (David)
 - [里程碑][Go live] 2026-10-12: Go live
 
-### KMP迁移（alex需求）
+### KMP Migration - Ops Feature（alex）
 - [里程碑][Go live] 2026-10-12: Go live
 
 ### contributor运营 (Alex)
 - [里程碑][Go live] 2026-10-12: Go live
 
-### isg
+### isg onboarding (Cary)
 - [里程碑][Go live] 2027-01-15: Go live
 
-### Governence (Cary)
+### ISG Knowledge Governence (Cary)
 - [里程碑][Go live] 2027-01-15: Go live
 
 ### ESS sunset (Alex,GL)
@@ -42,17 +42,20 @@
 
 ## Knowledge Agent
 
-### lite支持superagent (GL)
+### Lite Knowledge Agent Support superagent (GL)
 - [里程碑][Go live] 2026-06-30: Go live
 
-### hotips;PD (Jinrui)
+### Knowledge Quality: hotips;PD (Jinrui)
 - [里程碑][Go live] 2026-06-30: Go live
 
-### LENA;How to UKM消费 (Huanan)
+### Knowledge Quality: How to (Huanan)
 - [里程碑][Go live] 2026-06-30: Go live
 
-### HCS Update by Q (Summer)
+### HCS Upgrade by Q (Summer)
 - [里程碑][Go live] 2026-06-30: Go live
+- [里程碑][Go live] 2026-09-30: Go live
+- [里程碑][Go live] 2026-12-30: Go live
+- [里程碑][Go live] 2027-03-30: Go live
 
 ### Knowledge Intent Taxonomy Build up (Guanglun & Haodong)
 - [里程碑][Go live] 2026-06-30: Go live
