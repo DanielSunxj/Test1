@@ -21,9 +21,6 @@ MILESTONE_ICONS = {
     'UAT': '✅',
 }
 
-# English display names for legend
-MILESTONE_DISPLAY_NAMES = {}
-
 # Legend display order (follows project flow)
 LEGEND_ORDER = ['Req. lock', 'Req. Spec Sign off', 'MVP Design', 'MVP Finish', 'SIT', 'UAT', 'Go live']
 
@@ -140,10 +137,9 @@ def build_html_data(categories):
     # 图例：显示所有已定义的类型，按流程顺序
     legend_items = []
     for ms_type in LEGEND_ORDER:
-        display_name = MILESTONE_DISPLAY_NAMES.get(ms_type, ms_type)
         legend_items.append({
             'icon': MILESTONE_ICONS[ms_type],
-            'type': display_name
+            'type': ms_type
         })
 
     return {
