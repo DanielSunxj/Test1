@@ -24,6 +24,9 @@ MILESTONE_ICONS = {
 # English display names for legend
 MILESTONE_DISPLAY_NAMES = {}
 
+# Legend display order (follows project flow)
+LEGEND_ORDER = ['Req. lock', 'Req. Spec Sign off', 'MVP Design', 'MVP Finish', 'SIT', 'UAT', 'Go live']
+
 def parse_markdown(filepath):
     """解析 key milestone.md，返回结构化数据"""
     categories = []
@@ -88,8 +91,6 @@ def build_html_data(categories):
     today = datetime.now()
     total_projects = 0
     all_dates = []
-    milestone_types_used = set()
-
     html_categories = []
     for cat in categories:
         html_projects = []
@@ -105,7 +106,6 @@ def build_html_data(categories):
                     'type': ms['type'],
                     'title': ms['title']
                 })
-                milestone_types_used.add(ms['type'])
                 try:
                     all_dates.append(datetime.strptime(ms['date'], '%Y-%m-%d'))
                 except ValueError:
@@ -137,17 +137,14 @@ def build_html_data(categories):
         'time_span': '~11 months'
     }
 
-    # 图例：显示所有已知类型（包括TBD日期的类型）
+    # 图例：显示所有已定义的类型，按流程顺序
     legend_items = []
-    seen_display_names = set()
-    for ms_type, icon in MILESTONE_ICONS.items():
+    for ms_type in LEGEND_ORDER:
         display_name = MILESTONE_DISPLAY_NAMES.get(ms_type, ms_type)
-        if display_name not in seen_display_names:
-            legend_items.append({
-                'icon': icon,
-                'type': display_name
-            })
-            seen_display_names.add(display_name)
+        legend_items.append({
+            'icon': MILESTONE_ICONS[ms_type],
+            'type': display_name
+        })
 
     return {
         'categories': html_categories,
