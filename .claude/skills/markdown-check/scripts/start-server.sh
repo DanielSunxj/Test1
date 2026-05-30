@@ -83,12 +83,14 @@ else
   SESSION_DIR="/tmp/brainstorm-${SESSION_ID}"
 fi
 
+# Create fresh session directory with content and state peers
+mkdir -p "${SESSION_DIR}/content" "${SESSION_DIR}/state"
+
+# Make SESSION_DIR absolute so relative paths survive cd "$SCRIPT_DIR"
+SESSION_DIR="$(cd "${SESSION_DIR}" && pwd)"
 STATE_DIR="${SESSION_DIR}/state"
 PID_FILE="${STATE_DIR}/server.pid"
 LOG_FILE="${STATE_DIR}/server.log"
-
-# Create fresh session directory with content and state peers
-mkdir -p "${SESSION_DIR}/content" "$STATE_DIR"
 
 # Kill any existing server
 if [[ -f "$PID_FILE" ]]; then

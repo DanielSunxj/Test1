@@ -1,29 +1,41 @@
 #!/usr/bin/env bash
 # Render milestone form HTML from JSON data
-# Usage: render-milestone.sh <screen_dir> <json_data>
+# Usage: render-milestone.sh <screen_dir> [--batch] <json_data>
 #
-# JSON format:
-# {
-#   "project": "Project Name (Owner)",
-#   "existing": [{"type":"Go live","date":"2026-10-12","icon":"🚀"}],
-#   "milestones": [{"type":"MVP Finish","icon":"🏆","source":"TBD"},{"type":"SIT","icon":"🧪","source":"missing"}]
-# }
+# Without --batch: renders single-project form (milestone-form.html)
+# With --batch: renders all-project wizard (milestone-batch.html)
 
-SCREEN_DIR="$1"
-JSON_DATA="$2"
+BATCH_MODE=false
+SCREEN_DIR=""
+JSON_DATA=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --batch) BATCH_MODE=true; shift ;;
+    *)
+      if [[ -z "$SCREEN_DIR" ]]; then
+        SCREEN_DIR="$1"
+      elif [[ -z "$JSON_DATA" ]]; then
+        JSON_DATA="$1"
+      fi
+      shift ;;
+  esac
+done
 
 if [[ -z "$SCREEN_DIR" || -z "$JSON_DATA" ]]; then
-  echo "Usage: render-milestone.sh <screen_dir> <json_data>"
+  echo "Usage: render-milestone.sh <screen_dir> [--batch] <json_data>"
   exit 1
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-TEMPLATE="$SCRIPT_DIR/milestone-form.html"
+if [[ "$BATCH_MODE" == "true" ]]; then
+  TEMPLATE="$SCRIPT_DIR/milestone-batch.html"
+else
+  TEMPLATE="$SCRIPT_DIR/milestone-form.html"
+fi
 
-# Generate unique filename
 FILE="milestones-$(date +%s).html"
 
-# Use Python for reliable string replacement (sed breaks on JSON special chars)
 python3 -c "
 import sys
 with open(sys.argv[1]) as f:
