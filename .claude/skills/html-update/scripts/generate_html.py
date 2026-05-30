@@ -15,7 +15,9 @@ MILESTONE_ICONS = {
     'Go live': '🚀',
     'MVP Design': '🎯',
     'MVP 设计方案': '🎯',
-    'MVP solution finish': '🔬',
+    'Req. lock': '🔑',
+    'Req. Spec Sign off': '✍️',
+    'MVP Finish': '🏆',
     'SIT': '🧪',
     'UAT': '✅',
 }
@@ -23,7 +25,6 @@ MILESTONE_ICONS = {
 # English display names for legend
 MILESTONE_DISPLAY_NAMES = {
     'MVP 设计方案': 'MVP Design',
-    'MVP solution finish': 'MVP Solution Finish',
 }
 
 def parse_markdown(filepath):
@@ -139,15 +140,17 @@ def build_html_data(categories):
         'time_span': '~11 months'
     }
 
-    # 图例：只保留当前数据中存在的类型，使用英文显示名
+    # 图例：显示所有已知类型（包括TBD日期的类型）
     legend_items = []
-    for ms_type in ['Go live', 'MVP Design', 'MVP 设计方案', 'MVP solution finish', 'SIT', 'UAT']:
-        if ms_type in milestone_types_used:
-            display_name = MILESTONE_DISPLAY_NAMES.get(ms_type, ms_type)
+    seen_display_names = set()
+    for ms_type, icon in MILESTONE_ICONS.items():
+        display_name = MILESTONE_DISPLAY_NAMES.get(ms_type, ms_type)
+        if display_name not in seen_display_names:
             legend_items.append({
-                'icon': MILESTONE_ICONS[ms_type],
+                'icon': icon,
                 'type': display_name
             })
+            seen_display_names.add(display_name)
 
     return {
         'categories': html_categories,
