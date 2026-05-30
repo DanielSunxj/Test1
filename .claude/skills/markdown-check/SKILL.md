@@ -18,10 +18,10 @@ description: >
 
 ## 设计目标
 
-- **逐项目 check**：每个项目独立处理
-- **单次交互**：一个项目一次完成所有操作
-- **输入即更新**：有输入就更新，没输入就跳过
-- **TBD 优先**：有 TBD 的项目先处理
+- **批量 check**：所有项目一次加载，在浏览器中逐个填写
+- **一次提交**：所有修改一次性提交，agent 一次处理全部更新
+- **TBD 优先**：有 TBD 的项目排在前面
+- **最少交互**：agent 只需 3 次交互（渲染 → 用户操作 → 读取+更新）
 
 ## 规范：标准里程碑类型
 
@@ -54,28 +54,36 @@ AI 不生成 HTML，只调用 `render-milestone.sh` 传入 JSON 数据，由固�
 ### 服务器生命周期
 
 - **Step 3 开始前**：启动 visual companion server（`--project-dir` 指向项目根目录）
-- **逐项目循环**：每个项目调用 render 脚本写 HTML，用户在浏览器交互后，下一 turn 读取 `state_dir/events`
+- **批量渲染**：一次调用 render 脚本，传入所有项目数据，用户在浏览器中逐个填写后统一提交
 - **Step 4 结束后**：停止 server
 
 ### JSON 数据格式
 
-调用 `render-milestone.sh` 时传入的 JSON：
+调用 `render-milestone.sh` 时传入的 JSON（批量模式，数组格式）：
 
 ```json
-{
-  "project": "Ontology based KA Support Super Agent (GL)",
-  "existing": [
-    {"type":"MVP Design","date":"2026-06-15","icon":"🎯"},
-    {"type":"UAT","date":"2026-09-16","icon":"✅"},
-    {"type":"Go live","date":"2026-10-12","icon":"🚀"}
-  ],
-  "milestones": [
-    {"type":"MVP Finish","icon":"🏆","source":"TBD"},
-    {"type":"SIT","icon":"🧪","source":"TBD"},
-    {"type":"Req. lock","icon":"🔑","source":"missing"},
-    {"type":"Req. Spec Sign off","icon":"✍️","source":"missing"}
-  ]
-}
+[
+  {
+    "name": "Ontology based KA Support Super Agent (GL)",
+    "existing": [
+      {"type":"MVP Design","date":"2026-06-15","icon":"🎯"},
+      {"type":"UAT","date":"2026-09-16","icon":"✅"},
+      {"type":"Go live","date":"2026-10-12","icon":"🚀"}
+    ],
+    "milestones": [
+      {"type":"MVP Finish","icon":"🏆","source":"TBD"},
+      {"type":"SIT","icon":"🧪","source":"TBD"},
+      {"type":"Req. lock","icon":"🔑","source":"missing"},
+      {"type":"Req. Spec Sign off","icon":"✍️","source":"missing"}
+    ]
+  }
+]
+```
+
+渲染命令使用 `--batch` 标志：
+
+```bash
+$SKILL_DIR/scripts/render-milestone.sh "$SCREEN_DIR" --batch '<JSON数组数据>'
 ```
 
 ### 事件格式
@@ -83,7 +91,7 @@ AI 不生成 HTML，只调用 `render-milestone.sh` 传入 JSON 数据，由固�
 用户提交表单后，`state_dir/events` 包含：
 
 ```json
-{"type":"milestone_submit","project":"项目名称","selections":[{"type":"MVP Finish","date":"2026-08-01"},{"type":"SIT","date":"2026-08-15"}]}
+{"type":"batch_submit","projects":[{"project":"Ontology based KA Support Super Agent (GL)","selections":[{"type":"MVP Finish","date":"2026-08-01"},{"type":"SIT","date":"2026-08-15"}]},{"project":"另一个项目","selections":[{"type":"UAT","date":"2026-10-01"}]}]}
 ```
 
 
@@ -117,73 +125,59 @@ AI 不生成 HTML，只调用 `render-milestone.sh` 传入 JSON 数据，由固�
 2. 仅有缺失类型的项目
 3. 无缺失、无 TBD 的项目（跳过，不询问）
 
-### Step 3: 逐项目 check
+### Step 3: 批量 check
 
-启动 visual companion server（后台运行），然后对每个需要处理的项目执行：
+#### 3.1 启动 server
 
 ```bash
-# 启动 server（在 Step 3 开始前执行一次）
 SKILL_DIR="<skill-base-dir>/.claude/skills/markdown-check"
 $SKILL_DIR/scripts/start-server.sh --project-dir /path/to/project
 # 记录返回的 screen_dir 和 state_dir
 ```
 
-#### 3.1 展示项目信息
+#### 3.2 渲染所有项目
 
-输出格式：
-```
-📋 项目 check (X/Y): 项目名称 (负责人)
-
-已有里程碑：
-  类型1: 日期1
-  类型2: 日期2
-
-需要补充：
-  - 类型A (缺失/TBD)
-  - 类型B (缺失/TBD)
-```
-
-#### 3.2 渲染表单（Visual Companion）
-
-调用 render 脚本生成 HTML 表单：
+将所有需要处理的项目组装成 JSON 数组，一次性调用渲染：
 
 ```bash
-.claude/skills/markdown-check/scripts/render-milestone.sh "$SCREEN_DIR" '<JSON数据>'
+$SKILL_DIR/scripts/render-milestone.sh "$SCREEN_DIR" --batch '<JSON数组数据>'
 ```
 
-JSON 数据格式见上方 "JSON 数据格式" 章节。AI 只需组装 JSON，不写 HTML。
+JSON 数组格式见上方 "JSON 数据格式" 章节。每个元素包含 `name`、`existing`、`milestones` 字段。
 
 输出格式（告知用户）：
 ```
-📋 项目 check (X/Y): 项目名称 (负责人)
-请在浏览器中填写里程碑日期，完成后点击提交
+📋 里程碑批量检查 (共 X 个项目)
+
+请在浏览器中逐个填写各项目的里程碑日期，完成后点击提交
 → [URL]
 ```
 
-#### 3.3 读取事件并处理（下一 turn）
+#### 3.3 用户在浏览器中操作（0 agent turns）
 
-用户在浏览器提交后，读取 `$STATE_DIR/events`：
+用户在浏览器界面中逐个项目填写日期、勾选里程碑，最后统一点击提交。此过程无需 agent 交互。
+
+#### 3.4 读取事件并批量更新
+
+用户提交后，读取 `$STATE_DIR/events`：
 
 ```bash
 cat "$STATE_DIR/events"
 ```
 
-解析 `milestone_submit` 事件，对每个 selection：
+解析 `batch_submit` 事件，遍历所有 projects：
 
 ```python
-for each selection in event.selections:
-  if valid_date_format(selection.date):
-    call markdown_update(project, selection.type, selection.date)
-    display_success("已更新: [里程碑][{type}] {date}")
-  else:
-    display_error("日期格式错误: {date}，已跳过")
+for each project in event.projects:
+  for each selection in project.selections:
+    if valid_date_format(selection.date):
+      call markdown_update(project.name, selection.type, selection.date)
+      display_success("已更新: [里程碑][{project.name}][{type}] {date}")
+    else:
+      display_error("日期格式错误: {date}，已跳过")
 ```
 
-如果 events 为空或无 milestone_submit 事件，跳过该项目。
-
-#### 3.4 继续下一个项目
-
-处理完当前项目后，继续下一个，直到所有项目处理完毕。
+如果 events 为空或无 batch_submit 事件，跳过本次更新。
 
 ### Step 4: 最终检查
 
@@ -202,28 +196,18 @@ for each selection in event.selections:
 ## 输出示例
 
 ```
-📋 里程碑完整性检查
+📋 里程碑批量检查 (共 23 个项目，3 个有 TBD，20 个仅有缺失类型)
 
-共 23 个项目
-- 3 个项目有 TBD 日期（优先处理）
-- 20 个项目仅有缺失类型
-- 0 个项目完整
-
-开始逐项目 check...
-启动 visual companion server...
-
-📋 项目 check (1/23): Ontology based KA Support Super Agent (GL)
-请在浏览器中填写里程碑日期，完成后点击提交
+请在浏览器中逐个填写各项目的里程碑日期，完成后点击提交
 → http://localhost:52341
 
-（用户在浏览器中勾选 MVP Finish、SIT，输入日期，点击提交）
+（用户在浏览器中逐个填写所有项目，统一提交）
 
-→ 已更新: [里程碑][MVP Finish] 2026-08-01
-→ 已更新: [里程碑][SIT] 2026-08-15
+读取事件，批量更新中...
 
-继续下一个项目...
-
-📋 项目 check (2/23): Ontology based KA Support PD Guide (Summer)
+→ 已更新: [里程碑][Ontology based KA Support Super Agent (GL)][MVP Finish] 2026-08-01
+→ 已更新: [里程碑][Ontology based KA Support Super Agent (GL)][SIT] 2026-08-15
+→ 已更新: [里程碑][Ontology based KA Support PD Guide (Summer)][UAT] 2026-10-01
 ...
 
 全部完成！
