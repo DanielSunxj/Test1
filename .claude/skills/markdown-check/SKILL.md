@@ -43,6 +43,50 @@ description: >
 
 `key milestone.md` — 项目唯一的里程碑数据源（SSOT）。
 
+## Visual Companion 集成
+
+使用 brainstorming visual companion 的浏览器界面进行里程碑输入，解决 `AskUserQuestion` 多选+输入框的 UX 限制。
+
+### 核心思路
+
+AI 不生成 HTML，只调用 `render-milestone.sh` 传入 JSON 数据，由固定模板渲染表单。节省 token。
+
+### 服务器生命周期
+
+- **Step 3 开始前**：启动 visual companion server（`--project-dir` 指向项目根目录）
+- **逐项目循环**：每个项目调用 render 脚本写 HTML，用户在浏览器交互后，下一 turn 读取 `state_dir/events`
+- **Step 4 结束后**：停止 server
+
+### JSON 数据格式
+
+调用 `render-milestone.sh` 时传入的 JSON：
+
+```json
+{
+  "project": "Ontology based KA Support Super Agent (GL)",
+  "existing": [
+    {"type":"MVP Design","date":"2026-06-15","icon":"🎯"},
+    {"type":"UAT","date":"2026-09-16","icon":"✅"},
+    {"type":"Go live","date":"2026-10-12","icon":"🚀"}
+  ],
+  "milestones": [
+    {"type":"MVP Finish","icon":"🏆","source":"TBD"},
+    {"type":"SIT","icon":"🧪","source":"TBD"},
+    {"type":"Req. lock","icon":"🔑","source":"missing"},
+    {"type":"Req. Spec Sign off","icon":"✍️","source":"missing"}
+  ]
+}
+```
+
+### 事件格式
+
+用户提交表单后，`state_dir/events` 包含：
+
+```json
+{"type":"milestone_submit","project":"项目名称","selections":[{"type":"MVP Finish","date":"2026-08-01"},{"type":"SIT","date":"2026-08-15"}]}
+```
+
+
 ## 检查维度
 
 ### 1. 里程碑类型完整性
@@ -75,7 +119,14 @@ description: >
 
 ### Step 3: 逐项目 check
 
-对每个需要处理的项目执行：
+启动 visual companion server（后台运行），然后对每个需要处理的项目执行：
+
+```bash
+# 启动 server（在 Step 3 开始前执行一次）
+SKILL_DIR="<skill-base-dir>/.claude/skills/markdown-check"
+$SKILL_DIR/scripts/start-server.sh --project-dir /path/to/project
+# 记录返回的 screen_dir 和 state_dir
+```
 
 #### 3.1 展示项目信息
 
@@ -92,45 +143,43 @@ description: >
   - 类型B (缺失/TBD)
 ```
 
-#### 3.2 AskUserQuestion 交互
+#### 3.2 渲染表单（Visual Companion）
 
-使用多选模式，每个选项包含输入框：
+调用 render 脚本生成 HTML 表单：
 
-```json
-{
-  "question": "需要补充哪些里程碑？（勾选后在输入框中输入日期）",
-  "multiSelect": true,
-  "options": [
-    {
-      "label": "里程碑类型",
-      "description": "类型说明 → 输入日期",
-      "inputPlaceholder": "YYYY-MM-DD"
-    }
-  ]
-}
+```bash
+.claude/skills/markdown-check/scripts/render-milestone.sh "$SCREEN_DIR" '<JSON数据>'
 ```
 
-选项包括：
-- 缺失的里程碑类型
-- TBD 标记的里程碑（标注"当前 TBD"）
+JSON 数据格式见上方 "JSON 数据格式" 章节。AI 只需组装 JSON，不写 HTML。
 
-#### 3.3 处理用户输入
+输出格式（告知用户）：
+```
+📋 项目 check (X/Y): 项目名称 (负责人)
+请在浏览器中填写里程碑日期，完成后点击提交
+→ [URL]
+```
+
+#### 3.3 读取事件并处理（下一 turn）
+
+用户在浏览器提交后，读取 `$STATE_DIR/events`：
+
+```bash
+cat "$STATE_DIR/events"
+```
+
+解析 `milestone_submit` 事件，对每个 selection：
 
 ```python
-for each selected_milestone in user_selections:
-  if user_input_date is not empty:
-    # 验证日期格式
-    if not valid_date_format(user_input_date):
-      display_error("日期格式错误（应为 YYYY-MM-DD），已跳过该项")
-      continue
-    
-    # 调用 markdown-update 更新
-    call markdown_update(project, milestone_type, user_input_date)
-    display_success("已更新: [里程碑][类型] 日期: 描述")
+for each selection in event.selections:
+  if valid_date_format(selection.date):
+    call markdown_update(project, selection.type, selection.date)
+    display_success("已更新: [里程碑][{type}] {date}")
   else:
-    # 不更新
-    skip
+    display_error("日期格式错误: {date}，已跳过")
 ```
+
+如果 events 为空或无 milestone_submit 事件，跳过该项目。
 
 #### 3.4 继续下一个项目
 
@@ -156,29 +205,21 @@ for each selected_milestone in user_selections:
 📋 里程碑完整性检查
 
 共 23 个项目
-- 6 个项目有 TBD 日期（优先处理）
-- 17 个项目仅有缺失类型
+- 3 个项目有 TBD 日期（优先处理）
+- 20 个项目仅有缺失类型
 - 0 个项目完整
 
 开始逐项目 check...
+启动 visual companion server...
 
 📋 项目 check (1/23): Ontology based KA Support Super Agent (GL)
+请在浏览器中填写里程碑日期，完成后点击提交
+→ http://localhost:52341
 
-已有里程碑：
-  MVP Design: 2026-06-15
-  UAT: 2026-09-16
-  Go live: 2026-10-12
+（用户在浏览器中勾选 MVP Finish、SIT，输入日期，点击提交）
 
-需要补充：
-  - Req. lock (缺失)
-  - Req. Spec Sign off (缺失)
-  - MVP Finish (TBD)
-  - SIT (TBD)
-
-→ 用户选择: MVP Finish, SIT
-→ 用户输入: MVP Finish = 2026-08-01, SIT = 2026-08-15
-→ 已更新: [里程碑][MVP Finish] 2026-08-01: Ontology离线验证
-→ 已更新: [里程碑][SIT] 2026-08-15: SIT
+→ 已更新: [里程碑][MVP Finish] 2026-08-01
+→ 已更新: [里程碑][SIT] 2026-08-15
 
 继续下一个项目...
 

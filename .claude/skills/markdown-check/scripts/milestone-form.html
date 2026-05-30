@@ -1,0 +1,58 @@
+<h2 id="project-title"></h2>
+<p class="subtitle">勾选需要补充的里程碑，在右侧输入日期，然后点击提交</p>
+
+<div class="section">
+  <div class="label">已有里程碑</div>
+  <div id="existing-list"></div>
+</div>
+
+<div class="section">
+  <div class="label">需要补充</div>
+  <div id="form-list"></div>
+</div>
+
+<div style="margin-top:1.5rem;text-align:center">
+  <button id="submit-btn" style="background:var(--accent);color:white;border:none;padding:0.6rem 2rem;border-radius:8px;font-size:0.95rem;cursor:pointer;font-weight:500">提交</button>
+  <div id="status" style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-secondary)"></div>
+</div>
+
+<script id="project-data" type="application/json">__DATA__</script>
+<script>
+(function() {
+  var d = JSON.parse(document.getElementById('project-data').textContent);
+  document.getElementById('project-title').textContent = d.project;
+
+  var el = document.getElementById('existing-list');
+  d.existing.forEach(function(m) {
+    el.innerHTML += '<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border)"><span>' + m.icon + ' ' + m.type + '</span><span style="color:var(--text-secondary)">' + m.date + '</span></div>';
+  });
+  if (!d.existing.length) el.innerHTML = '<div style="color:var(--text-tertiary);font-size:0.85rem">无</div>';
+
+  var fl = document.getElementById('form-list');
+  d.milestones.forEach(function(m, i) {
+    var checked = m.source === 'TBD' ? ' checked' : '';
+    fl.innerHTML += '<div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border)">' +
+      '<input type="checkbox" id="ms' + i + '" data-type="' + m.type + '"' + checked + ' style="width:18px;height:18px;cursor:pointer;flex-shrink:0">' +
+      '<label for="ms' + i + '" style="cursor:pointer;flex-shrink:0;font-size:0.9rem">' + m.icon + ' ' + m.type + '</label>' +
+      '<span style="color:var(--text-tertiary);font-size:0.8rem">' + (m.source === 'TBD' ? '(当前 TBD)' : '缺失') + '</span>' +
+      '<input type="text" id="date' + i + '" placeholder="YYYY-MM-DD" style="margin-left:auto;width:140px;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg-primary);color:var(--text-primary)">' +
+      '</div>';
+  });
+  if (!d.milestones.length) fl.innerHTML = '<div style="color:var(--text-success);font-size:0.85rem">所有里程碑已完整</div>';
+
+  document.getElementById('submit-btn').addEventListener('click', function() {
+    var s = [];
+    d.milestones.forEach(function(m, i) {
+      if (document.getElementById('ms' + i).checked) {
+        var v = document.getElementById('date' + i).value.trim();
+        if (v) s.push({type: m.type, date: v});
+      }
+    });
+    if (!s.length) { document.getElementById('status').textContent = '请至少选择一项并输入日期'; return; }
+    window.brainstorm.send({type: 'milestone_submit', project: d.project, selections: s});
+    document.getElementById('status').innerHTML = '<span style="color:var(--success)">已提交 ' + s.length + ' 项</span> — 请返回终端继续';
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('submit-btn').style.opacity = '0.5';
+  });
+})();
+</script>
