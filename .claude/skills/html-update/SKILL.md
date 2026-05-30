@@ -135,7 +135,7 @@ Uses `data-assignee` attribute, multiple owners separated by `&#10;`. JS renders
 Dynamically calculated position: `(todayOffset / totalDays) * 100%`, using `START_DATE` and `TOTAL_DAYS` constants.
 
 ### Legend
-Only displays milestone type icons that exist in the current data.
+Displays all defined milestone type icons in flow order (Req. lock → Req. Spec Sign off → MVP Design → MVP Finish → SIT → UAT → Go live), regardless of whether data exists for each type.
 
 ### Interactions
 - Collapse/expand categories
