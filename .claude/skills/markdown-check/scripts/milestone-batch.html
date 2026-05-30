@@ -1,0 +1,460 @@
+<style>
+  /* ===== BATCH WIZARD ===== */
+  .batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+  .batch-header .title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+  }
+  .batch-header .title .proj-name {
+    color: var(--text-primary);
+  }
+  .batch-header .title .proj-count {
+    color: var(--text-secondary);
+    font-weight: 400;
+    font-size: 0.95rem;
+  }
+  .batch-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .batch-nav button {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .batch-nav button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .batch-nav button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+    padding: 0;
+  }
+  .progress-dot:hover {
+    transform: scale(1.3);
+  }
+  .progress-dot.current {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+  .progress-dot.modified {
+    background: var(--success);
+  }
+
+  /* Project card */
+  .project-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Milestone rows */
+  .ms-section-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+  }
+  .ms-section-label:first-child {
+    margin-top: 0;
+  }
+  .ms-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ms-row:last-child {
+    border-bottom: none;
+  }
+  .ms-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ms-row .ms-label {
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+  .ms-row .ms-source {
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+  }
+  .date-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .date-wrap input[type="text"] {
+    width: 140px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+  }
+  .date-wrap input[type="text"].valid {
+    border-color: var(--success);
+  }
+  .date-wrap input[type="text"].invalid {
+    border-color: var(--error);
+  }
+  .date-check {
+    color: var(--success);
+    font-size: 0.85rem;
+    width: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .no-milestones {
+    color: var(--success);
+    font-size: 0.85rem;
+  }
+
+  /* Skip button */
+  .skip-btn {
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+  .skip-btn:hover {
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+  }
+
+  /* Footer */
+  .batch-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+  .batch-footer .counter {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .batch-footer .counter .count-num {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .batch-footer .submit-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.6rem 2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  .batch-footer .submit-btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .batch-footer .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .batch-footer .submit-btn.success {
+    background: var(--success);
+  }
+
+  /* Scrollbar spacing for fixed footer */
+  #claude-content {
+    padding-bottom: 4rem !important;
+  }
+</style>
+
+<div id="batch-root">
+  <div class="batch-header">
+    <div class="title" id="batch-title"></div>
+    <div class="batch-nav">
+      <button id="btn-prev" onclick="B.goPrev()" disabled>&larr; 上一个</button>
+      <button class="skip-btn" onclick="B.goNext()">跳过 &rarr;</button>
+      <button id="btn-next" onclick="B.goNext()">下一个 &rarr;</button>
+    </div>
+  </div>
+  <div class="progress-bar" id="progress-bar"></div>
+  <div class="project-card" id="project-card"></div>
+</div>
+
+<div class="batch-footer" id="batch-footer">
+  <div class="counter">已修改 <span class="count-num" id="mod-count">0</span> 个项目</div>
+  <button class="submit-btn" id="btn-submit" onclick="B.submitAll()">全部提交</button>
+</div>
+
+<script id="batch-data" type="application/json">__DATA__</script>
+<script>
+var B = (function() {
+  var projects = JSON.parse(document.getElementById('batch-data').textContent);
+  var state = { current: 0, selections: {} };
+  // selections: { projectIndex: [{type, date}, ...] }
+
+  var dateRe = /^20(26|27)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+  function el(id) { return document.getElementById(id); }
+
+  function renderProgressBar() {
+    var html = '';
+    for (var i = 0; i < projects.length; i++) {
+      var cls = 'progress-dot';
+      if (i === state.current) cls += ' current';
+      else if (state.selections[i]) cls += ' modified';
+      html += '<button class="' + cls + '" onclick="B.goTo(' + i + ')" title="' + esc(projects[i].name) + '"></button>';
+    }
+    el('progress-bar').innerHTML = html;
+  }
+
+  function renderTitle() {
+    var p = projects[state.current];
+    el('batch-title').innerHTML =
+      '<span class="proj-count">项目 ' + (state.current + 1) + '/' + projects.length + '</span> — ' +
+      '<span class="proj-name">' + esc(p.name) + '</span>';
+  }
+
+  function renderCard() {
+    var p = projects[state.current];
+    var html = '';
+
+    // Existing milestones
+    if (p.existing && p.existing.length) {
+      html += '<div class="ms-section-label">已有里程碑</div>';
+      p.existing.forEach(function(m) {
+        html += '<div class="ms-row">' +
+          '<span class="ms-label">' + m.icon + ' ' + esc(m.type) + '</span>' +
+          '<div class="date-wrap"><span style="color:var(--text-secondary);font-size:0.85rem">' + esc(m.date) + '</span></div>' +
+          '</div>';
+      });
+    }
+
+    // Missing/TBD milestones
+    if (p.milestones && p.milestones.length) {
+      html += '<div class="ms-section-label" style="margin-top:1rem">需要补充</div>';
+      var saved = state.selections[state.current] || [];
+      p.milestones.forEach(function(m, i) {
+        var isTBD = m.source === 'TBD';
+        // Check if we have a saved selection for this type
+        var savedEntry = null;
+        for (var s = 0; s < saved.length; s++) {
+          if (saved[s].type === m.type) { savedEntry = saved[s]; break; }
+        }
+        var checked = savedEntry ? true : isTBD;
+        var dateVal = savedEntry ? savedEntry.date : '';
+        var dateVisible = checked ? '' : 'display:none';
+        var validCls = '';
+        if (dateVal && dateRe.test(dateVal)) validCls = ' valid';
+
+        html += '<div class="ms-row">' +
+          '<input type="checkbox" id="bc' + state.current + '_' + i + '" ' + (checked ? 'checked' : '') +
+          ' onchange="B.onCheck(' + state.current + ',' + i + ',this.checked)">' +
+          '<label class="ms-label" for="bc' + state.current + '_' + i + '">' + m.icon + ' ' + esc(m.type) + '</label>' +
+          '<span class="ms-source">' + (isTBD ? '(当前 TBD)' : '缺失') + '</span>' +
+          '<div class="date-wrap" id="dw' + state.current + '_' + i + '" style="' + dateVisible + '">' +
+          '<input type="text" id="bd' + state.current + '_' + i + '" value="' + esc(dateVal) + '" placeholder="YYYY-MM-DD"' +
+          ' oninput="B.onDateInput(' + state.current + ',' + i + ',this.value)"' +
+          ' class="' + validCls.trim() + '">' +
+          '<span class="date-check" id="dv' + state.current + '_' + i + '">' + (dateVal && dateRe.test(dateVal) ? '✓' : '') + '</span>' +
+          '</div>' +
+          '</div>';
+      });
+    } else {
+      html += '<div class="no-milestones" style="margin-top:1rem">所有里程碑已完整</div>';
+    }
+
+    el('project-card').innerHTML = html;
+  }
+
+  function renderAll() {
+    renderTitle();
+    renderProgressBar();
+    renderCard();
+    el('btn-prev').disabled = state.current === 0;
+    updateCounter();
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= projects.length) return;
+    saveSelection();
+    state.current = i;
+    renderAll();
+  }
+
+  function goNext() {
+    goTo(state.current + 1);
+  }
+
+  function goPrev() {
+    goTo(state.current - 1);
+  }
+
+  function onCheck(pi, mi, checked) {
+    var dw = document.getElementById('dw' + pi + '_' + mi);
+    var inp = document.getElementById('bd' + pi + '_' + mi);
+    var check = document.getElementById('dv' + pi + '_' + mi);
+    if (checked) {
+      dw.style.display = '';
+      // If date already valid, show check; otherwise focus for input
+      if (inp.value && dateRe.test(inp.value)) {
+        check.textContent = '✓';
+        inp.className = 'valid';
+      } else {
+        check.textContent = '';
+        inp.className = '';
+        inp.focus();
+      }
+    } else {
+      dw.style.display = 'none';
+      inp.value = '';
+      check.textContent = '';
+      inp.className = '';
+    }
+    saveSelection();
+  }
+
+  function onDateInput(pi, mi, val) {
+    var inp = document.getElementById('bd' + pi + '_' + mi);
+    var check = document.getElementById('dv' + pi + '_' + mi);
+    if (dateRe.test(val)) {
+      inp.className = 'valid';
+      check.textContent = '✓';
+    } else if (val.length > 0) {
+      inp.className = 'invalid';
+      check.textContent = '';
+    } else {
+      inp.className = '';
+      check.textContent = '';
+    }
+    saveSelection();
+  }
+
+  function saveSelection() {
+    var p = projects[state.current];
+    if (!p.milestones || !p.milestones.length) return;
+    var sels = [];
+    p.milestones.forEach(function(m, i) {
+      var cb = document.getElementById('bc' + state.current + '_' + i);
+      if (cb && cb.checked) {
+        var dv = document.getElementById('bd' + state.current + '_' + i);
+        var v = dv ? dv.value.trim() : '';
+        if (v) sels.push({ type: m.type, date: v });
+      }
+    });
+    if (sels.length) {
+      state.selections[state.current] = sels;
+    } else {
+      delete state.selections[state.current];
+    }
+    renderProgressBar();
+    updateCounter();
+  }
+
+  function updateCounter() {
+    var n = Object.keys(state.selections).length;
+    el('mod-count').textContent = n;
+    var btn = el('btn-submit');
+    if (n > 0) {
+      btn.disabled = false;
+      btn.textContent = '全部提交 (' + n + ')';
+    } else {
+      btn.disabled = true;
+      btn.textContent = '全部提交';
+    }
+  }
+
+  function submitAll() {
+    var keys = Object.keys(state.selections);
+    if (!keys.length) return;
+    var payload = { type: 'batch_submit', projects: [] };
+    keys.forEach(function(k) {
+      payload.projects.push({
+        project: projects[parseInt(k)].name,
+        selections: state.selections[k]
+      });
+    });
+    window.brainstorm.send(payload);
+    var btn = el('btn-submit');
+    btn.disabled = true;
+    btn.classList.add('success');
+    btn.textContent = '✓ 已提交 ' + keys.length + ' 个项目';
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+  });
+
+  // Initial render
+  renderAll();
+
+  return {
+    goTo: goTo,
+    goNext: goNext,
+    goPrev: goPrev,
+    onCheck: onCheck,
+    onDateInput: onDateInput,
+    submitAll: submitAll
+  };
+})();
+</script>
