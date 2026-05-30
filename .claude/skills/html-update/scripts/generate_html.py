@@ -14,7 +14,6 @@ from pathlib import Path
 MILESTONE_ICONS = {
     'Go live': '🚀',
     'MVP Design': '🎯',
-    'MVP 设计方案': '🎯',
     'Req. lock': '🔑',
     'Req. Spec Sign off': '✍️',
     'MVP Finish': '🏆',
@@ -23,9 +22,7 @@ MILESTONE_ICONS = {
 }
 
 # English display names for legend
-MILESTONE_DISPLAY_NAMES = {
-    'MVP 设计方案': 'MVP Design',
-}
+MILESTONE_DISPLAY_NAMES = {}
 
 def parse_markdown(filepath):
     """解析 key milestone.md，返回结构化数据"""

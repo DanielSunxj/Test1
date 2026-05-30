@@ -56,32 +56,32 @@
 - [里程碑][Go live] 2026-06-30: Go live
 
 ### Ontology based KA Support Super Agent (GL)
-- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP Design] 2026-06-15: MVP
 - [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
 ### Ontology based KA Support PD Guide (Summer)
-- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP Design] 2026-06-15: MVP
 - [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
 ### Ontology based KA Support Resolve App (Boyuan)
-- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP Design] 2026-06-15: MVP
 - [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
 ### Ontology based KA Support LUPE (Guanming/Linna)
-- [里程碑][MVP 设计方案] 2026-08-14: MVP
+- [里程碑][MVP Design] 2026-08-14: MVP
 - [里程碑][Go live] 2027-01-15: Go live
 
 ### Ontology based KA Support MBG Repair Bot (Zhuyi)
-- [里程碑][MVP 设计方案] 2026-08-14: MVP
+- [里程碑][MVP Design] 2026-08-14: MVP
 - [里程碑][Go live] 2027-01-15: Go live
 
 ## E2E Knowledge Eval
