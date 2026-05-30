@@ -1,0 +1,6 @@
+{
+  "eval_id": 3,
+  "eval_name": "delete-milestone",
+  "prompt": "删掉 Ontology 下面的 Top 5 intent MVP with benchmark 这个里程碑",
+  "assertions": []
+}

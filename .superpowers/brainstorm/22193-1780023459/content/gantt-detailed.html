@@ -1,0 +1,239 @@
+<h2>甘特图详细设计</h2>
+<p class="subtitle">Category 分组 + 任务行 + 横向时间轴</p>
+
+<div class="mockup">
+  <div style="font-family: -apple-system, sans-serif; font-size: 13px;">
+    <!-- 时间轴头部 -->
+    <div style="display: grid; grid-template-columns: 200px 1fr; border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 12px;">
+      <div style="font-weight: bold;">任务名称</div>
+      <div style="display: flex;">
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">6月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">7月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">8月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">9月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">10月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">11月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">12月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">1月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">2月</div>
+        <div style="flex:1; text-align:center; border-left: 1px solid #ddd;">3月</div>
+      </div>
+    </div>
+
+    <!-- SSOT Category -->
+    <div style="margin-bottom: 16px;">
+      <div style="background: #E3F2FD; padding: 4px 8px; font-weight: bold; color: #1565C0; margin-bottom: 4px;">SSOT</div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>modularpd+支持消费</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>MBG 90%完成</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 10%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">730</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>ukm chatbot</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 10%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">730</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>支持lupe+pc</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>KMP迁移</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>contributor运营</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>isg</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 50%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">1230</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>Governence</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 50%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">1230</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>ESS sunset</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 50%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">1230</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>AI Editor</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 75%; width: 15%; height: 100%; background: #4CAF50; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">330</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ontology Category -->
+    <div style="margin-bottom: 16px;">
+      <div style="background: #E8F5E9; padding: 4px 8px; font-weight: bold; color: #2E7D32; margin-bottom: 4px;">Ontology</div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>Top 5 intent MVP</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #66BB6A; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>PC Ontology, Ontology平台</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #66BB6A; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge Agent Category -->
+    <div style="margin-bottom: 16px;">
+      <div style="background: #FFF3E0; padding: 4px 8px; font-weight: bold; color: #E65100; margin-bottom: 4px;">Knowledge Agent</div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>lite支持superagent</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>hotips;PD</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>LENA;How to UKM消费</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>HCS Update by Q</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>Knowledge Intent Taxonomy</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>Ontology based KA</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>KAAS 多种下游应用</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 25%; width: 15%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">930</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>LUPE+MBG repaire bot</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 50%; width: 15%; height: 100%; background: #FFA726; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">1230</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E2E Knowledge Eval Category -->
+    <div style="margin-bottom: 16px;">
+      <div style="background: #FCE4EC; padding: 4px 8px; font-weight: bold; color: #C62828; margin-bottom: 4px;">E2E Knowledge Eval</div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>KMAE Dashboard</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #EF5350; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>1st bad case verify</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #EF5350; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 200px 1fr; margin-bottom: 3px;">
+        <div>KMAE Datalake</div>
+        <div style="position: relative; height: 20px;">
+          <div style="position: absolute; left: 0; width: 10%; height: 100%; background: #EF5350; border-radius: 3px; display:flex; align-items:center; justify-content:center; color:white; font-size:10px;">630</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 20px;">
+  <h3>交互功能需求</h3>
+  <p class="subtitle">你希望这个甘特图支持哪些功能？</p>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="filter" onclick="toggleSelect(this)">
+      <div class="letter">1</div>
+      <div class="content">
+        <h3>Category 筛选</h3>
+        <p>点击 category 名称可折叠/展开该分组</p>
+      </div>
+    </div>
+    <div class="option" data-choice="hover" onclick="toggleSelect(this)">
+      <div class="letter">2</div>
+      <div class="content">
+        <h3>悬浮详情</h3>
+        <p>鼠标悬停在任务条上显示详细信息（负责人等）</p>
+      </div>
+    </div>
+    <div class="option" data-choice="color" onclick="toggleSelect(this)">
+      <div class="letter">3</div>
+      <div class="content">
+        <h3>按负责人着色</h3>
+        <p>不同负责人的任务用不同颜色区分</p>
+      </div>
+    </div>
+    <div class="option" data-choice="today" onclick="toggleSelect(this)">
+      <div class="letter">4</div>
+      <div class="content">
+        <h3>今日标记线</h3>
+        <p>显示一条垂直线标记当前日期位置</p>
+      </div>
+    </div>
+  </div>
+</div>

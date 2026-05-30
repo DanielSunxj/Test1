@@ -1,0 +1,6 @@
+{
+  "eval_id": 1,
+  "eval_name": "add-milestone",
+  "prompt": "帮我在 key milestone.md 的 SSOT 分类下加一个里程碑：8月15号，KB Search v2 上线，负责人是 Summer，类型是 Go live",
+  "assertions": []
+}

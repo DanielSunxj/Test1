@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKM Milestones - 甘特图</title>
+    <title>UKM Milestones - Gantt Chart</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -29,11 +29,7 @@
             --radius-lg: 12px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -43,291 +39,64 @@
             min-height: 100vh;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; color: var(--text-primary); margin-bottom: 8px; }
+        .page-header p { font-size: 15px; color: var(--text-secondary); }
 
-        .page-header {
-            margin-bottom: 32px;
-        }
-
-        .page-header h1 {
-            font-size: 32px;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-
-        .page-header p {
-            font-size: 15px;
-            color: var(--text-secondary);
-        }
-
-        .stats-bar {
-            display: flex;
-            gap: 24px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-default);
-            border-radius: var(--radius-md);
-            padding: 16px 20px;
-            min-width: 140px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .stat-card .label {
-            font-size: 12px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .stat-card .value {
-            font-size: 24px;
-            font-weight: 600;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
+        .stats-bar { display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px 20px; min-width: 140px; box-shadow: var(--shadow-sm); }
+        .stat-card .label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
+        .stat-card .value { font-size: 24px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
         .stat-card .value.blue { color: var(--accent-blue); }
         .stat-card .value.green { color: var(--accent-green); }
         .stat-card .value.orange { color: var(--accent-orange); }
         .stat-card .value.purple { color: var(--accent-purple); }
 
-        .legend {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
+        .legend { display: flex; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
+        .gantt-wrapper { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; position: relative; }
 
-        .gantt-wrapper {
-            background: var(--bg-card);
-            border: 1px solid var(--border-default);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            overflow: hidden;
-            position: relative;
-        }
+        .timeline-header { display: grid; grid-template-columns: 240px 1fr; padding: 12px 24px; background: var(--bg-muted); border-bottom: 1px solid var(--border-default); position: sticky; top: 0; z-index: 10; }
+        .timeline-header .col-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+        .timeline-months { display: flex; position: relative; }
+        .month { flex: 1; text-align: center; font-size: 12px; font-weight: 500; color: var(--text-secondary); padding: 4px 0; border-left: 1px solid var(--border-muted); }
+        .month:first-child { border-left: none; }
 
-        .timeline-header {
-            display: grid;
-            grid-template-columns: 240px 1fr 60px;
-            padding: 12px 24px;
-            background: var(--bg-muted);
-            border-bottom: 1px solid var(--border-default);
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
+        .category-section { border-bottom: 1px solid var(--border-muted); }
+        .category-section:last-child { border-bottom: none; }
+        .category-header { padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background 0.15s ease; }
+        .category-header:hover { background: var(--bg-hover); }
+        .category-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .category-badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; background: var(--bg-muted); color: var(--text-muted); }
+        .category-toggle { font-size: 18px; color: var(--text-muted); transition: transform 0.2s ease; }
+        .category-section.collapsed .category-toggle { transform: rotate(-90deg); }
+        .category-section.collapsed .task-row { display: none; }
 
-        .timeline-header .col-label {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
+        .gantt-today-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent-red); z-index: 15; pointer-events: none; }
+        .gantt-today-label { position: absolute; top: 0; transform: translateX(-50%); font-size: 10px; font-weight: 600; color: var(--accent-red); background: var(--bg-card); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--accent-red); white-space: nowrap; z-index: 16; }
 
-        .timeline-months {
-            display: flex;
-            position: relative;
-        }
+        .task-row { display: grid; grid-template-columns: 240px 1fr; padding: 10px 24px; border-top: 1px solid var(--border-muted); align-items: start; transition: background 0.15s ease; }
+        .task-row:hover { background: var(--bg-hover); }
+        .task-row[data-assignee]::after { content: attr(data-assignee); position: absolute; right: 80px; font-size: 11px; color: var(--text-muted); background: var(--bg-card); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-default); box-shadow: var(--shadow-sm); opacity: 0; transition: opacity 0.15s ease; pointer-events: none; white-space: pre-line; }
+        .task-row[data-assignee]:hover::after { opacity: 1; }
 
-        .month {
-            flex: 1;
-            text-align: center;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            padding: 4px 0;
-            border-left: 1px solid var(--border-muted);
-        }
+        .task-name { font-size: 13px; color: var(--text-primary); padding-right: 16px; display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+        .task-assignee { font-size: 11px; color: var(--text-muted); font-weight: 400; }
 
-        .month:first-child {
-            border-left: none;
-        }
-
-        .category-section {
-            border-bottom: 1px solid var(--border-muted);
-        }
-
-        .category-section:last-child {
-            border-bottom: none;
-        }
-
-        .category-header {
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-
-        .category-header:hover {
-            background: var(--bg-hover);
-        }
-
-        .category-name {
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .category-badge {
-            font-size: 11px;
-            font-weight: 500;
-            padding: 2px 8px;
-            border-radius: 10px;
-            background: var(--bg-muted);
-            color: var(--text-muted);
-        }
-
-        .category-toggle {
-            font-size: 18px;
-            color: var(--text-muted);
-            transition: transform 0.2s ease;
-        }
-
-        .category-section.collapsed .category-toggle {
-            transform: rotate(-90deg);
-        }
-
-        .category-section.collapsed .task-row {
-            display: none;
-        }
-
-        .gantt-today-line {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--accent-red);
-            z-index: 15;
-            pointer-events: none;
-        }
-
-        .gantt-today-label {
-            position: absolute;
-            top: 0;
-            transform: translateX(-50%);
-            font-size: 10px;
-            font-weight: 600;
-            color: var(--accent-red);
-            background: var(--bg-card);
-            padding: 2px 6px;
-            border-radius: 4px;
-            border: 1px solid var(--accent-red);
-            white-space: nowrap;
-            z-index: 16;
-        }
-
-        .task-row {
-            display: grid;
-            grid-template-columns: 240px 1fr 60px;
-            padding: 10px 24px;
-            border-top: 1px solid var(--border-muted);
-            align-items: start;
-            transition: background 0.15s ease;
-        }
-
-        .task-row:hover {
-            background: var(--bg-hover);
-        }
-
-        .task-row[data-assignee]::after {
-            content: attr(data-assignee);
-            position: absolute;
-            right: 80px;
-            font-size: 11px;
-            color: var(--text-muted);
-            background: var(--bg-card);
-            padding: 4px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border-default);
-            box-shadow: var(--shadow-sm);
-            opacity: 0;
-            transition: opacity 0.15s ease;
-            pointer-events: none;
-            white-space: pre-line;
-        }
-
-        .task-row[data-assignee]:hover::after {
-            opacity: 1;
-        }
-
-        .task-name {
-            font-size: 13px;
-            color: var(--text-primary);
-            padding-right: 16px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            padding-top: 2px;
-        }
-
-        .task-assignee {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        .task-timeline {
-            position: relative;
-            height: 28px;
-            min-height: 28px;
-        }
-
-        .task-timeline.multi-2-3 {
-            min-height: 56px;
-            padding-bottom: 28px;
-        }
-
-        .task-timeline.multi-4-plus {
-            min-height: 84px;
-            padding-bottom: 56px;
-        }
-
-        .task-actions {
-            display: flex;
-            justify-content: center;
-        }
+        .task-timeline { position: relative; min-height: 28px; overflow: hidden; }
 
         .milestone-marker {
             position: absolute;
-            top: 4px;
             font-size: 18px;
             cursor: pointer;
             transition: all 0.2s ease;
             line-height: 1;
         }
 
-        .milestone-marker::before {
-            content: attr(data-icon);
-        }
-
-        .milestone-marker:hover {
-            transform: scale(1.2);
-        }
+        .milestone-marker::before { content: attr(data-icon); }
+        .milestone-marker:hover { transform: scale(1.2); }
 
         .milestone-marker[data-type]::after {
             content: attr(data-date) " " attr(data-icon) " " attr(data-type) ": " attr(data-title);
@@ -347,41 +116,17 @@
             border: 1px solid var(--border-default);
             z-index: 100;
         }
-
-        .milestone-marker[data-type]:hover::after {
-            opacity: 1;
-        }
+        .milestone-marker[data-type]:hover::after { opacity: 1; }
 
         .milestone-label {
             position: absolute;
-            top: 2px;
             font-size: 10px;
             font-family: 'JetBrains Mono', monospace;
             font-weight: 500;
             color: var(--text-secondary);
             white-space: nowrap;
             line-height: 1.4;
-        }
-
-        .btn-add {
-            width: 28px;
-            height: 28px;
-            border: 1px dashed var(--border-default);
-            background: transparent;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            color: var(--text-muted);
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .btn-add:hover {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-            background: rgba(9, 105, 218, 0.04);
+            pointer-events: none;
         }
 
         .cat-ssot .category-header { border-left: 3px solid var(--accent-blue); }
@@ -401,57 +146,40 @@
     <div class="container">
         <div class="page-header">
             <h1>UKM Milestones</h1>
-            <p>项目里程碑与进度跟踪 · 2026-05 至 2027-03</p>
+            <p>Project Milestones & Progress Tracking · 2026-05 to 2027-03</p>
         </div>
 
         <div class="stats-bar">
             <div class="stat-card">
-                <div class="label">总项目</div>
-                <div class="value blue">26</div>
+                <div class="label">Total Projects</div>
+                <div class="value blue">23</div>
             </div>
             <div class="stat-card">
                 <div class="label">Categories</div>
                 <div class="value green">4</div>
             </div>
             <div class="stat-card">
-                <div class="label">最近里程碑</div>
+                <div class="label">Nearest Milestone</div>
                 <div class="value orange">0615</div>
             </div>
             <div class="stat-card">
-                <div class="label">时间跨度</div>
-                <div class="value purple">~11月</div>
+                <div class="label">Time Span</div>
+                <div class="value purple">~11 months</div>
             </div>
         </div>
 
         <div class="legend">
-            <div class="legend-item">
-                <span>🚀</span>
-                <span>Go live</span>
-            </div>
-            <div class="legend-item">
-                <span>🎯</span>
-                <span>Ontology MVP 5 Intent</span>
-            </div>
-            <div class="legend-item">
-                <span>🔬</span>
-                <span>Ontology离线验证方案</span>
-            </div>
-            <div class="legend-item">
-                <span>🧪</span>
-                <span>SIT</span>
-            </div>
-            <div class="legend-item">
-                <span>✅</span>
-                <span>UAT</span>
-            </div>
+            <div class="legend-item"><span>🚀</span><span>Go live</span></div>
+            <div class="legend-item"><span>🎯</span><span>MVP Design</span></div>
+            <div class="legend-item"><span>✅</span><span>UAT</span></div>
         </div>
 
         <div class="gantt-wrapper">
             <div class="gantt-today-line" id="todayLine"></div>
-            <div class="gantt-today-label" id="todayLabel">今天 2026-05-29</div>
+            <div class="gantt-today-label" id="todayLabel">Today 2026-05-30</div>
 
             <div class="timeline-header">
-                <div class="col-label">项目名称</div>
+                <div class="col-label">Project Name</div>
                 <div class="timeline-months" id="timelineMonths">
                     <div class="month">2026-05</div>
                     <div class="month">2026-06</div>
@@ -465,365 +193,249 @@
                     <div class="month">2027-02</div>
                     <div class="month">2027-03</div>
                 </div>
-                <div class="col-label" style="text-align: center;">操作</div>
             </div>
 
             <!-- SSOT -->
             <div class="category-section cat-ssot">
                 <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">
-                        SSOT
-                        <span class="category-badge">10 个项目</span>
-                    </span>
+                    <span class="category-name">SSOT<span class="category-badge">9 projects</span></span>
                     <span class="category-toggle">▼</span>
                 </div>
                 <div class="task-row" data-assignee="Jinrui">
                     <div class="task-name">modular PD support downstream</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
-                <div class="task-row" data-assignee="Theo&#10;Jiayuan">
+                <div class="task-row" data-assignee="Theo+Jiayuan">
                     <div class="task-name">90% of MBG Onboarding</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 26.95%;" data-date="2026-07-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(26.95% + 24px);">Go live<br>2026-07-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-07-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Jiayuan">
                     <div class="task-name">ukm chatbot</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 26.95%;" data-date="2026-07-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(26.95% + 24px);">Go live<br>2026-07-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-07-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="David">
                     <div class="task-name">KMP Migration: Feature & Knowledge</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px);">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Alex">
                     <div class="task-name">KMP Migration - Ops Feature</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px);">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
-                </div>
-                <div class="task-row" data-assignee="Alex">
-                    <div class="task-name">contributor运营</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px);">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Cary">
                     <div class="task-name">isg onboarding</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px);">Go live<br>2027-01-15</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Cary">
-                    <div class="task-name">ISG Knowledge Governance</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px);">Go live<br>2027-01-15</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-name">ISG Knowledge Governence</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
-                <div class="task-row" data-assignee="Alex&#10;GL">
+                <div class="task-row" data-assignee="Alex,GL">
                     <div class="task-name">ESS sunset</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px);">Go live<br>2027-01-15</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Jiayuan">
                     <div class="task-name">AI Editor</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 99.70%;" data-date="2027-03-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(99.70% + 24px);">Go live<br>2027-03-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
-
             <!-- Ontology -->
             <div class="category-section cat-ontology">
                 <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">
-                        Ontology
-                        <span class="category-badge">2 个项目</span>
-                    </span>
+                    <span class="category-name">Ontology<span class="category-badge">1 projects</span></span>
                     <span class="category-toggle">▼</span>
                 </div>
-                <div class="task-row" data-assignee="Alex">
-                    <div class="task-name">Top 5 intent MVP with benchmark</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
-                </div>
-                <div class="task-row" data-assignee="Alex&#10;Jiayuan">
+                <div class="task-row" data-assignee="Alex,Jiayuan">
                     <div class="task-name">PC First Version Ontology, Ontology platform</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px);">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
-
             <!-- Knowledge Agent -->
             <div class="category-section cat-ka">
                 <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">
-                        Knowledge Agent
-                        <span class="category-badge">11 个项目</span>
-                    </span>
+                    <span class="category-name">Knowledge Agent<span class="category-badge">10 projects</span></span>
                     <span class="category-toggle">▼</span>
                 </div>
                 <div class="task-row" data-assignee="GL">
                     <div class="task-name">Lite Knowledge Agent Support superagent</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Jinrui">
                     <div class="task-name">Knowledge Quality: hotips;PD</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Huanan">
                     <div class="task-name">Knowledge Quality: How to</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Summer">
                     <div class="task-name">HCS Upgrade by Q</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px); top: 2px;">Go live<br>2026-06-30</div>
-                        <div class="milestone-marker" style="left: 45.51%;" data-date="2026-09-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(45.51% + 24px); top: 20px;">Go live<br>2026-09-30</div>
-                        <div class="milestone-marker" style="left: 72.75%;" data-date="2026-12-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(72.75% + 24px); top: 38px;">Go live<br>2026-12-30</div>
-                        <div class="milestone-marker" style="left: 99.70%;" data-date="2027-03-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(99.70% + 24px); top: 56px;">Go live<br>2027-03-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2026-09-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2026-12-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
-                <div class="task-row" data-assignee="Guanglun&#10;Haodong">
+                <div class="task-row" data-assignee="Guanglun & Haodong">
                     <div class="task-name">Knowledge Intent Taxonomy Build up</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
-                </div>
-                <div class="task-row">
-                    <div class="task-name">Ontology based KA</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px);">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="GL">
-                    <div class="task-name">Super Agent</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🎯" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 2px;">Ontology MVP 5 Intent<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🔬" data-type="Ontology离线验证方案" data-title="Ontology离线验证"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 20px;">Ontology离线验证方案<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 31.44%;" data-date="TBD" data-icon="🧪" data-type="SIT" data-title="SIT"></div>
-                        <div class="milestone-label" style="left: calc(31.44% + 24px); top: 38px;">SIT<br>TBD</div>
-                        <div class="milestone-marker" style="left: 41.32%;" data-date="2026-09-16" data-icon="✅" data-type="UAT" data-title="UAT"></div>
-                        <div class="milestone-label" style="left: calc(41.32% + 24px); top: 56px;">UAT<br>2026-09-16</div>
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px); top: 2px;">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-name">Ontology based KA Support Super Agent</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP 设计方案", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Summer">
-                    <div class="task-name">PD Guide</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🎯" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 2px;">Ontology MVP 5 Intent<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🔬" data-type="Ontology离线验证方案" data-title="Ontology离线验证"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 20px;">Ontology离线验证方案<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 31.44%;" data-date="TBD" data-icon="🧪" data-type="SIT" data-title="SIT"></div>
-                        <div class="milestone-label" style="left: calc(31.44% + 24px); top: 38px;">SIT<br>TBD</div>
-                        <div class="milestone-marker" style="left: 41.32%;" data-date="2026-09-16" data-icon="✅" data-type="UAT" data-title="UAT"></div>
-                        <div class="milestone-label" style="left: calc(41.32% + 24px); top: 56px;">UAT<br>2026-09-16</div>
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px); top: 2px;">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-name">Ontology based KA Support PD Guide</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP 设计方案", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Boyuan">
-                    <div class="task-name">Resolve App</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🎯" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 2px;">Ontology MVP 5 Intent<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 13.47%;" data-date="2026-06-15" data-icon="🔬" data-type="Ontology离线验证方案" data-title="Ontology离线验证"></div>
-                        <div class="milestone-label" style="left: calc(13.47% + 24px); top: 20px;">Ontology离线验证方案<br>2026-06-15</div>
-                        <div class="milestone-marker" style="left: 31.44%;" data-date="TBD" data-icon="🧪" data-type="SIT" data-title="SIT"></div>
-                        <div class="milestone-label" style="left: calc(31.44% + 24px); top: 38px;">SIT<br>TBD</div>
-                        <div class="milestone-marker" style="left: 41.32%;" data-date="2026-09-16" data-icon="✅" data-type="UAT" data-title="UAT"></div>
-                        <div class="milestone-label" style="left: calc(41.32% + 24px); top: 56px;">UAT<br>2026-09-16</div>
-                        <div class="milestone-marker" style="left: 49.10%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(49.10% + 24px); top: 2px;">Go live<br>2026-10-12</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-name">Ontology based KA Support Resolve App</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP 设计方案", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
-                <div class="task-row" data-assignee="Guanming&#10;Linna">
-                    <div class="task-name">LUPE</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 31.44%;" data-date="2026-08-14" data-icon="🎯" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-                        <div class="milestone-label" style="left: calc(31.44% + 24px); top: 2px;">Ontology MVP 5 Intent<br>2026-08-14</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🧪" data-type="SIT" data-title="SIT"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 20px;">SIT<br>2027-01-15</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="✅" data-type="UAT" data-title="UAT"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 38px;">UAT<br>2027-01-15</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 56px;">Go live<br>2027-01-15</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                <div class="task-row" data-assignee="Guanming/Linna">
+                    <div class="task-name">Ontology based KA Support LUPE</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-08-14", "icon": "🎯", "type": "MVP 设计方案", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Zhuyi">
-                    <div class="task-name">MBG Repair Bot</div>
-                    <div class="task-timeline multi-4-plus">
-                        <div class="milestone-marker" style="left: 31.44%;" data-date="2026-08-14" data-icon="🎯" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-                        <div class="milestone-label" style="left: calc(31.44% + 24px); top: 2px;">Ontology MVP 5 Intent<br>2026-08-14</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🧪" data-type="SIT" data-title="SIT"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 20px;">SIT<br>2027-01-15</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="✅" data-type="UAT" data-title="UAT"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 38px;">UAT<br>2027-01-15</div>
-                        <div class="milestone-marker" style="left: 77.54%;" data-date="2027-01-15" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(77.54% + 24px); top: 56px;">Go live<br>2027-01-15</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-name">Ontology based KA Support MBG Repair Bot</div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-08-14", "icon": "🎯", "type": "MVP 设计方案", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
-
             <!-- E2E Knowledge Eval -->
             <div class="category-section cat-eval">
                 <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">
-                        E2E Knowledge Eval
-                        <span class="category-badge">3 个项目</span>
-                    </span>
+                    <span class="category-name">E2E Knowledge Eval<span class="category-badge">3 projects</span></span>
                     <span class="category-toggle">▼</span>
                 </div>
                 <div class="task-row" data-assignee="Team">
                     <div class="task-name">KMAE Dashboard</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
-                <div class="task-row" data-assignee="Guanming&#10;Linna">
+                <div class="task-row" data-assignee="Guanming+linna">
                     <div class="task-name">1st bad case verify</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Mingliang">
                     <div class="task-name">KMAE Datalake</div>
-                    <div class="task-timeline">
-                        <div class="milestone-marker" style="left: 17.96%;" data-date="2026-06-30" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-                        <div class="milestone-label" style="left: calc(17.96% + 24px);">Go live<br>2026-06-30</div>
-                    </div>
-                    <div class="task-actions">
-                        <button class="btn-add" onclick="addTask(this)">+</button>
-                    </div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        function toggleCategory(header) {
-            const section = header.parentElement;
-            section.classList.toggle('collapsed');
+        var START_DATE = new Date(2026, 4, 1);
+        var END_DATE = new Date(2027, 2, 31);
+        var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
+        var MARKER_BASE_TOP = 4;
+        var MARKER_HEIGHT = 36;
+        var LABEL_HEIGHT = 28;
+        var LABEL_GAP = 4;
+
+        function dateToPercent(dateStr) {
+            if (!dateStr || dateStr === 'TBD') return null;
+            var parts = dateStr.split('-');
+            var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            var days = (d - START_DATE) / (1000 * 60 * 60 * 24);
+            return (days / TOTAL_DAYS) * 100;
         }
 
-        function addTask(btn) {
-            alert('功能开发中...');
+        function renderTimeline(timeline) {
+            var raw = timeline.getAttribute('data-milestones');
+            if (!raw) return;
+            var milestones = JSON.parse(raw);
+            if (!milestones.length) return;
+
+            var count = milestones.length;
+
+            // Assign vertical row index for same-date markers
+            var dateSlots = {};
+            milestones.forEach(function(m) {
+                if (!dateSlots[m.date]) dateSlots[m.date] = 0;
+                m._row = dateSlots[m.date];
+                dateSlots[m.date]++;
+            });
+
+            // Find max rows per date
+            var maxRows = 1;
+            Object.keys(dateSlots).forEach(function(k) {
+                if (dateSlots[k] > maxRows) maxRows = dateSlots[k];
+            });
+
+            // Set row height — will be updated after labels are placed
+            var baseHeight = 28;
+            timeline.style.minHeight = baseHeight + 'px';
+
+            // Render each milestone — two passes: measure+place, then set height
+            var placedLabels = []; // { el, left, top, width, height }
+
+            milestones.forEach(function(m, i) {
+                var pct = dateToPercent(m.date);
+                if (pct === null) return; // skip TBD
+
+                // Marker
+                var marker = document.createElement('div');
+                marker.className = 'milestone-marker';
+                marker.setAttribute('data-date', m.date);
+                marker.setAttribute('data-icon', m.icon);
+                marker.setAttribute('data-type', m.type);
+                marker.setAttribute('data-title', m.title);
+                var markerTop = MARKER_BASE_TOP + m._row * MARKER_HEIGHT;
+                marker.style.left = pct + '%';
+                marker.style.top = markerTop + 'px';
+                timeline.appendChild(marker);
+
+                // Measure label dimensions off-screen
+                var label = document.createElement('div');
+                label.className = 'milestone-label';
+                label.innerHTML = m.type + '<br>' + m.date;
+                label.style.left = '0px';
+                label.style.top = '-9999px';
+                timeline.appendChild(label);
+                var labelWidth = label.offsetWidth || 120;
+                var labelHeight = label.offsetHeight || LABEL_HEIGHT;
+
+                // Choose side: right if fits, otherwise left
+                var markerLeftPx = (pct / 100) * timeline.offsetWidth;
+                var rightSpace = timeline.offsetWidth - markerLeftPx;
+                var placeRight = rightSpace >= labelWidth + 8;
+
+                var labelLeftPx;
+                if (placeRight) {
+                    labelLeftPx = markerLeftPx + 24;
+                } else {
+                    labelLeftPx = markerLeftPx - 24 - labelWidth;
+                }
+
+                // Collision detection — push down on overlap
+                var labelTop = markerTop;
+                for (var j = 0; j < placedLabels.length; j++) {
+                    var p = placedLabels[j];
+                    var overlapX = labelLeftPx < p.left + p.width && labelLeftPx + labelWidth > p.left;
+                    var overlapY = labelTop < p.top + p.height && labelTop + labelHeight > p.top;
+                    if (overlapX && overlapY) {
+                        labelTop = p.top + p.height + LABEL_GAP;
+                    }
+                }
+
+                // Clamp label horizontally
+                if (labelLeftPx < 0) labelLeftPx = 0;
+                if (labelLeftPx + labelWidth > timeline.offsetWidth) {
+                    labelLeftPx = timeline.offsetWidth - labelWidth;
+                }
+
+                label.style.left = labelLeftPx + 'px';
+                label.style.top = labelTop + 'px';
+                placedLabels.push({ el: label, left: labelLeftPx, top: labelTop, width: labelWidth, height: labelHeight });
+            });
+
+            // Set final row height based on all placed labels
+            if (placedLabels.length) {
+                var maxBottom = 0;
+                placedLabels.forEach(function(p) {
+                    if (p.top + p.height > maxBottom) maxBottom = p.top + p.height;
+                });
+                timeline.style.minHeight = Math.max(baseHeight, maxBottom + 8) + 'px';
+            }
+        }
+
+        function toggleCategory(header) {
+            header.parentElement.classList.toggle('collapsed');
         }
 
         function updateTodayLine() {
@@ -834,24 +446,19 @@
             var wrapperRect = wrapper.getBoundingClientRect();
             var monthsRect = monthsEl.getBoundingClientRect();
 
-            var startYear = 2026, startMonth = 4;
-            var todayYear = 2026, todayMonth = 4, todayDay = 29;
-            var totalMonths = 11;
-
-            var monthOffset = (todayYear - startYear) * 12 + (todayMonth - startMonth);
-            var fraction = todayDay / 30;
-            var position = (monthOffset + fraction) / totalMonths;
+            var today = new Date();
+            var days = (today - START_DATE) / (1000 * 60 * 60 * 24);
+            var position = days / TOTAL_DAYS;
 
             var monthsAreaLeft = monthsRect.left - wrapperRect.left;
-            var monthsAreaWidth = monthsRect.width;
-            var left = monthsAreaLeft + position * monthsAreaWidth;
+            var left = monthsAreaLeft + position * monthsRect.width;
 
-            var todayLine = document.getElementById('todayLine');
-            var todayLabel = document.getElementById('todayLabel');
-            todayLine.style.left = left + 'px';
-            todayLabel.style.left = left + 'px';
+            document.getElementById('todayLine').style.left = left + 'px';
+            document.getElementById('todayLabel').style.left = left + 'px';
         }
 
+        // Render all timelines
+        document.querySelectorAll('.task-timeline').forEach(renderTimeline);
         updateTodayLine();
         window.addEventListener('resize', updateTodayLine);
     </script>

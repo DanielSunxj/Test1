@@ -1,0 +1,102 @@
+<h2>甘特图 - 添加功能设计</h2>
+<p class="subtitle">支持添加新的时间段和 Milestone</p>
+
+<div class="options">
+  <div class="option" data-choice="inline" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>行内添加按钮</h3>
+      <p>每行末尾有 "+" 按钮，点击后在该行添加新的时间段或 milestone</p>
+      <div class="mockup" style="margin-top: 12px;">
+        <div style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+          <div style="width: 150px;">modularpd+支持消费</div>
+          <div style="flex:1; height:24px; background:#f0f0f0; border-radius:3px; position:relative;">
+            <div style="position:absolute; left:0; width:8%; height:100%; background:#4CAF50; border-radius:3px;"></div>
+            <div style="position:absolute; left:8%; top:3px; width:14px; height:14px; background:#FF5722; transform:rotate(45deg);"></div>
+          </div>
+          <div style="width: 24px; height: 24px; background: #E3F2FD; border: 1px dashed #2196F3; border-radius: 4px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#2196F3;">+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="modal" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>顶部添加按钮 + 弹窗表单</h3>
+      <p>页面顶部有"添加任务"按钮，点击弹出表单选择类型、时间、负责人等</p>
+      <div class="mockup" style="margin-top: 12px;">
+        <div style="font-size: 12px;">
+          <div style="background:#2196F3; color:white; padding:6px 12px; border-radius:4px; display:inline-block; margin-bottom:8px;">+ 添加任务</div>
+          <div style="border:1px solid #ddd; border-radius:6px; padding:12px; background:white;">
+            <div style="margin-bottom:8px;"><strong>添加新任务</strong></div>
+            <div style="margin-bottom:6px;">类型：[时间段 ○] [Milestone ◆]</div>
+            <div style="margin-bottom:6px;">名称：[________________]</div>
+            <div style="margin-bottom:6px;">Category：[SSOT ▾]</div>
+            <div style="margin-bottom:6px;">日期：[____-__-__]</div>
+            <div style="margin-bottom:6px;">负责人：[________]</div>
+            <div style="background:#4CAF50; color:white; padding:4px 12px; border-radius:4px; display:inline-block;">保存</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="timeline" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>时间轴上直接点击添加</h3>
+      <p>在时间轴区域点击某位置，弹出小菜单选择添加时间段或 milestone</p>
+      <div class="mockup" style="margin-top: 12px;">
+        <div style="font-size: 12px;">
+          <div style="display:flex; align-items:center; gap:4px; margin-bottom:8px;">
+            <div style="width:150px;">任务名称</div>
+            <div style="flex:1; height:24px; background:#f0f0f0; border-radius:3px; position:relative;">
+              <div style="position:absolute; left:30%; top:50%; transform:translate(-50%,-50%); width:20px; height:20px; background:white; border:2px dashed #2196F3; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#2196F3; font-weight:bold;">+</div>
+            </div>
+          </div>
+          <div style="margin-left:154px; border:1px solid #ddd; border-radius:6px; padding:8px; background:white; width:160px;">
+            <div style="padding:4px; cursor:pointer; hover:background:#f5f5f5;">◆ 添加 Milestone</div>
+            <div style="padding:4px; cursor:pointer;">▬ 添加时间段</div>
+            <div style="padding:4px; cursor:pointer;">📋 添加新任务行</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>交互功能确认</h3>
+  <p class="subtitle">选择你需要的功能</p>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="add" onclick="toggleSelect(this)">
+      <div class="letter">1</div>
+      <div class="content">
+        <h3>添加功能</h3>
+        <p>添加新的时间段和 Milestone</p>
+      </div>
+    </div>
+    <div class="option" data-choice="edit" onclick="toggleSelect(this)">
+      <div class="letter">2</div>
+      <div class="content">
+        <h3>编辑功能</h3>
+        <p>点击已有条目可修改名称、日期、负责人</p>
+      </div>
+    </div>
+    <div class="option" data-choice="delete" onclick="toggleSelect(this)">
+      <div class="letter">3</div>
+      <div class="content">
+        <h3>删除功能</h3>
+        <p>删除不需要的时间段或 Milestone</p>
+      </div>
+    </div>
+    <div class="option" data-choice="drag" onclick="toggleSelect(this)">
+      <div class="letter">4</div>
+      <div class="content">
+        <h3>拖拽调整</h3>
+        <p>拖拽时间段边缘调整开始/结束日期</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+{"type":"server-started","port":58942,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:58942","screen_dir":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content","state_dir":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/state"}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/gantt-layouts.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      经典横向时间轴\n      任务在左侧纵向排列，时间轴横向延伸。最直观、最常用的甘特图形式。\n      \n        \n          任务\n          \n            Q2\n            Q3\n            Q4\n          \n          SSOT\n          \n            \n            \n            \n          \n          Ontology\n          \n            \n            \n          \n          Knowledge Agent","choice":"a","id":null,"timestamp":1780023552587}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/gantt-detailed.html"}
+{"source":"user-event","type":"click","text":"1\n      \n        Category 筛选\n        点击 category 名称可折叠/展开该分组","choice":"filter","id":null,"timestamp":1780023691400}
+{"source":"user-event","type":"click","text":"2\n      \n        悬浮详情\n        鼠标悬停在任务条上显示详细信息（负责人等）","choice":"hover","id":null,"timestamp":1780023693002}
+{"source":"user-event","type":"click","text":"4\n      \n        今日标记线\n        显示一条垂直线标记当前日期位置","choice":"today","id":null,"timestamp":1780023695159}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/gantt-milestone.html"}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/gantt-add.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      行内添加按钮\n      每行末尾有 \"+\" 按钮，点击后在该行添加新的时间段或 milestone\n      \n        \n          modularpd+支持消费\n          \n            \n            \n          \n          +","choice":"inline","id":null,"timestamp":1780023938741}
+{"source":"user-event","type":"click","text":"1\n      \n        添加功能\n        添加新的时间段和 Milestone","choice":"add","id":null,"timestamp":1780023948573}
+{"source":"user-event","type":"click","text":"2\n      \n        编辑功能\n        点击已有条目可修改名称、日期、负责人","choice":"edit","id":null,"timestamp":1780023953527}
+{"source":"user-event","type":"click","text":"2\n      \n        编辑功能\n        点击已有条目可修改名称、日期、负责人","choice":"edit","id":null,"timestamp":1780023956053}
+{"source":"user-event","type":"click","text":"4\n      \n        拖拽调整\n        拖拽时间段边缘调整开始/结束日期","choice":"drag","id":null,"timestamp":1780023959489}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/gantt-preview.html"}
+{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/22193-1780023459/content/subtask-designs.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      缩进 + 子标记\n      子任务缩进显示，用较小的标记\n      \n        \n          \n            \n            KAAS 支持多种下游应用\n          \n          \n            \n              \n              Super Agent (GL)\n            \n            \n              \n              PD Guide (Summer)\n            \n            \n              \n              Resolve app (Boyuan)\n            \n            \n              \n              LUPE (Guanming + Linna)","choice":"a","id":null,"timestamp":1780026215002}
+{"source":"user-event","type":"click","text":"2\n      \n        子任务也显示时间轴\n        每个子任务单独一行，可以有自己的时间标记","choice":"timeline-b","id":null,"timestamp":1780026223454}
+{"type":"server-stopped","reason":"idle timeout"}

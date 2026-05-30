@@ -1,0 +1,6 @@
+{
+  "eval_id": 4,
+  "eval_name": "move-milestone",
+  "prompt": "把 E2E Knowledge Eval 下面的 KMAE Dashboard 移到 Knowledge Agent 分类下",
+  "assertions": []
+}

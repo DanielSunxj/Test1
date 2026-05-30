@@ -14,11 +14,9 @@
 ### KMP Migration: Feature & Knowledge (David)
 - [里程碑][Go live] 2026-10-12: Go live
 
-### KMP Migration - Ops Feature（alex）
+### KMP Migration - Ops Feature（Alex）
 - [里程碑][Go live] 2026-10-12: Go live
 
-### contributor运营 (Alex)
-- [里程碑][Go live] 2026-10-12: Go live
 
 ### isg onboarding (Cary)
 - [里程碑][Go live] 2027-01-15: Go live
@@ -33,9 +31,6 @@
 - [里程碑][Go live] 2027-03-30: Go live
 
 ## Ontology
-
-### Top 5 intent MVP with benchmark (Alex)
-- [里程碑][Go live] 2026-06-30: Go live
 
 ### PC First Version Ontology, Ontology platform (Alex,Jiayuan)
 - [里程碑][Go live] 2026-10-12: Go live
@@ -60,40 +55,33 @@
 ### Knowledge Intent Taxonomy Build up (Guanglun & Haodong)
 - [里程碑][Go live] 2026-06-30: Go live
 
-### Ontology based KA
-- [里程碑][Go live] 2026-10-12: Go live
-
-### Super Agent (GL)
-- [里程碑][Ontology MVP 5 Intent] 2026-06-15: MVP
-- [里程碑][Ontology离线验证方案] 2026-06-15: Ontology离线验证
+### Ontology based KA Support Super Agent (GL)
+- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
-### PD Guide (Summer)
-- [里程碑][Ontology MVP 5 Intent] 2026-06-15: MVP
-- [里程碑][Ontology离线验证方案] 2026-06-15: Ontology离线验证
+### Ontology based KA Support PD Guide (Summer)
+- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
-### Resolve App (Boyuan)
-- [里程碑][Ontology MVP 5 Intent] 2026-06-15: MVP
-- [里程碑][Ontology离线验证方案] 2026-06-15: Ontology离线验证
+### Ontology based KA Support Resolve App (Boyuan)
+- [里程碑][MVP 设计方案] 2026-06-15: MVP
+- [里程碑][MVP solution finish] TBD: Ontology离线验证
 - [里程碑][SIT] TBD: SIT
 - [里程碑][UAT] 2026-09-16: UAT
 - [里程碑][Go live] 2026-10-12: Go live
 
-### LUPE (Guanming/Linna)
-- [里程碑][Ontology MVP 5 Intent] 2026-08-14: MVP
-- [里程碑][SIT] 2027-01-15: SIT
-- [里程碑][UAT] 2027-01-15: UAT
+### Ontology based KA Support LUPE (Guanming/Linna)
+- [里程碑][MVP 设计方案] 2026-08-14: MVP
 - [里程碑][Go live] 2027-01-15: Go live
 
-### MBG Repair Bot (Zhuyi)
-- [里程碑][Ontology MVP 5 Intent] 2026-08-14: MVP
-- [里程碑][SIT] 2027-01-15: SIT
-- [里程碑][UAT] 2027-01-15: UAT
+### Ontology based KA Support MBG Repair Bot (Zhuyi)
+- [里程碑][MVP 设计方案] 2026-08-14: MVP
 - [里程碑][Go live] 2027-01-15: Go live
 
 ## E2E Knowledge Eval

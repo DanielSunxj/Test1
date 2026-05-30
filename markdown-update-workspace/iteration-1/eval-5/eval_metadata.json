@@ -1,0 +1,6 @@
+{
+  "eval_id": 5,
+  "eval_name": "add-subtask",
+  "prompt": "在 Knowledge Agent 下面的 KAAS 支持 多种下游应用 这个里程碑下面加一个子任务：Graph Builder (Mingliang)",
+  "assertions": []
+}

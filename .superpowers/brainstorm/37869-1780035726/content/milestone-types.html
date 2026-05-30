@@ -1,0 +1,103 @@
+<h2>Milestone 类型标签设计</h2>
+<p class="subtitle">为不同阶段的 milestone 选择图标和样式</p>
+
+<div class="section">
+  <h3>标准 Milestone 类型</h3>
+  <p>你的项目包含以下里程碑阶段：</p>
+  <ul style="margin: 16px 0; line-height: 2;">
+    <li><strong>Go live</strong> - 上线发布</li>
+    <li><strong>Req. Signoff</strong> - 需求确认</li>
+    <li><strong>Spec. Sign Off</strong> - 规格确认</li>
+    <li><strong>MVP Design</strong> - MVP 设计</li>
+    <li><strong>MVP Solution Finish</strong> - MVP 方案完成</li>
+    <li><strong>SIT Start</strong> - 系统集成测试开始</li>
+    <li><strong>UAT Start</strong> - 用户验收测试开始</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h3>选择设计方案</h3>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="emoji" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 24px; background: #f8f9fa;">
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+        <span style="background: #e3f2fd; padding: 6px 12px; border-radius: 16px; font-size: 13px;">🚀 Go live</span>
+        <span style="background: #fce4ec; padding: 6px 12px; border-radius: 16px; font-size: 13px;">📋 Req. Signoff</span>
+        <span style="background: #f3e5f5; padding: 6px 12px; border-radius: 16px; font-size: 13px;">✅ Spec. Sign Off</span>
+        <span style="background: #e8f5e9; padding: 6px 12px; border-radius: 16px; font-size: 13px;">🎨 MVP Design</span>
+        <span style="background: #fff3e0; padding: 6px 12px; border-radius: 16px; font-size: 13px;">⚡ MVP Solution Finish</span>
+        <span style="background: #e0f7fa; padding: 6px 12px; border-radius: 16px; font-size: 13px;">🔧 SIT Start</span>
+        <span style="background: #ede7f6; padding: 6px 12px; border-radius: 16px; font-size: 13px;">👥 UAT Start</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A: Emoji 图标 + 彩色背景</h3>
+      <p>使用 emoji 作为图标，每个类型有独特的背景色。简洁直观，易于识别。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="svg" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 24px; background: #f8f9fa;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        <span style="background: #1976d2; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">🚀 GO LIVE</span>
+        <span style="background: #d32f2f; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">📋 REQ. SIGNOFF</span>
+        <span style="background: #7b1fa2; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">✅ SPEC. SIGN OFF</span>
+        <span style="background: #388e3c; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">🎨 MVP DESIGN</span>
+        <span style="background: #f57c00; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">⚡ MVP SOLUTION</span>
+        <span style="background: #0097a7; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">🔧 SIT START</span>
+        <span style="background: #512da8; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;">👥 UAT START</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B: 实心胶囊 + 大写标签</h3>
+      <p>使用实心颜色背景，白色文字，更正式专业的外观。适合企业级项目。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="minimal" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding: 24px; background: #f8f9fa;">
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: center;">
+        <span style="border-left: 3px solid #1976d2; padding-left: 8px; font-size: 13px;">Go live</span>
+        <span style="border-left: 3px solid #d32f2f; padding-left: 8px; font-size: 13px;">Req. Signoff</span>
+        <span style="border-left: 3px solid #7b1fa2; padding-left: 8px; font-size: 13px;">Spec. Sign Off</span>
+        <span style="border-left: 3px solid #388e3c; padding-left: 8px; font-size: 13px;">MVP Design</span>
+        <span style="border-left: 3px solid #f57c00; padding-left: 8px; font-size: 13px;">MVP Solution Finish</span>
+        <span style="border-left: 3px solid #0097a7; padding-left: 8px; font-size: 13px;">SIT Start</span>
+        <span style="border-left: 3px solid #512da8; padding-left: 8px; font-size: 13px;">UAT Start</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C: 左侧色条 + 简约标签</h3>
+      <p>使用左侧彩色边框作为视觉区分，文字保持简洁。适合空间有限的场景。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 32px;">
+  <h3>在甘特图中的效果预览</h3>
+  <div class="mockup">
+    <div class="mockup-header">甘特图 Milestone 标签示例</div>
+    <div class="mockup-body" style="padding: 20px;">
+      <div style="display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eee;">
+        <span style="width: 120px; font-size: 13px;">SSOT 项目</span>
+        <div style="position: relative; flex: 1; height: 32px;">
+          <div style="position: absolute; left: 20%; top: 8px; width: 12px; height: 12px; background: #f57c00; transform: rotate(45deg);"></div>
+          <span style="position: absolute; left: calc(20% + 18px); top: 6px; font-size: 11px; background: #fff3e0; padding: 2px 8px; border-radius: 10px;">⚡ MVP Solution Finish</span>
+          <div style="position: absolute; left: 60%; top: 8px; width: 12px; height: 12px; background: #1976d2; transform: rotate(45deg);"></div>
+          <span style="position: absolute; left: calc(60% + 18px); top: 6px; font-size: 11px; background: #e3f2fd; padding: 2px 8px; border-radius: 10px;">🚀 Go live</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px; padding: 12px 0;">
+        <span style="width: 120px; font-size: 13px;">Knowledge Agent</span>
+        <div style="position: relative; flex: 1; height: 32px;">
+          <div style="position: absolute; left: 10%; top: 8px; width: 12px; height: 12px; background: #388e3c; transform: rotate(45deg);"></div>
+          <span style="position: absolute; left: calc(10% + 18px); top: 6px; font-size: 11px; background: #e8f5e9; padding: 2px 8px; border-radius: 10px;">🎨 MVP Design</span>
+          <div style="position: absolute; left: 45%; top: 8px; width: 12px; height: 12px; background: #0097a7; transform: rotate(45deg);"></div>
+          <span style="position: absolute; left: calc(45% + 18px); top: 6px; font-size: 11px; background: #e0f7fa; padding: 2px 8px; border-radius: 10px;">🔧 SIT Start</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

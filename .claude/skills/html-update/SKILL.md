@@ -1,109 +1,185 @@
 ---
 name: html-update
 description: |
-  根据 key milestone.md 生成/更新 milestone.html 甘特图。仅更新 HTML 文件，不修改 markdown 源文件。
+  Generate/update milestone.html Gantt chart from key milestone.md. Only updates the HTML file, does not modify the markdown source. Automatically verifies that project titles in HTML match the markdown source exactly.
 
-  触发场景：
-  - 用户说"更新甘特图"、"更新 HTML"、"刷新 milestone 图"
-  - 用户修改了 milestone.md 后想要同步 HTML
-  - 用户要求重新生成甘特图
+  Trigger scenarios:
+  - User says "update Gantt chart", "update HTML", "refresh milestone chart"
+  - User modified milestone.md and wants to sync HTML
+  - User requests regeneration of the Gantt chart
 ---
 
 # HTML Update
 
-根据 `key milestone.md` 生成/更新 `milestone.html` 甘特图。
+Generate/update `milestone.html` Gantt chart from `key milestone.md`.
 
-**重要：此 skill 仅负责更新 HTML 文件，不修改 markdown 源文件。**
+**Important: This skill only updates the HTML file, it does not modify the markdown source.**
 
-## 数据源
+## Steps
 
-读取 `key milestone.md`（注意文件名有空格）作为数据源。
+1. Run the script to generate HTML:
+   ```bash
+   python .claude/skills/html-update/scripts/generate_html.py "key milestone.md" "milestone.html"
+   ```
+2. The script automatically handles: parse markdown → fill template → generate HTML → verification
+3. Report file location and verification results to the user
 
-### Markdown 格式
+## Script Details
 
-```markdown
-## [Category 名称]
+Script `scripts/generate_html.py` handles everything:
+- **Parse** `key milestone.md`: H2 → Category, H3 → Project (supports English and Chinese parentheses), `- [里程碑][Type]...` → Milestone
+- **Fill** `templates/milestone_template.html` template: inject stats, legend, project rows
+- **Verify**: automatically compare project titles in HTML against markdown source, report match results
 
-### [Project 名称] (负责人)
-- [里程碑][Go live] 日期: Task name
-- [里程碑][SIT] 日期: Task name
+### Template Structure
 
-### [Project 2 名称] (负责人)
-- [里程碑][Go live] 日期: Task name
+The template is a complete HTML file containing:
+- CSS styles (GitHub-style design system)
+- JS rendering logic (milestone marker/label dynamic rendering, collision detection, today marker line)
+- Placeholders: `{{STATS_*}}`, `{{LEGEND_ITEMS}}`, `{{CATEGORIES}}`, `{{TODAY}}`
+
+### Data Flow
+
+```
+key milestone.md → generate_html.py → milestone.html
+                     ↓
+              templates/milestone_template.html
 ```
 
-### 解析规则
+## Markdown Format
+
+```markdown
+## [Category Name]
+
+### [Project Name] (Assignee)
+- [里程碑][Go live] Date: Task name
+- [里程碑][SIT] Date: Task name
+
+### [Project 2 Name] (Assignee)
+- [里程碑][Go live] Date: Task name
+```
+
+### Parsing Rules
 
 1. H2 (`##`) → Category
-2. H3 (`###`) → Project（包含项目名和负责人）
-3. `- [里程碑]...` → Project 下的 Milestone
-4. 每个 Project 渲染为一行，包含多个 milestone marker
+2. H3 (`###`) → Project (supports English parentheses `(name)` and Chinese parentheses `（name）`)
+3. `- [里程碑][Type] Date: Title` → Milestone under the Project
+4. Each Project renders as one row with multiple milestone markers
+5. TBD-date milestones are not rendered
 
-## 执行步骤
+## HTML Output Specification
 
-1. 读取 `key milestone.md`
-2. 解析 category、任务、日期、负责人
-3. 生成 `milestone.html`（单文件，包含所有 CSS/JS）
-4. 告知用户文件位置
+### Layout
+- Grid: `grid-template-columns: 240px 1fr`
+- Grouped by category, each with a colored header bar
+- Horizontal timeline: 2026-05 to 2027-03 (11 months)
+- Today red vertical line spans the entire Gantt chart
+- Single file, all CSS/JS included
 
-## HTML 输出规范
+### Rendering Approach
 
-### 布局
-- Grid: `grid-template-columns: 240px 1fr 60px`
-- 按 category 分组，每组有彩色标题栏
-- 横向时间轴：2026-05 至 2027-03（11个月）
-- 今日红色垂直线贯穿整个甘特图
+Use JS dynamic rendering for milestones instead of hardcoded HTML:
+1. `task-timeline` stores JSON data in the `data-milestones` attribute
+2. On page load, JS iterates all `.task-timeline`, parses JSON and creates marker/label elements
+3. Same-date markers stack vertically, labels align with their corresponding markers, only shift down on horizontal overlap
 
-### 项目行（Project Row）
+### Project Row
 
-每个 H3 project 渲染为一个 `task-row`：
-- `task-name` 显示项目名称和负责人
-- `task-timeline` 包含该 project 的所有 milestone markers
-- `data-assignee` 属性存储项目负责人
+Each H3 project renders as a `task-row`:
+- `task-name` displays project name and assignee, using `align-items: flex-start` top alignment
+- `task-timeline` uses `data-milestones` JSON attribute to store milestone data, rendered dynamically by JS
+- `task-timeline` has `overflow: hidden` to clip labels that extend beyond the row boundary
+- `data-assignee` attribute stores the project assignee
+- Grid row uses `align-items: start` to ensure all columns are top-aligned
 
 ```html
 <div class="task-row" data-assignee="GL">
     <div class="task-name">Super Agent</div>
-    <div class="task-timeline">
-        <!-- 多个 milestone marker -->
-    </div>
-    <div class="task-actions">
-        <button class="btn-add" onclick="addTask(this)">+</button>
-    </div>
+    <div class="task-timeline" data-milestones='[{"date":"2026-06-15","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]'></div>
 </div>
 ```
 
-### 里程碑标记（多 marker）
+### Milestone Rendering (JS Dynamic)
 
-同一行内多个 marker 各自按日期定位：
+**Do not** hardcode marker/label in HTML. Use `data-milestones` JSON + JS rendering:
 
-```html
-<div class="milestone-marker" style="left: 5.45%;" data-date="2026-06-15" data-icon="🚀" data-type="Ontology MVP 5 Intent" data-title="MVP"></div>
-<div class="milestone-label" style="left: calc(5.45% + 24px);">Ontology MVP 5 Intent<br>2026-06-15</div>
+```javascript
+// data-milestones JSON format
+[{"date":"2026-06-15","icon":"🎯","type":"MVP Design","title":"MVP"}, ...]
 
-<div class="milestone-marker" style="left: 49.09%;" data-date="2026-10-12" data-icon="🚀" data-type="Go live" data-title="Go live"></div>
-<div class="milestone-label" style="left: calc(49.09% + 24px);">Go live<br>2026-10-12</div>
+// JS rendering logic:
+// 1. Parse JSON, calculate left percentage for each milestone
+// 2. Same-date markers stack vertically (_row index)
+// 3. Labels align with their corresponding marker top (top: markerTop), shift down only after collision detection
+// 4. TBD-date milestones are not rendered
 ```
 
-### 行高自适应
+**Same-date stacking**: When multiple milestones are on the same date, markers are vertically offset (`top: 4px + _row * 36px`), labels are spaced 4px apart.
 
-多 milestone 项目的 `task-timeline` 使用 `min-height` 根据 milestone 数量自动调整：
-- 1 milestone: 28px（保持现有）
-- 2-3 milestones: 56px
-- 4+ milestones: 84px
+**Label-Marker Alignment + Collision Detection**:
+- Each label's initial `top` is set to its corresponding marker's position, keeping icon and text vertically aligned
+- Labels are placed to the RIGHT of the marker by default; if not enough space, they flip to the LEFT side
+- A new label is only shifted down when it overlaps with an already-placed label both horizontally and vertically
+- Labels are clamped to stay within the visible container bounds (no overflow clipping)
 
-Milestone label 使用 `top` 偏移避免重叠，按顺序错开排列。
+**Row Height Auto-adjustment**: Rendering uses a two-pass approach: first all markers and labels are measured and positioned (with collision detection), then `min-height` is set based on the final positions of all placed labels (`maxBottom + 8px`). This ensures the row is tall enough to contain all labels without overflow.
 
-### 负责人
-使用 `data-assignee` 属性，多个 owner 用 `&#10;` 分隔，悬停时显示。
+### TBD Handling
 
-### 今日标记线
-动态计算位置：`(todayOffset / totalMonths) * monthsAreaWidth`
+Milestones with `TBD` date are **not rendered** in HTML. They remain in the markdown data source only.
 
-### 图例
-仅显示当前数据中存在的里程碑类型图标。
+### Assignees
+Uses `data-assignee` attribute, multiple owners separated by `&#10;`. JS renders assignees as `.task-assignee` badges on page load, displayed next to the project name.
 
-### 交互
-- 每行末尾 "+" 按钮
-- 折叠/展开 category
-- 悬停显示负责人和里程碑详情
+### Today Marker Line
+Dynamically calculated position: `(todayOffset / totalDays) * 100%`, using `START_DATE` and `TOTAL_DAYS` constants.
+
+### Legend
+Only displays milestone type icons that exist in the current data.
+
+### Interactions
+- Collapse/expand categories
+- Hover to show milestone details
+
+## Verification
+
+The script automatically runs verification, no manual action needed. Verification logic is built into `generate_html.py`:
+
+1. Extract project name list from markdown
+2. Extract `.task-name` text from generated HTML
+3. Compare item by item, report match results
+4. If differences exist, list specific mismatches
+
+Script output example:
+```
+--- Verification ---
+Markdown projects: 25
+HTML projects:     25
+Verification passed: all project names match!
+```
+
+### Verification Example
+
+**Project names extracted from Markdown**:
+```
+modular PD support downstream
+90% of MBG Onboarding
+ukm chatbot
+KMP Migration: Feature & Knowledge
+```
+
+**Project names extracted from HTML**:
+```
+modular PD support downstream
+90% of MBG Onboarding
+ukm chatbot
+KMP Migration: Feature & Knowledge
+```
+
+**Verification result**: 4/4 match, passed.
+
+### Common Issues
+
+- **Project name truncated**: Check if H3 parsing correctly handles special characters like colons, slashes
+- **Order inconsistency**: HTML project order must match markdown order
+- **Extra or missing projects**: Usually caused by parsing missing or including extra H3 lines
