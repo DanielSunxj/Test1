@@ -226,7 +226,7 @@
     <div class="title" id="batch-title"></div>
     <div class="batch-nav">
       <button id="btn-prev" onclick="B.goPrev()" disabled>&larr; 上一个</button>
-      <button class="skip-btn" onclick="B.goNext()">跳过 &rarr;</button>
+      <button class="skip-btn" id="btn-skip" onclick="B.goNext()">跳过 &rarr;</button>
       <button id="btn-next" onclick="B.goNext()">下一个 &rarr;</button>
     </div>
   </div>
@@ -321,10 +321,23 @@ var B = (function() {
   }
 
   function renderAll() {
+    if (!projects.length) {
+      el('batch-title').innerHTML = '<span class="proj-count">无项目</span>';
+      el('progress-bar').innerHTML = '';
+      el('project-card').innerHTML = '<div class="no-milestones">无项目</div>';
+      el('btn-prev').disabled = true;
+      el('btn-next').disabled = true;
+      el('btn-skip').disabled = true;
+      updateCounter();
+      return;
+    }
     renderTitle();
     renderProgressBar();
     renderCard();
     el('btn-prev').disabled = state.current === 0;
+    var isLast = state.current === projects.length - 1;
+    el('btn-next').disabled = isLast;
+    el('btn-skip').style.display = isLast ? 'none' : '';
     updateCounter();
   }
 
