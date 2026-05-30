@@ -30,15 +30,39 @@
 
   var fl = document.getElementById('form-list');
   d.milestones.forEach(function(m, i) {
-    var checked = m.source === 'TBD' ? ' checked' : '';
+    var checked = m.source === 'TBD';
+    var hidden = checked ? '' : 'display:none';
     fl.innerHTML += '<div style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border)">' +
-      '<input type="checkbox" id="ms' + i + '" data-type="' + m.type + '"' + checked + ' style="width:18px;height:18px;cursor:pointer;flex-shrink:0">' +
+      '<input type="checkbox" id="ms' + i + '" data-type="' + m.type + '"' + (checked ? ' checked' : '') + ' style="width:18px;height:18px;cursor:pointer;flex-shrink:0">' +
       '<label for="ms' + i + '" style="cursor:pointer;flex-shrink:0;font-size:0.9rem">' + m.icon + ' ' + m.type + '</label>' +
       '<span style="color:var(--text-tertiary);font-size:0.8rem">' + (m.source === 'TBD' ? '(当前 TBD)' : '缺失') + '</span>' +
-      '<input type="text" id="date' + i + '" placeholder="YYYY-MM-DD" style="margin-left:auto;width:140px;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg-primary);color:var(--text-primary)">' +
+      '<div class="date-wrap" id="dw' + i + '" style="margin-left:auto;display:flex;align-items:center;gap:0.5rem;transition:all 0.15s">' +
+      '<input type="text" id="date' + i + '" placeholder="YYYY-MM-DD" style="width:140px;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg-primary);color:var(--text-primary)">' +
+      '<span class="date-ok" id="ok' + i + '" style="font-size:0.85rem;display:none">✓</span>' +
+      '</div>' +
       '</div>';
   });
   if (!d.milestones.length) fl.innerHTML = '<div style="color:var(--text-success);font-size:0.85rem">所有里程碑已完整</div>';
+
+  // Toggle date input visibility when checkbox changes
+  var dateRe = /^\d{4}-\d{2}-\d{2}$/;
+  d.milestones.forEach(function(m, i) {
+    var cb = document.getElementById('ms' + i);
+    var dw = document.getElementById('dw' + i);
+    var di = document.getElementById('date' + i);
+    var ok = document.getElementById('ok' + i);
+
+    function toggle() {
+      dw.style.display = cb.checked ? 'flex' : 'none';
+      if (!cb.checked) { di.value = ''; ok.style.display = 'none'; }
+    }
+    toggle(); // set initial state for TBD items
+
+    cb.addEventListener('change', toggle);
+    di.addEventListener('input', function() {
+      ok.style.display = (dateRe.test(di.value.trim()) && di.value.trim().substring(0,4) >= '2026' && di.value.trim().substring(0,4) <= '2027') ? 'inline' : 'none';
+    });
+  });
 
   document.getElementById('submit-btn').addEventListener('click', function() {
     var s = [];
