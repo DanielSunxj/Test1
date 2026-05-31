@@ -170,7 +170,7 @@
 
         <div class="gantt-wrapper">
             <div class="gantt-today-line" id="todayLine"></div>
-            <div class="gantt-today-label" id="todayLabel">Today 2026-05-31</div>
+            <div class="gantt-today-label" id="todayLabel">Today</div>
 
             <div class="timeline-header">
                 <div class="col-label">Project Name</div>
@@ -433,6 +433,10 @@
             var monthsRect = monthsEl.getBoundingClientRect();
 
             var today = new Date();
+            var yyyy = today.getFullYear();
+            var mm = String(today.getMonth() + 1).padStart(2, '0');
+            var dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('todayLabel').textContent = 'Today ' + yyyy + '-' + mm + '-' + dd;
             var days = (today - START_DATE) / (1000 * 60 * 60 * 24);
             var position = days / TOTAL_DAYS;
 
