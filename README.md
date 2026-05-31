@@ -1,0 +1,135 @@
+# UKM Tracking — Project Cockpit
+
+A lightweight project management cockpit for weekly review, cross-team coordination, and milestone tracking. Built as a set of Claude Code skills that maintain markdown data files and generate HTML visualizations.
+
+## Architecture
+
+```
+project-cockpit.md          ← 项目状态数据（status, risk, dependency）
+        ↓
+  generate_cockpit.py       → project-cockpit.html   (管理卡片 + 紧凑时间线)
+
+key milestone.md            ← 里程碑时间线数据
+        ↓
+  generate_html.py          → milestone.html          (独立甘特图)
+```
+
+两个数据源通过**项目名称**关联（自动去除负责人后缀后匹配）。
+
+## 数据文件
+
+### `project-cockpit.md`
+
+项目状态的唯一数据源。每个项目包含：
+
+| 字段 | 说明 |
+|------|------|
+| owner | 负责人 |
+| collaborating_teams | 协作团队 |
+| status | Green / Yellow / Red |
+| last_updated | 最后更新日期 |
+| summary | 一句话状态判断 |
+| this_week | 本周进展 |
+| next_week | 下周重点 |
+| current_phase | Planning / Build / Delivery |
+| next_milestone | 下一个关键节点 |
+| top_risk | 主要风险 |
+| dependency | 外部依赖 |
+| support_needed | 需要的支持 |
+| confidence | High / Medium / Low |
+| weekly_review | 是否需要周会讨论 |
+
+### `key milestone.md`
+
+里程碑时间线数据。格式：
+
+```markdown
+## Category
+
+### Project Name (Owner)
+- [里程碑][Type] YYYY-MM-DD: Title
+```
+
+## Skills
+
+### 项目驾驶舱（Project Cockpit）
+
+| Skill | 触发词 | 功能 |
+|-------|--------|------|
+| `project-intake` | "新建项目"、"add a new project" | 在 project-cockpit.md 中创建新项目条目 |
+| `project-status-update` | "更新项目状态"、"update project status" | 更新状态、摘要、本周/下周进展 |
+| `weekly-summary` | "weekly summary"、"周会准备" | 生成 project-cockpit.html 管理视图 |
+
+### 里程碑管理（Milestone）
+
+| Skill | 触发词 | 功能 |
+|-------|--------|------|
+| `milestone-update` | "加一个里程碑"、"修改 milestone" | 在 key milestone.md 中增删改查里程碑 |
+| `milestone-check` | "检查 milestone 完整性"、"哪些项目缺了关键时间点" | 批量检查里程碑类型是否完整，TBD 日期提醒 |
+| `timeline-render` | "update Gantt chart"、"刷新时间线" | 生成 milestone.html 甘特图 |
+
+### 旧版 Skills（保留兼容）
+
+| Skill | 新名称 | 说明 |
+|-------|--------|------|
+| `markdown-update` | `milestone-update` | 已重命名 |
+| `markdown-check` | `milestone-check` | 已重命名 |
+| `html-update` | `timeline-render` | 已重命名 |
+
+## 典型工作流
+
+### 周会前准备
+
+```
+1. 更新项目状态
+   → /project-status-update
+   → 更新各项目的 status / summary / this_week / next_week
+
+2. 检查里程碑完整性
+   → /milestone-check
+   → 批量检查哪些项目缺少关键节点或有 TBD 日期
+
+3. 生成周会视图
+   → /weekly-summary
+   → 生成 project-cockpit.html，按 Red > Yellow > Green 排序
+```
+
+### 日常维护
+
+```
+新增项目 → /project-intake
+修改里程碑 → /milestone-update
+刷新甘特图 → /timeline-render
+```
+
+## 页面说明
+
+### `project-cockpit.html`（主页面）
+
+周会用的主视图，包含：
+
+1. **顶部汇总栏** — Green/Yellow/Red 项目数量 + 周会讨论数
+2. **项目管理卡片** — 每个项目的完整状态摘要
+3. **紧凑时间线** — 辅助查看里程碑节奏
+
+项目按管理优先级排序：Red 优先，其次是 Yellow，最后是 Green。
+
+### `milestone.html`（辅助页面）
+
+独立的里程碑甘特图，按分类展示所有项目的时间线。
+
+## 本地运行
+
+```bash
+# 生成管理视图
+python scripts/generate_cockpit.py project-cockpit.md "key milestone.md" project-cockpit.html
+
+# 生成甘特图
+python .claude/skills/timeline-render/scripts/generate_html.py "key milestone.md" milestone.html
+```
+
+## 测试
+
+```bash
+pytest tests/ -v
+```
