@@ -193,8 +193,6 @@
         var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
         var MARKER_BASE_TOP = 4;
         var MARKER_HEIGHT = 36;
-        var LABEL_HEIGHT = 28;
-        var LABEL_GAP = 4;
 
         function dateToPercent(dateStr) {
             if (!dateStr || dateStr === 'TBD') return null;
@@ -226,13 +224,10 @@
                 if (dateSlots[k] > maxRows) maxRows = dateSlots[k];
             });
 
-            // Set row height — will be updated after labels are placed
             var baseHeight = 28;
             timeline.style.minHeight = baseHeight + 'px';
 
-            // Render each milestone — two passes: measure+place, then set height
-            var placedLabels = []; // { el, left, top, width, height }
-
+            // Render each milestone
             milestones.forEach(function(m, i) {
                 var pct = dateToPercent(m.date);
                 if (pct === null) return; // skip TBD
@@ -249,58 +244,7 @@
                 marker.style.top = markerTop + 'px';
                 timeline.appendChild(marker);
 
-                // Measure label dimensions off-screen
-                var label = document.createElement('div');
-                label.className = 'milestone-label';
-                label.innerHTML = m.type + '<br>' + m.date;
-                label.style.left = '0px';
-                label.style.top = '-9999px';
-                timeline.appendChild(label);
-                var labelWidth = label.offsetWidth || 120;
-                var labelHeight = label.offsetHeight || LABEL_HEIGHT;
-
-                // Choose side: right if fits, otherwise left
-                var markerLeftPx = (pct / 100) * timeline.offsetWidth;
-                var rightSpace = timeline.offsetWidth - markerLeftPx;
-                var placeRight = rightSpace >= labelWidth + 8;
-
-                var labelLeftPx;
-                if (placeRight) {
-                    labelLeftPx = markerLeftPx + 24;
-                } else {
-                    labelLeftPx = markerLeftPx - 24 - labelWidth;
-                }
-
-                // Collision detection — push down on overlap
-                var labelTop = markerTop;
-                for (var j = 0; j < placedLabels.length; j++) {
-                    var p = placedLabels[j];
-                    var overlapX = labelLeftPx < p.left + p.width && labelLeftPx + labelWidth > p.left;
-                    var overlapY = labelTop < p.top + p.height && labelTop + labelHeight > p.top;
-                    if (overlapX && overlapY) {
-                        labelTop = p.top + p.height + LABEL_GAP;
-                    }
-                }
-
-                // Clamp label horizontally
-                if (labelLeftPx < 0) labelLeftPx = 0;
-                if (labelLeftPx + labelWidth > timeline.offsetWidth) {
-                    labelLeftPx = timeline.offsetWidth - labelWidth;
-                }
-
-                label.style.left = labelLeftPx + 'px';
-                label.style.top = labelTop + 'px';
-                placedLabels.push({ el: label, left: labelLeftPx, top: labelTop, width: labelWidth, height: labelHeight });
             });
-
-            // Set final row height based on all placed labels
-            if (placedLabels.length) {
-                var maxBottom = 0;
-                placedLabels.forEach(function(p) {
-                    if (p.top + p.height > maxBottom) maxBottom = p.top + p.height;
-                });
-                timeline.style.minHeight = Math.max(baseHeight, maxBottom + 8) + 'px';
-            }
         }
 
         function toggleCategory(header) {
