@@ -98,6 +98,13 @@
         .milestone-marker::before { content: attr(data-icon); }
         .milestone-marker:hover { transform: scale(1.2); }
 
+        .milestone-connector {
+            position: absolute;
+            width: 2px;
+            background: var(--border-default);
+            pointer-events: none;
+        }
+
         .milestone-card {
             position: fixed;
             display: none;
@@ -284,6 +291,16 @@
                 marker.style.left = pct + '%';
                 marker.style.top = markerTop + 'px';
                 timeline.appendChild(marker);
+
+                // Connector line for same-date markers
+                if (m._row > 0) {
+                    var connector = document.createElement('div');
+                    connector.className = 'milestone-connector';
+                    connector.style.left = 'calc(' + pct + '% + 9px)';
+                    connector.style.top = (MARKER_BASE_TOP + (m._row - 1) * MARKER_HEIGHT + 18) + 'px';
+                    connector.style.height = (MARKER_HEIGHT - 18) + 'px';
+                    timeline.appendChild(connector);
+                }
 
                 marker.addEventListener('mouseenter', function() {
                     showCard(marker, m);
