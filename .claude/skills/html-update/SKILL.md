@@ -21,22 +21,24 @@ Generate/update `milestone.html` Gantt chart from `key milestone.md`.
    ```bash
    python .claude/skills/html-update/scripts/generate_html.py "key milestone.md" "milestone.html"
    ```
-2. The script automatically handles: parse markdown → fill template → generate HTML → verification
+2. The script automatically handles: parse markdown → inject data → generate HTML → verification
 3. Report file location and verification results to the user
 
 ## Script Details
 
 Script `scripts/generate_html.py` handles everything:
 - **Parse** `key milestone.md`: H2 → Category, H3 → Project (supports English and Chinese parentheses), `- [里程碑][Type]...` → Milestone
-- **Fill** `templates/milestone_template.html` template: inject stats, legend, project rows
-- **Verify**: automatically compare project titles in HTML against markdown source, report match results
+- **Inject** `MILESTONE_DATA` JS block into template: the script outputs a `var MILESTONE_DATA = [...]` data structure
+- **Verify**: automatically compare project titles in generated data against markdown source, report match results
 
 ### Template Structure
 
 The template is a complete HTML file containing:
 - CSS styles (GitHub-style design system)
-- JS rendering logic (milestone marker/label dynamic rendering, collision detection, today marker line)
-- Placeholders: `{{STATS_*}}`, `{{LEGEND_ITEMS}}`, `{{CATEGORIES}}`, `{{TODAY}}`
+- JS rendering logic (data-driven: computes timeline range, stats, month headers, category DOM, today line from `MILESTONE_DATA`)
+- Single placeholder: `{{MILESTONE_DATA}}` — replaced by the JS data block
+
+The template does NOT contain hard-coded stats, month headers, or category DOM. All content is rendered at runtime by JS from the inline data.
 
 ### Data Flow
 
@@ -44,6 +46,8 @@ The template is a complete HTML file containing:
 key milestone.md → generate_html.py → milestone.html
                      ↓
               templates/milestone_template.html
+                     ↓
+              JS renders everything from MILESTONE_DATA
 ```
 
 ## Markdown Format
@@ -72,7 +76,7 @@ key milestone.md → generate_html.py → milestone.html
 The script automatically runs verification, no manual action needed. Verification logic is built into `generate_html.py`:
 
 1. Extract project name list from markdown
-2. Extract `.task-name` text from generated HTML
+2. Extract project names from the generated `MILESTONE_DATA` JSON
 3. Compare item by item, report match results
 4. If differences exist, list specific mismatches
 
@@ -94,7 +98,7 @@ ukm chatbot
 KMP Migration: Feature & Knowledge
 ```
 
-**Project names extracted from HTML**:
+**Project names extracted from MILESTONE_DATA**:
 ```
 modular PD support downstream
 90% of MBG Onboarding
@@ -107,5 +111,5 @@ KMP Migration: Feature & Knowledge
 ### Common Issues
 
 - **Project name truncated**: Check if H3 parsing correctly handles special characters like colons, slashes
-- **Order inconsistency**: HTML project order must match markdown order
+- **Order inconsistency**: MILESTONE_DATA project order must match markdown order
 - **Extra or missing projects**: Usually caused by parsing missing or including extra H3 lines
