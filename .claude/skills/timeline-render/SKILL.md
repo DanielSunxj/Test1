@@ -19,7 +19,7 @@ Generate/update `milestone.html` Gantt chart from `key milestone.md`.
 
 1. Run the script to generate HTML:
    ```bash
-   python .claude/skills/html-update/scripts/generate_html.py "key milestone.md" "milestone.html"
+   python .claude/skills/timeline-render/scripts/generate_html.py "key milestone.md" "milestone.html"
    ```
 2. The script automatically handles: parse markdown → inject data → generate HTML → verification
 3. Report file location and verification results to the user
