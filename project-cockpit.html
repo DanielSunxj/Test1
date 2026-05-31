@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Cockpit</title>
+    <style>
+        :root {
+            --bg-primary: #FAFBFC;
+            --bg-card: #FFFFFF;
+            --bg-muted: #F6F8FA;
+            --border-default: #E1E4E8;
+            --border-muted: #EBEEF1;
+            --text-primary: #1F2328;
+            --text-secondary: #57606A;
+            --text-muted: #8B949E;
+            --green: #1A7F37;
+            --green-bg: #DAFBE1;
+            --yellow: #9A6700;
+            --yellow-bg: #FFF8C5;
+            --red: #CF222E;
+            --red-bg: #FFEBE9;
+            --purple: #8250DF;
+            --blue: #0969DA;
+            --shadow-sm: 0 1px 2px rgba(27,31,36,0.04);
+            --shadow-md: 0 3px 6px rgba(27,31,36,0.06);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 32px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .page-header p { font-size: 15px; color: var(--text-secondary); }
+
+        /* Summary bar */
+        .summary-bar { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+        .summary-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+            border: 1px solid var(--border-default);
+        }
+        .summary-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .chip-green .dot { background: var(--green); }
+        .chip-yellow .dot { background: var(--yellow); }
+        .chip-red .dot { background: var(--red); }
+        .chip-review .dot { background: var(--purple); }
+
+        /* Project cards */
+        .card-list { display: grid; gap: 16px; margin-bottom: 40px; }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--border-muted);
+        }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+        .card-meta { font-size: 12px; color: var(--text-secondary); }
+        .status-badge {
+            padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+            white-space: nowrap;
+        }
+        .status-green { background: var(--green-bg); color: var(--green); }
+        .status-yellow { background: var(--yellow-bg); color: var(--yellow); }
+        .status-red { background: var(--red-bg); color: var(--red); }
+
+        .card-body { padding: 16px 20px; }
+        .card-summary {
+            font-size: 14px; color: var(--text-secondary);
+            margin-bottom: 12px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .card-section {
+            background: var(--bg-muted);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+        .card-section-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px;
+        }
+        .card-section-value { font-size: 13px; color: var(--text-primary); }
+        .card-section-value.risk { color: var(--red); }
+        .card-section-value.dep { color: var(--yellow); }
+        .card-section-value.support { color: var(--purple); }
+
+        .card-meta-bar {
+            display: flex; gap: 16px; padding: 10px 20px;
+            background: var(--bg-muted); border-top: 1px solid var(--border-muted);
+            font-size: 12px; color: var(--text-secondary);
+        }
+        .card-meta-bar span { display: inline-flex; align-items: center; gap: 4px; }
+
+        /* Compact timeline */
+        .timeline-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .timeline-section-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-muted);
+            background: var(--bg-muted);
+        }
+        .timeline-section-header h2 { font-size: 16px; font-weight: 600; }
+        .timeline-section-header p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+        .tl-header-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            padding: 8px 20px;
+            border-bottom: 1px solid var(--border-muted);
+            background: var(--bg-muted);
+        }
+        .tl-header-row .tl-label {
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.5px; color: var(--text-muted);
+        }
+        .tl-months {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            font-size: 11px; color: var(--text-muted);
+        }
+
+        .tl-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: center;
+            padding: 8px 20px;
+            min-height: 44px;
+            border-bottom: 1px solid var(--border-muted);
+        }
+        .tl-row:last-child { border-bottom: none; }
+        .tl-project-name {
+            font-size: 13px; color: var(--text-primary);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            padding-right: 12px;
+        }
+        .tl-timeline-area { position: relative; height: 28px; }
+        .tl-marker {
+            position: absolute; top: 8px;
+            width: 10px; height: 10px;
+            transform: rotate(45deg);
+            border-radius: 2px;
+        }
+        .tl-marker.go-live { background: var(--blue); }
+        .tl-marker.req-lock { background: var(--purple); }
+        .tl-marker.req-spec { background: var(--purple); opacity: 0.7; }
+        .tl-marker.mvp-design { background: var(--green); }
+        .tl-marker.mvp-finish { background: var(--yellow); }
+        .tl-marker.sit { background: #0097a7; }
+        .tl-marker.uat { background: var(--purple); opacity: 0.6; }
+        .tl-marker.unknown { background: var(--text-muted); }
+
+        /* Warnings */
+        .warnings {
+            margin-top: 24px; padding: 16px 20px;
+            background: var(--yellow-bg); border: 1px solid var(--yellow);
+            border-radius: var(--radius-md);
+        }
+        .warnings h3 { font-size: 14px; font-weight: 600; color: var(--yellow); margin-bottom: 8px; }
+        .warnings ul { font-size: 13px; color: var(--text-secondary); padding-left: 16px; }
+        .warnings li { margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="page-header">
+        <h1>Project Cockpit</h1>
+        <p>Weekly project review — status summary, risks, dependencies, and timeline context</p>
+    </div>
+
+    <div class="summary-bar">
+        <div class="summary-chip chip-green"><span class="dot"></span>16 Green</div>
+        <div class="summary-chip chip-yellow"><span class="dot"></span>6 Yellow</div>
+        <div class="summary-chip chip-red"><span class="dot"></span>1 Red</div>
+        <div class="summary-chip chip-review"><span class="dot"></span>7 Weekly Review</div>
+    </div>
+
+    <div class="card-list">
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">1st bad case verify</div>
+                <div class="card-meta">Owner: Guanming, Linna · Teams: E2E</div>
+            </div>
+            <span class="status-badge status-red">Red</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Go live date is before SIT/UAT — timeline is broken.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Investigating timeline mismatch.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Replan timeline and confirm feasibility.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">Go live scheduled before SIT and UAT.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">Test environment and test cases</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Escalate timeline conflict to management.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: Low</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">KMP Migration: Feature & Knowledge</div>
+                <div class="card-meta">Owner: David · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Req. lock approaching, spec sign off not yet confirmed.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Req. lock preparation.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Lock requirements and start spec.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-06-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">Spec sign off timeline may slip.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">Stakeholder availability</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm spec review participants.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">ESS sunset</div>
+                <div class="card-meta">Owner: Alex, GL · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Dependent on upstream team readiness.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Sunset planning.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Confirm scope with upstream.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-07-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">Upstream dependency unclear.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">Upstream team readiness</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm upstream commitment.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">HCS Upgrade by Q</div>
+                <div class="card-meta">Owner: Summer · Teams: KA</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Multiple phases ahead, need to confirm next phase scope.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Phase 1 finalization.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Confirm phase 2 scope.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">Phase 2 scope unclear.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">Q team</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm phase 2 commitment.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Delivery</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Ontology based KA Support Super Agent</div>
+                <div class="card-meta">Owner: GL · Teams: KA, Ontology, Search</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">MVP on track, but SIT not locked.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Tooltip and milestone cleanup.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Lock SIT and confirm UAT owner.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">MVP Design | 2026-06-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">Search team dependency unresolved.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">Search API readiness</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm Search owner and delivery commitment.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Ontology based KA Support PD Guide</div>
+                <div class="card-meta">Owner: Summer · Teams: KA, PD</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">MVP on track, SIT TBD.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">MVP work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue MVP development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">MVP Design | 2026-06-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">SIT date not confirmed.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">SIT environment</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm SIT date and environment.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Ontology based KA Support Resolve App</div>
+                <div class="card-meta">Owner: Boyuan · Teams: KA, Ontology</div>
+            </div>
+            <span class="status-badge status-yellow">Yellow</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">MVP on track, SIT not locked.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">MVP development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue MVP and prepare SIT.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-06-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value risk">SIT date not confirmed.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value dep">SIT environment</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value support">Confirm SIT timeline.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: Medium</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">modular PD support downstream</div>
+                <div class="card-meta">Owner: Jinrui · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Final integration work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Prepare go live checklist.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Delivery</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">90% of MBG Onboarding</div>
+                <div class="card-meta">Owner: Theo, Jiayuan · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Continued onboarding work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue next batch.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-07-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">ukm chatbot</div>
+                <div class="card-meta">Owner: Jiayuan · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Continued development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue features.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-07-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">KMP Migration - Ops Feature</div>
+                <div class="card-meta">Owner: Alex · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track, parallel to Feature & Knowledge migration.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Req. lock preparation.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Lock requirements.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-06-15</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">isg onboarding</div>
+                <div class="card-meta">Owner: Cary · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Early planning, timeline is stable.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Initial requirements gathering.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue requirements.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-08-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">ISG Knowledge Governence</div>
+                <div class="card-meta">Owner: Cary · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Early planning, timeline is stable.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Initial requirements gathering.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue requirements.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-08-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">AI Editor</div>
+                <div class="card-meta">Owner: Jiayuan · Teams: SSOT</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">Early stage, timeline stable.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Initial planning.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue planning.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-09-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">PC First Version Ontology, Ontology platform</div>
+                <div class="card-meta">Owner: Alex, Jiayuan · Teams: Ontology</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Ontology development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-10-12</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Lite Knowledge Agent Support superagent</div>
+                <div class="card-meta">Owner: GL · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Final touches.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Go live prep.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Delivery</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Knowledge Quality: hotips;PD</div>
+                <div class="card-meta">Owner: Jinrui · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Knowledge quality work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Knowledge Quality: How to</div>
+                <div class="card-meta">Owner: Huanan · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Knowledge quality work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Knowledge Intent Taxonomy Build up</div>
+                <div class="card-meta">Owner: Guanglun, Haodong · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Taxonomy work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Ontology based KA Support LUPE</div>
+                <div class="card-meta">Owner: Guanming, Linna · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Requirements work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue requirements.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-07-01</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Ontology based KA Support MBG Repair Bot</div>
+                <div class="card-meta">Owner: Zhuyi · Teams: KA</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Requirements work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue requirements.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Req. lock | 2026-07-01</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Planning</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">KMAE Dashboard</div>
+                <div class="card-meta">Owner: Team · Teams: E2E</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Dashboard development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue development.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+        <div class="project-card">
+        <div class="card-header">
+            <div>
+                <div class="card-title">KMAE Datalake</div>
+                <div class="card-meta">Owner: Mingliang · Teams: E2E</div>
+            </div>
+            <span class="status-badge status-green">Green</span>
+        </div>
+        <div class="card-body">
+            <div class="card-summary">On track for go live.</div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">This Week</div>
+                    <div class="card-section-value">Datalake work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Week</div>
+                    <div class="card-section-value">Continue work.</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Next Milestone</div>
+                    <div class="card-section-value">Go live | 2026-06-30</div>
+                </div>
+            </div>
+            <div class="card-grid">
+                <div class="card-section">
+                    <div class="card-section-label">Top Risk</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Dependency</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-label">Support Needed</div>
+                    <div class="card-section-value ">None</div>
+                </div>
+            </div>
+        </div>
+        <div class="card-meta-bar">
+            <span>Phase: Build</span>
+            <span>Confidence: High</span>
+            <span>Updated: 2026-05-31</span>
+        </div>
+    </div>
+    </div>
+
+    <div class="timeline-section">
+        <div class="timeline-section-header">
+            <h2>Timeline</h2>
+            <p>Compact milestone view — same project order as above</p>
+        </div>
+        <div class="tl-header-row">
+            <div class="tl-label">Project</div>
+            <div class="tl-months">
+                <div>Jun</div><div>Jul</div><div>Aug</div><div>Sep</div><div>Oct</div>
+                <div>Nov</div><div>Dec</div><div>Jan</div><div>Feb</div><div>Mar</div>
+            </div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="1st bad case verify">1st bad case verify</div>
+            <div class="tl-timeline-area"><div class="tl-marker sit" title="SIT: 2026-09-01" style="left:30.7%;"></div><div class="tl-marker uat" title="UAT: 2026-09-16" style="left:35.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="KMP Migration: Feature & Knowledge">KMP Migration: Feature & Knowledge</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-06-30" style="left:9.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="ESS sunset">ESS sunset</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-07-15" style="left:14.7%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-07-30" style="left:19.7%;"></div><div class="tl-marker go-live" title="Go live: 2027-01-15" style="left:76.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="HCS Upgrade by Q">HCS Upgrade by Q</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-09-30" style="left:40.3%;"></div><div class="tl-marker go-live" title="Go live: 2026-12-30" style="left:70.7%;"></div><div class="tl-marker go-live" title="Go live: 2027-03-30" style="left:95.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Ontology based KA Support Super Agent">Ontology based KA Support Super Agent</div>
+            <div class="tl-timeline-area"><div class="tl-marker mvp-design" title="MVP Design: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker sit" title="SIT: 2026-09-01" style="left:30.7%;"></div><div class="tl-marker uat" title="UAT: 2026-09-16" style="left:35.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Ontology based KA Support PD Guide">Ontology based KA Support PD Guide</div>
+            <div class="tl-timeline-area"><div class="tl-marker mvp-design" title="MVP Design: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker uat" title="UAT: 2026-09-16" style="left:35.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Ontology based KA Support Resolve App">Ontology based KA Support Resolve App</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-06-01" style="left:0.0%;"></div><div class="tl-marker mvp-design" title="MVP Design: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker sit" title="SIT: 2026-09-01" style="left:30.7%;"></div><div class="tl-marker uat" title="UAT: 2026-09-16" style="left:35.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="modular PD support downstream">modular PD support downstream</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="90% of MBG Onboarding">90% of MBG Onboarding</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-07-30" style="left:19.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="ukm chatbot">ukm chatbot</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-07-30" style="left:19.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="KMP Migration - Ops Feature">KMP Migration - Ops Feature</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-06-15" style="left:4.7%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-06-30" style="left:9.7%;"></div><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="isg onboarding">isg onboarding</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-08-30" style="left:30.0%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-09-30" style="left:40.3%;"></div><div class="tl-marker go-live" title="Go live: 2027-01-15" style="left:76.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="ISG Knowledge Governence">ISG Knowledge Governence</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-08-30" style="left:30.0%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-09-30" style="left:40.3%;"></div><div class="tl-marker go-live" title="Go live: 2027-01-15" style="left:76.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="AI Editor">AI Editor</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-09-30" style="left:40.3%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-10-30" style="left:50.3%;"></div><div class="tl-marker go-live" title="Go live: 2027-03-30" style="left:95.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="PC First Version Ontology, Ontology platform">PC First Version Ontology, Ontology platform</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-10-12" style="left:44.3%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Lite Knowledge Agent Support superagent">Lite Knowledge Agent Support superagent</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Knowledge Quality: hotips;PD">Knowledge Quality: hotips;PD</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Knowledge Quality: How to">Knowledge Quality: How to</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Knowledge Intent Taxonomy Build up">Knowledge Intent Taxonomy Build up</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Ontology based KA Support LUPE">Ontology based KA Support LUPE</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-07-01" style="left:10.0%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-07-15" style="left:14.7%;"></div><div class="tl-marker mvp-design" title="MVP Design: 2026-08-14" style="left:24.7%;"></div><div class="tl-marker go-live" title="Go live: 2027-01-15" style="left:76.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="Ontology based KA Support MBG Repair Bot">Ontology based KA Support MBG Repair Bot</div>
+            <div class="tl-timeline-area"><div class="tl-marker req-lock" title="Req. lock: 2026-07-01" style="left:10.0%;"></div><div class="tl-marker req-spec" title="Req. Spec Sign off: 2026-07-15" style="left:14.7%;"></div><div class="tl-marker mvp-design" title="MVP Design: 2026-08-14" style="left:24.7%;"></div><div class="tl-marker go-live" title="Go live: 2027-01-15" style="left:76.0%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="KMAE Dashboard">KMAE Dashboard</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+        <div class="tl-row">
+            <div class="tl-project-name" title="KMAE Datalake">KMAE Datalake</div>
+            <div class="tl-timeline-area"><div class="tl-marker go-live" title="Go live: 2026-06-30" style="left:9.7%;"></div></div>
+        </div>
+    </div>
+
+    
+</div>
+</body>
+</html>

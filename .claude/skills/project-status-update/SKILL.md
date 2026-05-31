@@ -1,0 +1,65 @@
+---
+name: project-status-update
+description: >
+  Update project status, summary, and weekly progress in project-cockpit.md.
+  当用户提到以下场景时触发此 skill：
+  - "更新项目状态"
+  - "update project status"
+  - "这个项目变黄了"
+  - "更新本周进展"
+  - "this week update"
+  - "更新 cockpit"
+---
+
+# Project Status Update
+
+Update project status, summary, this week, next week, and last updated in `project-cockpit.md`.
+
+## Target File
+
+`project-cockpit.md` — project status and review source of truth.
+
+## Updatable Fields
+
+| Field | Values | Description |
+|-------|--------|-------------|
+| status | Green / Yellow / Red | Current project health |
+| summary | Free text | One-line management judgment |
+| this_week | Free text | What was done this week |
+| next_week | Free text | What will be done next week |
+| top_risk | Free text or None | Current top risk |
+| dependency | Free text or None | External dependency |
+| support_needed | Free text or None | What support is needed |
+| current_phase | Planning / Build / Delivery | Current project phase |
+| confidence | High / Medium / Low | Confidence level |
+| weekly_review | Yes / No | Flag for weekly review |
+| last_updated | YYYY-MM-DD | Auto-set to today |
+
+## Execution Steps
+
+### Step 1: Clarify with user
+
+Ask for:
+- Which project to update
+- Which fields to change
+- New values for each field
+
+### Step 2: Read `project-cockpit.md`
+
+Find the target project entry.
+
+### Step 3: Show change plan
+
+Show the diff (old → new) for each field. Wait for user confirmation.
+
+### Step 4: Apply changes
+
+Use Edit tool to modify the specific fields.
+
+### Step 5: Auto-update `last_updated`
+
+Set `last_updated` to today's date.
+
+### Step 6: Verify
+
+Read the modified file to confirm changes are correct.
