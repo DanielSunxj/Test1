@@ -98,6 +98,27 @@
         .milestone-marker::before { content: attr(data-icon); }
         .milestone-marker:hover { transform: scale(1.2); }
 
+        .milestone-card {
+            position: fixed;
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 10px 14px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 280px;
+            white-space: nowrap;
+        }
+        .milestone-card .card-icon { font-size: 16px; margin-right: 4px; }
+        .milestone-card .card-type { font-weight: 600; }
+        .milestone-card .card-date { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+        .milestone-card .card-title { color: var(--text-secondary); margin-top: 2px; }
+
         .cat-ssot .category-header { border-left: 3px solid var(--accent-blue); }
         .cat-ontology .category-header { border-left: 3px solid var(--accent-green); }
         .cat-ka .category-header { border-left: 3px solid var(--accent-orange); }
