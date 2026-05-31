@@ -202,6 +202,48 @@
             return (days / TOTAL_DAYS) * 100;
         }
 
+        var milestoneCard = null;
+
+        function initCard() {
+            milestoneCard = document.createElement('div');
+            milestoneCard.className = 'milestone-card';
+            milestoneCard.innerHTML = '<span class="card-icon"></span> <span class="card-type"></span><div class="card-date"></div><div class="card-title"></div>';
+            document.body.appendChild(milestoneCard);
+        }
+
+        function showCard(marker, m) {
+            if (!milestoneCard) initCard();
+            milestoneCard.querySelector('.card-icon').textContent = m.icon;
+            milestoneCard.querySelector('.card-type').textContent = m.type;
+            milestoneCard.querySelector('.card-date').textContent = m.date;
+            milestoneCard.querySelector('.card-title').textContent = m.title;
+            milestoneCard.style.display = 'block';
+
+            var rect = marker.getBoundingClientRect();
+            var cardRect = milestoneCard.getBoundingClientRect();
+
+            var left = rect.left;
+            var top = rect.bottom + 6;
+
+            // Right overflow
+            if (left + cardRect.width > window.innerWidth - 8) {
+                left = rect.right - cardRect.width;
+            }
+            // Bottom overflow
+            if (top + cardRect.height > window.innerHeight - 8) {
+                top = rect.top - 6 - cardRect.height;
+            }
+            // Left overflow
+            if (left < 8) left = 8;
+
+            milestoneCard.style.left = left + 'px';
+            milestoneCard.style.top = top + 'px';
+        }
+
+        function hideCard() {
+            if (milestoneCard) milestoneCard.style.display = 'none';
+        }
+
         function renderTimeline(timeline) {
             var raw = timeline.getAttribute('data-milestones');
             if (!raw) return;
@@ -224,8 +266,7 @@
                 if (dateSlots[k] > maxRows) maxRows = dateSlots[k];
             });
 
-            var baseHeight = 28;
-            timeline.style.minHeight = baseHeight + 'px';
+            timeline.style.minHeight = (MARKER_BASE_TOP + maxRows * MARKER_HEIGHT + 8) + 'px';
 
             // Render each milestone
             milestones.forEach(function(m, i) {
@@ -243,6 +284,13 @@
                 marker.style.left = pct + '%';
                 marker.style.top = markerTop + 'px';
                 timeline.appendChild(marker);
+
+                marker.addEventListener('mouseenter', function() {
+                    showCard(marker, m);
+                });
+                marker.addEventListener('mouseleave', function() {
+                    hideCard();
+                });
 
             });
         }
