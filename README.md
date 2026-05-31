@@ -68,14 +68,6 @@ key milestone.md            ← 里程碑时间线数据
 | `milestone-check` | "检查 milestone 完整性"、"哪些项目缺了关键时间点" | 批量检查里程碑类型是否完整，TBD 日期提醒 |
 | `timeline-render` | "update Gantt chart"、"刷新时间线" | 生成 milestone.html 甘特图 |
 
-### 旧版 Skills（保留兼容）
-
-| Skill | 新名称 | 说明 |
-|-------|--------|------|
-| `markdown-update` | `milestone-update` | 已重命名 |
-| `markdown-check` | `milestone-check` | 已重命名 |
-| `html-update` | `timeline-render` | 已重命名 |
-
 ## 典型工作流
 
 ### 周会前准备
