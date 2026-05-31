@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UKM Milestones - Gantt Chart</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #FAFBFC;
@@ -136,27 +135,10 @@
     <div class="container">
         <div class="page-header">
             <h1>UKM Milestones</h1>
-            <p>Project Milestones & Progress Tracking · 2026-05 to 2027-03</p>
+            <p id="pageSubtitle"></p>
         </div>
 
-        <div class="stats-bar">
-            <div class="stat-card">
-                <div class="label">Total Projects</div>
-                <div class="value blue">23</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Categories</div>
-                <div class="value green">4</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Nearest Milestone</div>
-                <div class="value orange">0601</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">Time Span</div>
-                <div class="value purple">~11 months</div>
-            </div>
-        </div>
+        <div class="stats-bar" id="statsBar"></div>
 
         <div class="legend">
             <div class="legend-item"><span>🔑</span><span>Req. lock</span></div>
@@ -174,156 +156,439 @@
 
             <div class="timeline-header">
                 <div class="col-label">Project Name</div>
-                <div class="timeline-months" id="timelineMonths">
-                    <div class="month">2026-05</div>
-                    <div class="month">2026-06</div>
-                    <div class="month">2026-07</div>
-                    <div class="month">2026-08</div>
-                    <div class="month">2026-09</div>
-                    <div class="month">2026-10</div>
-                    <div class="month">2026-11</div>
-                    <div class="month">2026-12</div>
-                    <div class="month">2027-01</div>
-                    <div class="month">2027-02</div>
-                    <div class="month">2027-03</div>
-                </div>
+                <div class="timeline-months" id="timelineMonths"></div>
             </div>
 
-            <!-- SSOT -->
-            <div class="category-section cat-ssot">
-                <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">SSOT<span class="category-badge">9 projects</span></span>
-                    <span class="category-toggle">▼</span>
-                </div>
-                <div class="task-row" data-assignee="Jinrui">
-                    <div class="task-name">modular PD support downstream</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Theo+Jiayuan">
-                    <div class="task-name">90% of MBG Onboarding</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-07-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Jiayuan">
-                    <div class="task-name">ukm chatbot</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-07-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="David">
-                    <div class="task-name">KMP Migration: Feature & Knowledge</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Alex">
-                    <div class="task-name">KMP Migration - Ops Feature</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Cary">
-                    <div class="task-name">isg onboarding</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-08-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-09-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Cary">
-                    <div class="task-name">ISG Knowledge Governence</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-08-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-09-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Alex,GL">
-                    <div class="task-name">ESS sunset</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-07-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Jiayuan">
-                    <div class="task-name">AI Editor</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-09-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-10-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-            </div>
-            <!-- Ontology -->
-            <div class="category-section cat-ontology">
-                <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">Ontology<span class="category-badge">1 projects</span></span>
-                    <span class="category-toggle">▼</span>
-                </div>
-                <div class="task-row" data-assignee="Alex,Jiayuan">
-                    <div class="task-name">PC First Version Ontology, Ontology platform</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-            </div>
-            <!-- Knowledge Agent -->
-            <div class="category-section cat-ka">
-                <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">Knowledge Agent<span class="category-badge">10 projects</span></span>
-                    <span class="category-toggle">▼</span>
-                </div>
-                <div class="task-row" data-assignee="GL">
-                    <div class="task-name">Lite Knowledge Agent Support superagent</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Jinrui">
-                    <div class="task-name">Knowledge Quality: hotips;PD</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Huanan">
-                    <div class="task-name">Knowledge Quality: How to</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Summer">
-                    <div class="task-name">HCS Upgrade by Q</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2026-09-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2026-12-30", "icon": "🚀", "type": "Go live", "title": "Go live"}, {"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Guanglun & Haodong">
-                    <div class="task-name">Knowledge Intent Taxonomy Build up</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="GL">
-                    <div class="task-name">Ontology based KA Support Super Agent</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Summer">
-                    <div class="task-name">Ontology based KA Support PD Guide</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Boyuan">
-                    <div class="task-name">Ontology based KA Support Resolve App</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-01", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Guanming/Linna">
-                    <div class="task-name">Ontology based KA Support LUPE</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-07-01", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-15", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Zhuyi">
-                    <div class="task-name">Ontology based KA Support MBG Repair Bot</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-07-01", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-15", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-            </div>
-            <!-- E2E Knowledge Eval -->
-            <div class="category-section cat-eval">
-                <div class="category-header" onclick="toggleCategory(this)">
-                    <span class="category-name">E2E Knowledge Eval<span class="category-badge">3 projects</span></span>
-                    <span class="category-toggle">▼</span>
-                </div>
-                <div class="task-row" data-assignee="Team">
-                    <div class="task-name">KMAE Dashboard</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Guanming+linna">
-                    <div class="task-name">1st bad case verify</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-                <div class="task-row" data-assignee="Mingliang">
-                    <div class="task-name">KMAE Datalake</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
-                </div>
-            </div>
+            <div id="ganttContent"></div>
         </div>
     </div>
 
     <script>
-        var START_DATE = new Date(2026, 4, 1);
-        var END_DATE = new Date(2027, 2, 31);
+        var MILESTONE_DATA = [
+            {
+                id: 'ssot',
+                name: 'SSOT',
+                className: 'cat-ssot',
+                projects: [
+                    {
+                        name: 'modular PD support downstream',
+                        assignee: 'Jinrui',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: '90% of MBG Onboarding',
+                        assignee: 'Theo+Jiayuan',
+                        milestones: [
+                            { date: '2026-07-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'ukm chatbot',
+                        assignee: 'Jiayuan',
+                        milestones: [
+                            { date: '2026-07-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'KMP Migration: Feature & Knowledge',
+                        assignee: 'David',
+                        milestones: [
+                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-06-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'KMP Migration - Ops Feature',
+                        assignee: 'Alex',
+                        milestones: [
+                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-06-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'isg onboarding',
+                        assignee: 'Cary',
+                        milestones: [
+                            { date: '2026-08-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-09-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'ISG Knowledge Governence',
+                        assignee: 'Cary',
+                        milestones: [
+                            { date: '2026-08-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-09-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'ESS sunset',
+                        assignee: 'Alex,GL',
+                        milestones: [
+                            { date: '2026-07-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-07-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'AI Editor',
+                        assignee: 'Jiayuan',
+                        milestones: [
+                            { date: '2026-09-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-10-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2027-03-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'ontology',
+                name: 'Ontology',
+                className: 'cat-ontology',
+                projects: [
+                    {
+                        name: 'PC First Version Ontology, Ontology platform',
+                        assignee: 'Alex,Jiayuan',
+                        milestones: [
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'knowledge-agent',
+                name: 'Knowledge Agent',
+                className: 'cat-ka',
+                projects: [
+                    {
+                        name: 'Lite Knowledge Agent Support superagent',
+                        assignee: 'GL',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Knowledge Quality: hotips;PD',
+                        assignee: 'Jinrui',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Knowledge Quality: How to',
+                        assignee: 'Huanan',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'HCS Upgrade by Q',
+                        assignee: 'Summer',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' },
+                            { date: '2026-09-30', icon: '🚀', type: 'Go live', title: 'Go live' },
+                            { date: '2026-12-30', icon: '🚀', type: 'Go live', title: 'Go live' },
+                            { date: '2027-03-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Knowledge Intent Taxonomy Build up',
+                        assignee: 'Guanglun & Haodong',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Ontology based KA Support Super Agent',
+                        assignee: 'GL',
+                        milestones: [
+                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
+                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
+                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Ontology based KA Support PD Guide',
+                        assignee: 'Summer',
+                        milestones: [
+                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
+                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Ontology based KA Support Resolve App',
+                        assignee: 'Boyuan',
+                        milestones: [
+                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-06-01', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
+                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
+                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
+                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Ontology based KA Support LUPE',
+                        assignee: 'Guanming/Linna',
+                        milestones: [
+                            { date: '2026-07-01', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-07-15', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2026-08-14', icon: '🎯', type: 'MVP Design', title: 'MVP' },
+                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'Ontology based KA Support MBG Repair Bot',
+                        assignee: 'Zhuyi',
+                        milestones: [
+                            { date: '2026-07-01', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
+                            { date: '2026-07-15', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
+                            { date: '2026-08-14', icon: '🎯', type: 'MVP Design', title: 'MVP' },
+                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'e2e-knowledge-eval',
+                name: 'E2E Knowledge Eval',
+                className: 'cat-eval',
+                projects: [
+                    {
+                        name: 'KMAE Dashboard',
+                        assignee: 'Team',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: '1st bad case verify',
+                        assignee: 'Guanming+linna',
+                        milestones: [
+                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
+                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    },
+                    {
+                        name: 'KMAE Datalake',
+                        assignee: 'Mingliang',
+                        milestones: [
+                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function parseMilestoneDate(dateStr) {
+            if (!dateStr) return null;
+            var value = String(dateStr).trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+            var parts = value.split('-');
+            var year = parseInt(parts[0], 10);
+            var month = parseInt(parts[1], 10);
+            var day = parseInt(parts[2], 10);
+            var date = new Date(year, month - 1, day);
+            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+            return date;
+        }
+
+        function isValidMilestoneDate(dateStr) {
+            return parseMilestoneDate(dateStr) !== null;
+        }
+
+        function collectValidMilestones(categories) {
+            var milestones = [];
+            categories.forEach(function(category) {
+                (category.projects || []).forEach(function(project) {
+                    (project.milestones || []).forEach(function(milestone) {
+                        if (!isValidMilestoneDate(milestone.date)) return;
+                        milestones.push({
+                            date: milestone.date,
+                            dateObject: parseMilestoneDate(milestone.date),
+                            icon: milestone.icon,
+                            type: milestone.type,
+                            title: milestone.title,
+                            projectName: project.name,
+                            categoryId: category.id
+                        });
+                    });
+                });
+            });
+            milestones.sort(function(a, b) {
+                return a.dateObject - b.dateObject;
+            });
+            return milestones;
+        }
+
+        function computeTimelineRange(validMilestones) {
+            if (!validMilestones.length) {
+                var today = new Date();
+                return {
+                    startDate: new Date(today.getFullYear(), today.getMonth() - 1, 1),
+                    endDate: new Date(today.getFullYear(), today.getMonth() + 2, 0)
+                };
+            }
+            var minDate = validMilestones[0].dateObject;
+            var maxDate = validMilestones[0].dateObject;
+            validMilestones.forEach(function(milestone) {
+                if (milestone.dateObject < minDate) minDate = milestone.dateObject;
+                if (milestone.dateObject > maxDate) maxDate = milestone.dateObject;
+            });
+            return {
+                startDate: new Date(minDate.getFullYear(), minDate.getMonth() - 1, 1),
+                endDate: new Date(maxDate.getFullYear(), maxDate.getMonth() + 2, 0)
+            };
+        }
+
+        function getTotalProjectCount(categories) {
+            var total = 0;
+            categories.forEach(function(category) {
+                total += (category.projects || []).length;
+            });
+            return total;
+        }
+
+        function formatYearMonth(date) {
+            var year = date.getFullYear();
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            return year + '-' + month;
+        }
+
+        function formatMonthDay(date) {
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            var day = String(date.getDate()).padStart(2, '0');
+            return month + day;
+        }
+
+        function countMonthsInRange(startDate, endDate) {
+            return (endDate.getFullYear() - startDate.getFullYear()) * 12 + (endDate.getMonth() - startDate.getMonth()) + 1;
+        }
+
+        function getNearestFutureMilestone(validMilestones) {
+            var today = new Date();
+            var todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            for (var i = 0; i < validMilestones.length; i++) {
+                if (validMilestones[i].dateObject >= todayStart) return validMilestones[i];
+            }
+            return null;
+        }
+
+        var VALID_MILESTONES = collectValidMilestones(MILESTONE_DATA);
+        var TIMELINE_RANGE = computeTimelineRange(VALID_MILESTONES);
+        var START_DATE = TIMELINE_RANGE.startDate;
+        var END_DATE = TIMELINE_RANGE.endDate;
         var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
         var MARKER_BASE_TOP = 4;
         var MARKER_HEIGHT = 36;
 
+        function renderPageSubtitle() {
+            var subtitle = document.getElementById('pageSubtitle');
+            if (!subtitle) return;
+            subtitle.textContent = 'Project Milestones & Progress Tracking · ' + formatYearMonth(START_DATE) + ' to ' + formatYearMonth(END_DATE);
+        }
+
+        function renderStatsBar() {
+            var statsBar = document.getElementById('statsBar');
+            if (!statsBar) return;
+            var nearestMilestone = getNearestFutureMilestone(VALID_MILESTONES);
+            var monthCount = countMonthsInRange(START_DATE, END_DATE);
+            var stats = [
+                { label: 'Total Projects', value: String(getTotalProjectCount(MILESTONE_DATA)), colorClass: 'blue' },
+                { label: 'Categories', value: String(MILESTONE_DATA.length), colorClass: 'green' },
+                { label: 'Nearest Milestone', value: nearestMilestone ? formatMonthDay(nearestMilestone.dateObject) : 'N/A', colorClass: 'orange' },
+                { label: 'Time Span', value: '~' + monthCount + ' month' + (monthCount === 1 ? '' : 's'), colorClass: 'purple' }
+            ];
+            statsBar.innerHTML = stats.map(function(stat) {
+                return '<div class="stat-card"><div class="label">' + stat.label + '</div><div class="value ' + stat.colorClass + '">' + stat.value + '</div></div>';
+            }).join('');
+        }
+
+        function renderTimelineMonths() {
+            var monthsEl = document.getElementById('timelineMonths');
+            if (!monthsEl) return;
+            monthsEl.innerHTML = '';
+            var current = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), 1);
+            var endMonth = new Date(END_DATE.getFullYear(), END_DATE.getMonth(), 1);
+            while (current <= endMonth) {
+                var monthEl = document.createElement('div');
+                monthEl.className = 'month';
+                monthEl.textContent = formatYearMonth(current);
+                monthsEl.appendChild(monthEl);
+                current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
+            }
+        }
+
+        function renderCategorySections() {
+            var content = document.getElementById('ganttContent');
+            if (!content) return;
+            content.innerHTML = '';
+
+            MILESTONE_DATA.forEach(function(category) {
+                var projects = category.projects || [];
+                if (!projects.length) return;
+
+                var section = document.createElement('div');
+                section.className = 'category-section ' + category.className;
+
+                var header = document.createElement('div');
+                header.className = 'category-header';
+                header.setAttribute('onclick', 'toggleCategory(this)');
+
+                var name = document.createElement('span');
+                name.className = 'category-name';
+                name.appendChild(document.createTextNode(category.name));
+
+                var badge = document.createElement('span');
+                badge.className = 'category-badge';
+                badge.textContent = projects.length + ' project' + (projects.length === 1 ? '' : 's');
+                name.appendChild(badge);
+
+                var toggle = document.createElement('span');
+                toggle.className = 'category-toggle';
+                toggle.textContent = '▼';
+
+                header.appendChild(name);
+                header.appendChild(toggle);
+                section.appendChild(header);
+
+                projects.forEach(function(project) {
+                    var row = document.createElement('div');
+                    row.className = 'task-row';
+                    row.setAttribute('data-assignee', project.assignee || '');
+
+                    var taskName = document.createElement('div');
+                    taskName.className = 'task-name';
+                    taskName.textContent = project.name || '';
+
+                    var timeline = document.createElement('div');
+                    timeline.className = 'task-timeline';
+                    timeline.setAttribute('data-milestones', JSON.stringify(project.milestones || []));
+
+                    row.appendChild(taskName);
+                    row.appendChild(timeline);
+                    section.appendChild(row);
+                });
+
+                content.appendChild(section);
+            });
+
+            content.querySelectorAll('.task-timeline').forEach(renderTimeline);
+        }
+
         function dateToPercent(dateStr) {
-            if (!dateStr || dateStr === 'TBD') return null;
-            var parts = dateStr.split('-');
-            var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            var days = (d - START_DATE) / (1000 * 60 * 60 * 24);
+            var date = parseMilestoneDate(dateStr);
+            if (!date) return null;
+            var days = (date - START_DATE) / (1000 * 60 * 60 * 24);
             return (days / TOTAL_DAYS) * 100;
         }
 
@@ -350,15 +615,12 @@
             var left = rect.left;
             var top = rect.bottom + 6;
 
-            // Right overflow
             if (left + cardRect.width > window.innerWidth - 8) {
                 left = rect.right - cardRect.width;
             }
-            // Bottom overflow
             if (top + cardRect.height > window.innerHeight - 8) {
                 top = rect.top - 6 - cardRect.height;
             }
-            // Left overflow
             if (left < 8) left = 8;
 
             milestoneCard.style.left = left + 'px';
@@ -375,9 +637,8 @@
             var milestones = JSON.parse(raw);
             if (!milestones.length) return;
 
-            var count = milestones.length;
+            timeline.innerHTML = '';
 
-            // Assign vertical row index for same-date markers
             var dateSlots = {};
             milestones.forEach(function(m) {
                 if (!dateSlots[m.date]) dateSlots[m.date] = 0;
@@ -385,7 +646,6 @@
                 dateSlots[m.date]++;
             });
 
-            // Find max rows per date
             var maxRows = 1;
             Object.keys(dateSlots).forEach(function(k) {
                 if (dateSlots[k] > maxRows) maxRows = dateSlots[k];
@@ -393,12 +653,10 @@
 
             timeline.style.minHeight = (MARKER_BASE_TOP + maxRows * MARKER_HEIGHT + 8) + 'px';
 
-            // Render each milestone
-            milestones.forEach(function(m, i) {
+            milestones.forEach(function(m) {
                 var pct = dateToPercent(m.date);
-                if (pct === null) return; // skip TBD
+                if (pct === null) return;
 
-                // Marker
                 var marker = document.createElement('div');
                 marker.className = 'milestone-marker';
                 marker.setAttribute('data-date', m.date);
@@ -416,7 +674,6 @@
                 marker.addEventListener('mouseleave', function() {
                     hideCard();
                 });
-
             });
         }
 
@@ -427,7 +684,9 @@
         function updateTodayLine() {
             var wrapper = document.querySelector('.gantt-wrapper');
             var monthsEl = document.getElementById('timelineMonths');
-            if (!wrapper || !monthsEl) return;
+            var todayLine = document.getElementById('todayLine');
+            var todayLabel = document.getElementById('todayLabel');
+            if (!wrapper || !monthsEl || !todayLine || !todayLabel || !START_DATE || !END_DATE || !TOTAL_DAYS) return;
 
             var wrapperRect = wrapper.getBoundingClientRect();
             var monthsRect = monthsEl.getBoundingClientRect();
@@ -436,19 +695,23 @@
             var yyyy = today.getFullYear();
             var mm = String(today.getMonth() + 1).padStart(2, '0');
             var dd = String(today.getDate()).padStart(2, '0');
-            document.getElementById('todayLabel').textContent = 'Today ' + yyyy + '-' + mm + '-' + dd;
+            todayLabel.textContent = 'Today ' + yyyy + '-' + mm + '-' + dd;
             var days = (today - START_DATE) / (1000 * 60 * 60 * 24);
             var position = days / TOTAL_DAYS;
+            var clampedPosition = Math.min(Math.max(position, 0), 1);
 
             var monthsAreaLeft = monthsRect.left - wrapperRect.left;
-            var left = monthsAreaLeft + position * monthsRect.width;
+            var left = monthsAreaLeft + clampedPosition * monthsRect.width;
 
-            document.getElementById('todayLine').style.left = left + 'px';
-            document.getElementById('todayLabel').style.left = left + 'px';
+            todayLine.style.left = left + 'px';
+            todayLabel.style.left = left + 'px';
+            todayLabel.style.transform = position < 0 ? 'translateX(0)' : position > 1 ? 'translateX(-100%)' : 'translateX(-50%)';
         }
 
-        // Render all timelines
-        document.querySelectorAll('.task-timeline').forEach(renderTimeline);
+        renderPageSubtitle();
+        renderStatsBar();
+        renderTimelineMonths();
+        renderCategorySections();
         updateTodayLine();
         window.addEventListener('resize', updateTodayLine);
     </script>
