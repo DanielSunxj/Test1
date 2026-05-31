@@ -98,36 +98,26 @@
         .milestone-marker::before { content: attr(data-icon); }
         .milestone-marker:hover { transform: scale(1.2); }
 
-        .milestone-marker[data-type]::after {
-            content: attr(data-date) " " attr(data-icon) " " attr(data-type) ": " attr(data-title);
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
+        .milestone-card {
+            position: fixed;
+            display: none;
             background: var(--bg-card);
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-            pointer-events: none;
-            box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-default);
-            z-index: 100;
-        }
-        .milestone-marker[data-type]:hover::after { opacity: 1; }
-
-        .milestone-label {
-            position: absolute;
-            font-size: 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            line-height: 1.4;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 10px 14px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-primary);
             pointer-events: none;
+            z-index: 1000;
+            max-width: 280px;
+            white-space: nowrap;
         }
+        .milestone-card .card-icon { font-size: 16px; margin-right: 4px; }
+        .milestone-card .card-type { font-weight: 600; }
+        .milestone-card .card-date { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+        .milestone-card .card-title { color: var(--text-secondary); margin-top: 2px; }
 
         .cat-ssot .category-header { border-left: 3px solid var(--accent-blue); }
         .cat-ontology .category-header { border-left: 3px solid var(--accent-green); }
@@ -160,7 +150,7 @@
             </div>
             <div class="stat-card">
                 <div class="label">Nearest Milestone</div>
-                <div class="value orange">0615</div>
+                <div class="value orange">0601</div>
             </div>
             <div class="stat-card">
                 <div class="label">Time Span</div>
@@ -180,7 +170,7 @@
 
         <div class="gantt-wrapper">
             <div class="gantt-today-line" id="todayLine"></div>
-            <div class="gantt-today-label" id="todayLabel">Today 2026-05-30</div>
+            <div class="gantt-today-label" id="todayLabel">Today 2026-05-31</div>
 
             <div class="timeline-header">
                 <div class="col-label">Project Name</div>
@@ -219,27 +209,27 @@
                 </div>
                 <div class="task-row" data-assignee="David">
                     <div class="task-name">KMP Migration: Feature & Knowledge</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Alex">
                     <div class="task-name">KMP Migration - Ops Feature</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Cary">
                     <div class="task-name">isg onboarding</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-08-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-09-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Cary">
                     <div class="task-name">ISG Knowledge Governence</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-08-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-09-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Alex,GL">
                     <div class="task-name">ESS sunset</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-07-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Jiayuan">
                     <div class="task-name">AI Editor</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-09-30", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-10-30", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2027-03-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
             <!-- Ontology -->
@@ -281,7 +271,7 @@
                 </div>
                 <div class="task-row" data-assignee="GL">
                     <div class="task-name">Ontology based KA Support Super Agent</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Summer">
                     <div class="task-name">Ontology based KA Support PD Guide</div>
@@ -289,15 +279,15 @@
                 </div>
                 <div class="task-row" data-assignee="Boyuan">
                     <div class="task-name">Ontology based KA Support Resolve App</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-06-15", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-06-01", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-06-15", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-10-12", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Guanming/Linna">
                     <div class="task-name">Ontology based KA Support LUPE</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-07-01", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-15", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Zhuyi">
                     <div class="task-name">Ontology based KA Support MBG Repair Bot</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-07-01", "icon": "🔑", "type": "Req. lock", "title": "Req. lock"}, {"date": "2026-07-15", "icon": "✍️", "type": "Req. Spec Sign off", "title": "Req. Spec Sign off"}, {"date": "2026-08-14", "icon": "🎯", "type": "MVP Design", "title": "MVP"}, {"date": "2027-01-15", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
             </div>
             <!-- E2E Knowledge Eval -->
@@ -312,7 +302,7 @@
                 </div>
                 <div class="task-row" data-assignee="Guanming+linna">
                     <div class="task-name">1st bad case verify</div>
-                    <div class="task-timeline" data-milestones='[{"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
+                    <div class="task-timeline" data-milestones='[{"date": "2026-09-01", "icon": "🧪", "type": "SIT", "title": "SIT"}, {"date": "2026-09-16", "icon": "✅", "type": "UAT", "title": "UAT"}, {"date": "2026-06-30", "icon": "🚀", "type": "Go live", "title": "Go live"}]'></div>
                 </div>
                 <div class="task-row" data-assignee="Mingliang">
                     <div class="task-name">KMAE Datalake</div>
@@ -328,8 +318,6 @@
         var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
         var MARKER_BASE_TOP = 4;
         var MARKER_HEIGHT = 36;
-        var LABEL_HEIGHT = 28;
-        var LABEL_GAP = 4;
 
         function dateToPercent(dateStr) {
             if (!dateStr || dateStr === 'TBD') return null;
@@ -337,6 +325,48 @@
             var d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
             var days = (d - START_DATE) / (1000 * 60 * 60 * 24);
             return (days / TOTAL_DAYS) * 100;
+        }
+
+        var milestoneCard = null;
+
+        function initCard() {
+            milestoneCard = document.createElement('div');
+            milestoneCard.className = 'milestone-card';
+            milestoneCard.innerHTML = '<span class="card-icon"></span> <span class="card-type"></span><div class="card-date"></div><div class="card-title"></div>';
+            document.body.appendChild(milestoneCard);
+        }
+
+        function showCard(marker, m) {
+            if (!milestoneCard) initCard();
+            milestoneCard.querySelector('.card-icon').textContent = m.icon;
+            milestoneCard.querySelector('.card-type').textContent = m.type;
+            milestoneCard.querySelector('.card-date').textContent = m.date;
+            milestoneCard.querySelector('.card-title').textContent = m.title;
+            milestoneCard.style.display = 'block';
+
+            var rect = marker.getBoundingClientRect();
+            var cardRect = milestoneCard.getBoundingClientRect();
+
+            var left = rect.left;
+            var top = rect.bottom + 6;
+
+            // Right overflow
+            if (left + cardRect.width > window.innerWidth - 8) {
+                left = rect.right - cardRect.width;
+            }
+            // Bottom overflow
+            if (top + cardRect.height > window.innerHeight - 8) {
+                top = rect.top - 6 - cardRect.height;
+            }
+            // Left overflow
+            if (left < 8) left = 8;
+
+            milestoneCard.style.left = left + 'px';
+            milestoneCard.style.top = top + 'px';
+        }
+
+        function hideCard() {
+            if (milestoneCard) milestoneCard.style.display = 'none';
         }
 
         function renderTimeline(timeline) {
@@ -361,13 +391,9 @@
                 if (dateSlots[k] > maxRows) maxRows = dateSlots[k];
             });
 
-            // Set row height — will be updated after labels are placed
-            var baseHeight = 28;
-            timeline.style.minHeight = baseHeight + 'px';
+            timeline.style.minHeight = (MARKER_BASE_TOP + maxRows * MARKER_HEIGHT + 8) + 'px';
 
-            // Render each milestone — two passes: measure+place, then set height
-            var placedLabels = []; // { el, left, top, width, height }
-
+            // Render each milestone
             milestones.forEach(function(m, i) {
                 var pct = dateToPercent(m.date);
                 if (pct === null) return; // skip TBD
@@ -384,58 +410,14 @@
                 marker.style.top = markerTop + 'px';
                 timeline.appendChild(marker);
 
-                // Measure label dimensions off-screen
-                var label = document.createElement('div');
-                label.className = 'milestone-label';
-                label.innerHTML = m.type + '<br>' + m.date;
-                label.style.left = '0px';
-                label.style.top = '-9999px';
-                timeline.appendChild(label);
-                var labelWidth = label.offsetWidth || 120;
-                var labelHeight = label.offsetHeight || LABEL_HEIGHT;
-
-                // Choose side: right if fits, otherwise left
-                var markerLeftPx = (pct / 100) * timeline.offsetWidth;
-                var rightSpace = timeline.offsetWidth - markerLeftPx;
-                var placeRight = rightSpace >= labelWidth + 8;
-
-                var labelLeftPx;
-                if (placeRight) {
-                    labelLeftPx = markerLeftPx + 24;
-                } else {
-                    labelLeftPx = markerLeftPx - 24 - labelWidth;
-                }
-
-                // Collision detection — push down on overlap
-                var labelTop = markerTop;
-                for (var j = 0; j < placedLabels.length; j++) {
-                    var p = placedLabels[j];
-                    var overlapX = labelLeftPx < p.left + p.width && labelLeftPx + labelWidth > p.left;
-                    var overlapY = labelTop < p.top + p.height && labelTop + labelHeight > p.top;
-                    if (overlapX && overlapY) {
-                        labelTop = p.top + p.height + LABEL_GAP;
-                    }
-                }
-
-                // Clamp label horizontally
-                if (labelLeftPx < 0) labelLeftPx = 0;
-                if (labelLeftPx + labelWidth > timeline.offsetWidth) {
-                    labelLeftPx = timeline.offsetWidth - labelWidth;
-                }
-
-                label.style.left = labelLeftPx + 'px';
-                label.style.top = labelTop + 'px';
-                placedLabels.push({ el: label, left: labelLeftPx, top: labelTop, width: labelWidth, height: labelHeight });
-            });
-
-            // Set final row height based on all placed labels
-            if (placedLabels.length) {
-                var maxBottom = 0;
-                placedLabels.forEach(function(p) {
-                    if (p.top + p.height > maxBottom) maxBottom = p.top + p.height;
+                marker.addEventListener('mouseenter', function() {
+                    showCard(marker, m);
                 });
-                timeline.style.minHeight = Math.max(baseHeight, maxBottom + 8) + 'px';
-            }
+                marker.addEventListener('mouseleave', function() {
+                    hideCard();
+                });
+
+            });
         }
 
         function toggleCategory(header) {
