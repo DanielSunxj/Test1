@@ -801,7 +801,7 @@ function renderSlides() {
             var msJson = JSON.stringify(proj.milestones || [])
                 .replace(/&/g, '&amp;').replace(/'/g, '&#39;');
             html += '<div class="project-row">';
-            html += '<div class="project-name" title="Owner: ' + escapeHtml(proj.assignee || '—') + '" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
+            html += '<div class="project-name" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
             html += '<div class="project-timeline" data-milestones=\'' + msJson + '\' data-project-name=\'' + escapeHtml(proj.name) + '\' data-assignee=\'' + escapeHtml(proj.assignee || '') + '\'></div>';
             html += '</div>';
         });
@@ -856,7 +856,6 @@ function renderAllMarkers() {
             var marker = document.createElement('div');
             marker.className = 'milestone-marker';
             marker.textContent = m.icon;
-            marker.title = m.type + ': ' + m.title + ' (' + m.date + ')' + (assignee ? ' | Owner: ' + assignee : '');
             marker.style.left = 'calc(' + pct + '% - 7px)';
             marker.style.top = (4 + m._row * 20) + 'px';
 
