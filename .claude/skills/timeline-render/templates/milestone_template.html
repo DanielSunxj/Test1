@@ -264,13 +264,19 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .timeline-header .project-col {
-    width: min(240px, 40%);
+    width: min(220px, 35%);
     flex-shrink: 0;
 }
 
 .timeline-header .months-col {
     flex: 1;
     display: flex;
+}
+
+.timeline-header .owner-col {
+    width: clamp(50px, 10%, 90px);
+    flex-shrink: 0;
+    text-align: right;
 }
 
 .timeline-header .months-col span {
@@ -303,17 +309,23 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .project-name {
-    width: min(240px, 40%);
+    width: min(220px, 35%);
     flex-shrink: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     padding-right: 8px;
-    cursor: default;
 }
 
-.project-name:hover {
-    color: var(--text-primary);
+.project-owner {
+    width: clamp(50px, 10%, 90px);
+    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--small-size);
+    color: var(--text-muted);
 }
 
 .project-timeline {
@@ -693,9 +705,6 @@ function showTooltip(marker, m, project) {
     var html = '<span class="tt-icon">' + m.icon + '</span> <span class="tt-type">' + escapeHtml(m.type) + '</span>';
     html += '<div class="tt-date">' + m.date + '</div>';
     html += '<div class="tt-title">' + escapeHtml(m.title) + '</div>';
-    if (project && project.assignee) {
-        html += '<div class="tt-owner">Owner: ' + escapeHtml(project.assignee) + '</div>';
-    }
     tooltip.innerHTML = html;
     tooltip.style.display = 'block';
 
@@ -747,6 +756,7 @@ function renderSlides() {
         html += '<div class="months-col">';
         months.forEach(function(m) { html += '<span>' + m + '</span>'; });
         html += '</div>';
+        html += '<div class="owner-col">Owner</div>';
         html += '</div>';
         html += '<div class="gantt-rows">';
         projects.forEach(function(proj) {
@@ -755,6 +765,7 @@ function renderSlides() {
             html += '<div class="project-row">';
             html += '<div class="project-name" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
             html += '<div class="project-timeline" data-milestones=\'' + msJson + '\' data-project-name=\'' + escapeHtml(proj.name) + '\' data-assignee=\'' + escapeHtml(proj.assignee || '') + '\'></div>';
+            html += '<div class="project-owner">' + escapeHtml(proj.assignee || '—') + '</div>';
             html += '</div>';
         });
         html += '</div></div>';
