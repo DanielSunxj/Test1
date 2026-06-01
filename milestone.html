@@ -424,6 +424,24 @@ function hideTooltip() {
     tooltip.style.display = 'none';
 }
 
+function renderLegend() {
+    var legend = document.getElementById('legendBar');
+    var items = [
+        { icon: '🔑', label: 'Req. lock' },
+        { icon: '✍️', label: 'Req. Spec Sign off' },
+        { icon: '🎯', label: 'MVP Design' },
+        { icon: '🏆', label: 'MVP Finish' },
+        { icon: '🧪', label: 'SIT' },
+        { icon: '✅', label: 'UAT' },
+        { icon: '🚀', label: 'Go live' }
+    ];
+    legend.innerHTML = items.map(function(i) {
+        return '<span style="display:inline-flex;align-items:center;gap:4px;">' + i.icon + ' ' + i.label + '</span>';
+    }).join('');
+}
+
+renderLegend();
+
 function dateToPercent(dateStr) {
     var date = parseMilestoneDate(dateStr);
     if (!date) return null;
