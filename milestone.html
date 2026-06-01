@@ -400,6 +400,30 @@ function escapeHtml(str) {
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+var tooltip = document.getElementById('tooltip');
+
+function showTooltip(marker, m) {
+    tooltip.innerHTML = '<span class="tt-icon">' + m.icon + '</span> <span class="tt-type">' + m.type + '</span>'
+        + '<div class="tt-date">' + m.date + '</div>'
+        + '<div class="tt-title">' + m.title + '</div>';
+    tooltip.style.display = 'block';
+
+    var rect = marker.getBoundingClientRect();
+    var left = rect.left;
+    var top = rect.bottom + 8;
+
+    if (left + 280 > window.innerWidth - 12) left = rect.right - 280;
+    if (top + 80 > window.innerHeight - 12) top = rect.top - 86;
+    if (left < 12) left = 12;
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+}
+
+function hideTooltip() {
+    tooltip.style.display = 'none';
+}
+
 function dateToPercent(dateStr) {
     var date = parseMilestoneDate(dateStr);
     if (!date) return null;
@@ -475,6 +499,77 @@ function renderSlides() {
     });
 
     container.innerHTML = html;
+    renderAllMarkers();
+    renderAllTodayLines();
+}
+
+function renderAllMarkers() {
+    document.querySelectorAll('.project-timeline').forEach(function(tl) {
+        var raw = tl.getAttribute('data-milestones');
+        if (!raw) return;
+        var milestones = JSON.parse(raw);
+        var validMarkers = milestones.filter(function(m) { return isValidMilestoneDate(m.date); });
+
+        // Assign rows for stacking markers on same date
+        var dateSlots = {};
+        validMarkers.forEach(function(m) {
+            if (!dateSlots[m.date]) dateSlots[m.date] = 0;
+            m._row = dateSlots[m.date];
+            dateSlots[m.date]++;
+        });
+
+        var maxRows = 1;
+        Object.keys(dateSlots).forEach(function(k) { if (dateSlots[k] > maxRows) maxRows = dateSlots[k]; });
+        tl.style.minHeight = (4 + maxRows * 16) + 'px';
+
+        validMarkers.forEach(function(m) {
+            var pct = dateToPercent(m.date);
+            if (pct === null) return;
+
+            var marker = document.createElement('div');
+            marker.className = 'milestone-marker';
+            marker.textContent = m.icon;
+            marker.title = m.type + ': ' + m.title + ' (' + m.date + ')';
+            marker.style.left = 'calc(' + pct + '% - 7px)';
+            marker.style.top = (2 + m._row * 16) + 'px';
+            marker.setAttribute('data-icon', m.icon);
+            marker.setAttribute('data-type', m.type);
+            marker.setAttribute('data-date', m.date);
+            marker.setAttribute('data-title', m.title);
+
+            marker.addEventListener('mouseenter', function() { showTooltip(marker, m); });
+            marker.addEventListener('mouseleave', hideTooltip);
+
+            tl.appendChild(marker);
+        });
+    });
+}
+
+function renderAllTodayLines() {
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var dd = String(today.getDate()).padStart(2, '0');
+    var days = (today - START_DATE) / (1000 * 60 * 60 * 24);
+    var position = days / TOTAL_DAYS;
+
+    document.querySelectorAll('.gantt-card').forEach(function(card) {
+        var monthsCol = card.querySelector('.months-col');
+        if (!monthsCol) return;
+
+        var line = document.createElement('div');
+        line.className = 'today-line';
+        line.style.left = 'calc(' + Math.min(Math.max(position, 0), 1) * 100 + '% + ' + (position < 0 ? 0 : position > 1 ? -2 : -1) + 'px)';
+        card.appendChild(line);
+
+        var label = document.createElement('div');
+        label.className = 'today-label';
+        label.textContent = yyyy + '-' + mm + '-' + dd;
+        label.style.left = line.style.left;
+        if (position < 0) label.style.transform = 'translateX(0)';
+        else if (position > 1) label.style.transform = 'translateX(-100%)';
+        card.appendChild(label);
+    });
 }
 
 // Call renderSlides to populate the DOM
