@@ -8,7 +8,7 @@ description: >
   - "这个项目变黄了"
   - "更新本周进展"
   - "this week update"
-  - "更新 cockpit"
+
 ---
 
 # Project Status Update
