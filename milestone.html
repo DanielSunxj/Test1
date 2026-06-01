@@ -108,20 +108,36 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .slide-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     margin-bottom: var(--content-gap);
     flex-shrink: 0;
     position: relative;
     z-index: 2;
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+.slide-header-left {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.8rem, 2vw, 1.5rem);
+    flex-wrap: wrap;
+}
+
+.slide-header-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.6rem, 1.5vw, 1.2rem);
+    flex-shrink: 0;
 }
 
 .slide-num {
     font-family: var(--font-display);
     font-size: var(--small-size);
     color: var(--accent);
-    opacity: 0.5;
+    opacity: 0.4;
     text-transform: uppercase;
     letter-spacing: 0.3em;
+    white-space: nowrap;
 }
 
 .cat-tag {
@@ -135,8 +151,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    width: fit-content;
-    margin-bottom: clamp(0.4rem, 1vh, 0.8rem);
+    white-space: nowrap;
     position: relative;
     opacity: 0;
     transform: translateX(-4px);
@@ -174,32 +189,21 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     transform: translateY(0);
 }
 
-/* Stats badges */
-.stats-row {
-    display: flex;
-    gap: var(--content-gap);
-    margin-bottom: var(--content-gap);
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
-    transition-delay: 0.2s;
-}
-
-.slide.visible .stats-row {
-    opacity: 1;
-    transform: translateY(0);
-}
-
+/* Stats badges — inline in header */
 .stat-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
     background: rgba(0,255,136,0.05);
     border: 1px solid rgba(0,255,136,0.15);
     border-radius: 4px;
-    padding: clamp(0.4rem, 1vw, 0.7rem) clamp(0.8rem, 1.5vw, 1.2rem);
+    padding: clamp(0.25rem, 0.6vw, 0.4rem) clamp(0.6rem, 1vw, 1rem);
+    white-space: nowrap;
 }
 
 .stat-num {
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 3vw, 2.5rem);
+    font-size: clamp(0.8rem, 1.6vw, 1.4rem);
     font-weight: 900;
     color: var(--accent);
 }
@@ -208,7 +212,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     font-size: var(--small-size);
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
 }
 
 /* ===========================================
@@ -775,16 +779,15 @@ function renderSlides() {
         html += '<section class="slide" id="slide-' + cat.id + '">';
         html += '<div class="slide-content">';
         html += '<div class="slide-header">';
-        html += '<div>';
+        html += '<div class="slide-header-left">';
         html += '<div class="cat-tag">' + escapeHtml(cat.name) + '</div>';
         html += '<div class="cat-name" contenteditable="false">' + escapeHtml(cat.name) + '</div>';
         html += '</div>';
+        html += '<div class="slide-header-right">';
+        html += '<div class="stat-badge"><span class="stat-num">' + projects.length + '</span><span class="stat-label">Projects</span></div>';
+        html += '<div class="stat-badge"><span class="stat-num">' + nextDateStr + '</span><span class="stat-label">Next MS</span></div>';
         html += '<div class="slide-num">' + String(idx + 1).padStart(2, '0') + ' / ' + String(MILESTONE_DATA.length).padStart(2, '0') + '</div>';
         html += '</div>';
-
-        html += '<div class="stats-row">';
-        html += '<div class="stat-badge"><div class="stat-num">' + projects.length + '</div><div class="stat-label">Projects</div></div>';
-        html += '<div class="stat-badge"><div class="stat-num">' + nextDateStr + '</div><div class="stat-label">Next MS</div></div>';
         html += '</div>';
 
         html += '<div class="gantt-card" id="gantt-' + cat.id + '">';
