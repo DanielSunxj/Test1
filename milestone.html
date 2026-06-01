@@ -818,15 +818,6 @@ function renderSlides() {
         });
         html += '</div></div>';
 
-        html += '<div class="slide-footer">';
-        if (idx < MILESTONE_DATA.length - 1) {
-            html += '<span>&darr; ' + escapeHtml(MILESTONE_DATA[idx + 1].name) + '</span>';
-        } else {
-            html += '<span></span>';
-        }
-        html += '<span>' + escapeHtml(cat.name) + ' &middot; UKM 2026</span>';
-        html += '</div>';
-
         html += '</div></section>';
     });
 
