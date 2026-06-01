@@ -264,7 +264,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .timeline-header .project-col {
-    width: min(220px, 35%);
+    width: min(260px, 38%);
     flex-shrink: 0;
 }
 
@@ -310,12 +310,13 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .project-name {
-    width: min(220px, 35%);
+    width: min(260px, 38%);
     flex-shrink: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     padding-right: 8px;
+    font-size: clamp(0.55rem, 1vw, 0.8rem);
 }
 
 .project-owner {
