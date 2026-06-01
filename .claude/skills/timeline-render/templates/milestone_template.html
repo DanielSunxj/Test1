@@ -291,7 +291,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .project-row {
     display: flex;
     align-items: center;
-    height: var(--row-height);
+    min-height: var(--row-height);
     border-bottom: 1px solid rgba(255,255,255,0.03);
     font-size: var(--body-size);
     color: var(--text-secondary);
@@ -733,7 +733,6 @@ function renderSlides() {
         html += '<div class="slide-header">';
         html += '<div class="slide-header-left">';
         html += '<div class="cat-tag">' + escapeHtml(cat.name) + '</div>';
-        html += '<div class="cat-name" contenteditable="false">' + escapeHtml(cat.name) + '</div>';
         html += '</div>';
         html += '<div class="slide-header-right">';
         html += '<div class="stat-badge"><span class="stat-num">' + projects.length + '</span><span class="stat-label">Projects</span></div>';
@@ -754,7 +753,7 @@ function renderSlides() {
             var msJson = JSON.stringify(proj.milestones || [])
                 .replace(/&/g, '&amp;').replace(/'/g, '&#39;');
             html += '<div class="project-row">';
-            html += '<div class="project-name" title="Owner: ' + escapeHtml(proj.assignee || '—') + '" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
+            html += '<div class="project-name" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
             html += '<div class="project-timeline" data-milestones=\'' + msJson + '\' data-project-name=\'' + escapeHtml(proj.name) + '\' data-assignee=\'' + escapeHtml(proj.assignee || '') + '\'></div>';
             html += '</div>';
         });
@@ -798,7 +797,9 @@ function renderAllMarkers() {
 
         var maxRows = 1;
         Object.keys(dateSlots).forEach(function(k) { if (dateSlots[k] > maxRows) maxRows = dateSlots[k]; });
-        tl.style.minHeight = (4 + maxRows * 18) + 'px';
+        var neededHeight = (6 + maxRows * 20);
+        tl.style.minHeight = neededHeight + 'px';
+        tl.parentElement.style.minHeight = neededHeight + 'px';
 
         validMarkers.forEach(function(m) {
             var pct = dateToPercent(m.date);
@@ -807,9 +808,8 @@ function renderAllMarkers() {
             var marker = document.createElement('div');
             marker.className = 'milestone-marker';
             marker.textContent = m.icon;
-            marker.title = m.type + ': ' + m.title + ' (' + m.date + ')' + (assignee ? ' | Owner: ' + assignee : '');
             marker.style.left = 'calc(' + pct + '% - 7px)';
-            marker.style.top = (3 + m._row * 18) + 'px';
+            marker.style.top = (4 + m._row * 20) + 'px';
 
             marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
             marker.addEventListener('mouseleave', hideTooltip);
