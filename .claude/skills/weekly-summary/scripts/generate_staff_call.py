@@ -6,8 +6,9 @@ import json
 import sys
 import os
 
-PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE_PATH = os.path.join(PROJECT_DIR, "templates", "staff-call-template.html")
+SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(SKILL_DIR)))
+TEMPLATE_PATH = os.path.join(SKILL_DIR, "templates", "staff-call-template.html")
 OUTPUT_PATH = os.path.join(PROJECT_DIR, "weekly-staff-call.html")
 
 ICON_MAP = {

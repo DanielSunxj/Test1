@@ -1,7 +1,7 @@
 ---
 name: weekly-summary
 description: >
-  Generate the weekly staff call deck view (weekly-staff-call.html).
+  Generate the weekly staff call deck view (weekly-staff-call.html) and project cockpit (project-cockpit.html).
   当用户提到以下场景时触发此 skill：
   - "生成周报视图"
   - "weekly summary"
@@ -14,54 +14,52 @@ description: >
 
 # Weekly Summary
 
-Generate the KMAE Flywheel Weekly Staff Call Summary deck (`weekly-staff-call.html`).
+Generate KMAE Flywheel Weekly Staff Call Summary (`weekly-staff-call.html`) and Project Cockpit (`project-cockpit.html`) from `key milestone.md`.
 
 ## Target Files
 
 - Source: `key milestone.md` (single source of truth)
-- Template: `templates/staff-call-template.html`
-- Output: `weekly-staff-call.html`
+- Staff call template: `.claude/skills/weekly-summary/templates/staff-call-template.html`
+- Cockpit template: `.claude/skills/weekly-summary/templates/cockpit_template.html`
+- Output 1: `weekly-staff-call.html`
+- Output 2: `project-cockpit.html`
 
 ## Execution Steps
 
-### Step 1: Render staff call deck
+### Step 1: Generate staff call deck
 
 ```bash
-python3 scripts/generate_staff_call.py "key milestone.md" weekly-staff-call.html
+python3 .claude/skills/weekly-summary/scripts/generate_staff_call.py "key milestone.md" weekly-staff-call.html
 ```
 
-### Step 2: Report results
+### Step 2: Generate project cockpit
+
+```bash
+python3 .claude/skills/weekly-summary/scripts/generate_cockpit.py "key milestone.md" project-cockpit.html
+```
+
+### Step 3: Report results
 
 Show the user:
 - Total projects counted
 - Status distribution (Green/Yellow/Red)
 - Number of categories
 
-### Step 3: Open in browser
+### Step 4: Open in browser
 
-The staff call deck can be opened directly at `weekly-staff-call.html`.
+Both outputs can be opened directly:
+- `weekly-staff-call.html` — staff call deck
+- `project-cockpit.html` — project management cockpit
 
-### Step 4: Git commit and push
+### Step 5: Git commit and push
 
 更新完成后，提交并推送变更：
 
 ```bash
-git add "weekly-staff-call.html" && git commit -m "$(cat <<'EOF'
-update weekly-staff-call.html weekly summary
+git add "weekly-staff-call.html" "project-cockpit.html" && git commit -m "$(cat <<'EOF'
+update weekly-staff-call.html and project-cockpit.html
 EOF
 )" && git push
 ```
 
 - 如果 push 失败（如网络问题），告知用户手动 `git push`
-
-## Output Example
-
-```
-Staff Call Deck — Weekly Summary
-
-- Total projects: 23
-- Green: 16, Yellow: 6, Red: 1
-- Categories: 4
-
-Staff call deck generated: weekly-staff-call.html
-```

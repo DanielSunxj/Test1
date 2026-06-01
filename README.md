@@ -114,7 +114,7 @@ key milestone.md            ← 里程碑时间线数据
 
 ```bash
 # 生成管理视图
-python scripts/generate_cockpit.py project-cockpit.md "key milestone.md" project-cockpit.html
+python .claude/skills/weekly-summary/scripts/generate_cockpit.py "key milestone.md" project-cockpit.html
 
 # 生成甘特图
 python .claude/skills/timeline-render/scripts/generate_html.py "key milestone.md" milestone.html
