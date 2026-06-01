@@ -487,8 +487,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     left: clamp(1rem, 4vw, 3rem);
     display: flex;
     gap: clamp(0.5rem, 1.5vw, 1rem);
-    font-size: var(--small-size);
-    color: var(--text-muted);
+    font-size: clamp(0.55rem, 1vw, 0.8rem);
+    color: rgba(255,255,255,0.8);
     z-index: 100;
     flex-wrap: wrap;
     max-width: 60vw;
@@ -497,8 +497,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    opacity: 0.5;
+    gap: 4px;
+    opacity: 0.85;
 }
 
 /* ===========================================
