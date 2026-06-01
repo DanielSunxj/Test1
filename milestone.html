@@ -1,265 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UKM Milestones — PPT Slides</title>
-    <style>
-        :root {
-            --slide-padding: 40px;
-            --card-radius: 16px;
-            --card-padding: 28px 36px;
-            --row-height: 40px;
-            --font-project: 12px;
-            --font-month: 9px;
-            --font-marker: 14px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UKM Milestones — PPT Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES — Neon Cyber Theme
+   =========================================== */
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-card: rgba(255,255,255,0.03);
+    --border-card: rgba(255,255,255,0.06);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255,255,255,0.6);
+    --text-muted: rgba(255,255,255,0.3);
+    --accent: #00ff88;
+    --accent-glow: rgba(0,255,136,0.3);
+    --accent-pink: #ff00ff;
+    --accent-pink-glow: rgba(255,0,255,0.15);
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Chakra Petch', sans-serif;
 
-        html { scroll-behavior: smooth; }
+    --title-size: clamp(2rem, 7vw, 5rem);
+    --body-size: clamp(0.55rem, 1vw, 0.8rem);
+    --small-size: clamp(0.45rem, 0.8vw, 0.65rem);
+    --row-height: clamp(22px, 3.5vh, 30px);
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
-            background: #0d0d0d;
-            color: #1a1a2e;
-        }
+    --slide-padding: clamp(1.5rem, 4vw, 3rem);
+    --card-padding: clamp(0.8rem, 1.5vw, 1.5rem);
+    --content-gap: clamp(0.5rem, 1.5vh, 1rem);
 
-        .slide {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: var(--slide-padding);
-            position: relative;
-        }
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration: 0.6s;
+}
 
-        /* Category gradient themes */
-        .slide-ssot      { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .slide-ontology  { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
-        .slide-ka        { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); }
-        .slide-eval      { background: linear-gradient(135deg, #e94e77 0%, #f2709c 100%); }
+/* ===========================================
+   VIEWPORT FITTING
+   =========================================== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
-        /* Header */
-        .slide-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 24px;
-            flex-shrink: 0;
-        }
+html, body { height:100%; overflow-x:hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 
-        .slide-header-left .cat-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: rgba(255,255,255,0.55);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--bg-primary);
+    font-family: var(--font-body);
+    color: var(--text-primary);
+}
 
-        .slide-header-left .cat-name {
-            font-size: 32px;
-            font-weight: 700;
-            color: #fff;
-            margin-top: 4px;
-            letter-spacing: -0.5px;
-        }
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--slide-padding);
+    position: relative;
+    z-index: 1;
+    max-height: 100%;
+    overflow: hidden;
+}
 
-        .slide-header-right {
-            display: flex;
-            gap: 12px;
-        }
+/* ===========================================
+   SLIDE BACKGROUND EFFECTS
+   =========================================== */
+.slide::before {
+    content: '';
+    position: absolute;
+    width: clamp(200px, 40vw, 500px);
+    height: clamp(200px, 40vw, 500px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    top: -10%;
+    left: -5%;
+    z-index: 0;
+    animation: pulse 4s ease-in-out infinite;
+}
 
-        .stat-badge {
-            background: rgba(255,255,255,0.14);
-            backdrop-filter: blur(8px);
-            border-radius: 10px;
-            padding: 10px 18px;
-            text-align: center;
-            min-width: 70px;
-        }
+.slide::after {
+    content: '';
+    position: absolute;
+    width: clamp(150px, 30vw, 400px);
+    height: clamp(150px, 30vw, 400px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-pink-glow) 0%, transparent 70%);
+    bottom: -5%;
+    right: -5%;
+    z-index: 0;
+    animation: pulse 4s ease-in-out 2s infinite;
+}
 
-        .stat-badge .stat-value {
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            font-family: 'SF Mono', 'JetBrains Mono', monospace;
-        }
+@keyframes pulse { 0%, 100% { opacity:0.5; } 50% { opacity:1; } }
 
-        .stat-badge .stat-label {
-            font-size: 8px;
-            font-weight: 500;
-            color: rgba(255,255,255,0.55);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 1px;
-        }
+/* ===========================================
+   SLIDE HEADER
+   =========================================== */
+.slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--content-gap);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
 
-        /* Gantt card */
-        .gantt-card {
-            flex: 1;
-            background: #fff;
-            border-radius: var(--card-radius);
-            padding: var(--card-padding);
-            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            min-height: 0;
-        }
+.slide-num {
+    font-family: var(--font-display);
+    font-size: var(--small-size);
+    color: var(--accent);
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+}
 
-        /* Timeline header */
-        .timeline-header {
-            display: flex;
-            border-bottom: 2px solid #f0f0f5;
-            padding-bottom: 8px;
-            margin-bottom: 4px;
-            font-size: var(--font-month);
-            font-weight: 600;
-            color: #999;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            flex-shrink: 0;
-        }
+.cat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 14px;
+    font-size: var(--small-size);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    width: fit-content;
+    margin-bottom: clamp(0.4rem, 1vh, 0.8rem);
+    position: relative;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
+}
 
-        .timeline-header .project-col { width: 240px; flex-shrink: 0; }
+.cat-tag::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--accent-pink);
+    opacity: 0.3;
+}
 
-        .timeline-header .months-col {
-            flex: 1;
-            display: flex;
-        }
+.slide.visible .cat-tag {
+    opacity: 1;
+    transform: translateX(0);
+}
 
-        .timeline-header .months-col span { flex: 1; text-align: center; }
+.cat-name {
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.05;
+    text-shadow: 0 0 40px var(--accent-glow);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
+    transition-delay: 0.1s;
+}
 
-        /* Project rows */
-        .gantt-rows { flex: 1; overflow-y: auto; }
+.slide.visible .cat-name {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        .project-row {
-            display: flex;
-            align-items: center;
-            height: var(--row-height);
-            border-bottom: 1px solid #f0f0f5;
-            font-size: var(--font-project);
-            transition: background 0.15s;
-        }
+/* Stats badges */
+.stats-row {
+    display: flex;
+    gap: var(--content-gap);
+    margin-bottom: var(--content-gap);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
+    transition-delay: 0.2s;
+}
 
-        .project-row:hover { background: #f8f7ff; }
+.slide.visible .stats-row {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        .project-name {
-            width: 240px;
-            flex-shrink: 0;
-            font-weight: 500;
-            color: #2c2c3a;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding-right: 12px;
-        }
+.stat-badge {
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 4px;
+    padding: clamp(0.4rem, 1vw, 0.7rem) clamp(0.8rem, 1.5vw, 1.2rem);
+}
 
-        .project-timeline {
-            flex: 1;
-            position: relative;
-            height: 100%;
-        }
+.stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-weight: 900;
+    color: var(--accent);
+}
 
-        /* Milestone markers */
-        .milestone-marker {
-            position: absolute;
-            font-size: var(--font-marker);
-            cursor: pointer;
-            transition: transform 0.15s;
-            line-height: 1;
-            z-index: 10;
-        }
+.stat-label {
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
 
-        .milestone-marker:hover { transform: scale(1.3); z-index: 20; }
+/* ===========================================
+   GANTT CARD
+   =========================================== */
+.gantt-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 4px;
+    padding: var(--card-padding);
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
+    transition-delay: 0.3s;
+}
 
-        /* Today line */
-        .today-line {
-            position: absolute;
-            top: 0; bottom: 0;
-            width: 2px;
-            background: #e94560;
-            z-index: 15;
-            pointer-events: none;
-        }
+.gantt-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.3;
+}
 
-        .today-label {
-            position: absolute;
-            top: -14px;
-            transform: translateX(-50%);
-            font-size: 7px;
-            font-weight: 600;
-            color: #e94560;
-            background: #fff;
-            padding: 1px 4px;
-            border-radius: 3px;
-            border: 1px solid #e94560;
-            white-space: nowrap;
-            z-index: 16;
-            font-family: 'SF Mono', monospace;
-        }
+.slide.visible .gantt-card {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        /* Tooltip */
-        .tooltip {
-            position: fixed;
-            display: none;
-            background: #1a1a2e;
-            color: #fff;
-            border-radius: 10px;
-            padding: 10px 16px;
-            font-size: 12px;
-            line-height: 1.6;
-            pointer-events: none;
-            z-index: 1000;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
-            max-width: 300px;
-        }
+/* Timeline header */
+.timeline-header {
+    display: flex;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+    font-size: var(--small-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
 
-        .tooltip .tt-icon { font-size: 18px; }
-        .tooltip .tt-type { font-weight: 600; }
-        .tooltip .tt-date { color: #aaa; font-family: 'SF Mono', monospace; font-size: 11px; }
-        .tooltip .tt-title { color: #ccc; margin-top: 2px; }
+.timeline-header .project-col {
+    width: min(240px, 40%);
+    flex-shrink: 0;
+}
 
-        /* Footer */
-        .slide-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 20px;
-            color: rgba(255,255,255,0.4);
-            font-size: 10px;
-            flex-shrink: 0;
-        }
+.timeline-header .months-col {
+    flex: 1;
+    display: flex;
+}
 
-        /* Legend bar */
-        .legend-bar {
-            background: #1a1a2e;
-            padding: 8px 40px;
-            display: flex;
-            gap: 18px;
-            font-size: 10px;
-            color: #aaa;
-            flex-wrap: wrap;
-        }
-    </style>
+.timeline-header .months-col span {
+    flex: 1;
+    text-align: center;
+    font-size: clamp(0.4rem, 0.7vw, 0.55rem);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Project rows */
+.gantt-rows {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.project-row {
+    display: flex;
+    align-items: center;
+    height: var(--row-height);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    transition: background 0.15s;
+}
+
+.project-row:hover {
+    background: rgba(0,255,136,0.04);
+}
+
+.project-name {
+    width: min(240px, 40%);
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 8px;
+    cursor: default;
+}
+
+.project-name:hover {
+    color: var(--text-primary);
+}
+
+.project-timeline {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+
+/* Milestone markers */
+.milestone-marker {
+    position: absolute;
+    font-size: clamp(0.55rem, 1vw, 0.85rem);
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.2s;
+    line-height: 1;
+    z-index: 10;
+    filter: grayscale(0.2);
+}
+
+.milestone-marker:hover {
+    transform: scale(1.4);
+    filter: grayscale(0);
+    z-index: 20;
+}
+
+/* Today line */
+.today-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--accent-pink);
+    z-index: 5;
+    pointer-events: none;
+    box-shadow: 0 0 6px var(--accent-pink-glow);
+}
+
+.today-label {
+    position: absolute;
+    top: -12px;
+    transform: translateX(-50%);
+    font-size: 6px;
+    font-weight: 600;
+    color: var(--accent-pink);
+    background: var(--bg-primary);
+    padding: 1px 4px;
+    border: 1px solid var(--accent-pink);
+    white-space: nowrap;
+    z-index: 6;
+    font-family: var(--font-body);
+}
+
+/* ===========================================
+   TOOLTIP
+   =========================================== */
+.tooltip {
+    position: fixed;
+    display: none;
+    background: #0d0d1a;
+    color: var(--text-primary);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0,255,136,0.15);
+    max-width: 320px;
+    font-family: var(--font-body);
+}
+
+.tooltip .tt-icon { font-size: 16px; margin-right: 4px; }
+.tooltip .tt-type { font-weight: 600; color: var(--accent); }
+.tooltip .tt-date { color: var(--text-muted); font-family: var(--font-display); font-size: 10px; }
+.tooltip .tt-title { color: var(--text-secondary); margin-top: 2px; }
+.tooltip .tt-owner { color: var(--accent-pink); font-size: 10px; margin-top: 2px; }
+
+/* ===========================================
+   SLIDE FOOTER
+   =========================================== */
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: clamp(0.4rem, 1vh, 0.8rem);
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===========================================
+   NAV DOTS
+   =========================================== */
+.nav-dots {
+    position: fixed;
+    bottom: clamp(1rem, 3vh, 2rem);
+    right: clamp(1rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border: 1px solid rgba(0,255,136,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    background: transparent;
+    padding: 0;
+}
+
+.nav-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav-dot:hover {
+    border-color: var(--accent);
+    background: rgba(0,255,136,0.2);
+}
+
+/* ===========================================
+   LEGEND
+   =========================================== */
+.legend-overlay {
+    position: fixed;
+    bottom: clamp(1rem, 3vh, 2rem);
+    left: clamp(1rem, 4vw, 3rem);
+    display: flex;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    z-index: 100;
+    flex-wrap: wrap;
+    max-width: 60vw;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0.5;
+}
+
+/* ===========================================
+   INLINE EDITING
+   =========================================== */
+.edit-hotzone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.edit-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10001;
+    background: rgba(0,0,0,0.8);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+.edit-toggle.show,
+.edit-toggle.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edit-banner {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.9);
+    border: 1px solid var(--accent);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    color: var(--accent);
+    padding: 6px 20px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    z-index: 9999;
+    display: none;
+    text-align: center;
+}
+
+.edit-banner.active { display: block; }
+
+body.edit-active [contenteditable] {
+    outline: 1px dashed rgba(0,255,136,0.3);
+    cursor: text;
+}
+
+body.edit-active [contenteditable]:focus {
+    outline: 2px solid var(--accent);
+}
+
+/* ===========================================
+   ACCESSIBILITY
+   =========================================== */
+@media (prefers-reduced-motion) {
+    .cat-tag, .cat-name, .stats-row, .gantt-card, .slide::before, .slide::after {
+        animation: none;
+        transition: none;
+    }
+    .slide.visible .cat-tag,
+    .slide.visible .cat-name,
+    .slide.visible .stats-row,
+    .slide.visible .gantt-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Scrollbar */
+.gantt-rows::-webkit-scrollbar { width: 3px; }
+.gantt-rows::-webkit-scrollbar-track { background: transparent; }
+.gantt-rows::-webkit-scrollbar-thumb { background: rgba(0,255,136,0.2); border-radius: 2px; }
+</style>
 </head>
 <body>
-    <!-- Legend -->
-    <div class="legend-bar" id="legendBar"></div>
 
-    <!-- Slides container -->
-    <div id="slidesContainer"></div>
+<!-- Legend -->
+<div class="legend-overlay" id="legendOverlay"></div>
 
-    <!-- Tooltip -->
-    <div class="tooltip" id="tooltip"></div>
+<!-- Navigation dots -->
+<nav class="nav-dots" id="navDots"></nav>
 
-    <script>
+<!-- Edit UI -->
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">✏️</button>
+<div class="edit-banner" id="editBanner">Editing · Click text to edit · Ctrl+S to save</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- Slides container -->
+<div id="slidesContainer"></div>
+
+<script>
+/* ===========================================
+   DATA
+   =========================================== */
 var MILESTONE_DATA = [
     {
         "id": "ssot",
         "name": "SSOT",
-        "className": "slide-ssot",
         "projects": [
             {"name":"modular PD support downstream","assignee":"Jinrui","milestones":[{"date":"2026-06-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-06-30","icon":"🧪","type":"SIT","title":"SIT with Super Agent"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live with KA"}]},
             {"name":"90% of MBG Onboarding","assignee":"Theo+Jiayuan","milestones":[{"date":"2026-07-30","icon":"🚀","type":"Go live","title":"Go live"}]},
@@ -275,7 +590,6 @@ var MILESTONE_DATA = [
     {
         "id": "ontology",
         "name": "Ontology",
-        "className": "slide-ontology",
         "projects": [
             {"name":"PC First Version Ontology, Ontology platform","assignee":"Alex,Jiayuan","milestones":[{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]}
         ]
@@ -283,7 +597,6 @@ var MILESTONE_DATA = [
     {
         "id": "knowledge-agent",
         "name": "Knowledge Agent",
-        "className": "slide-ka",
         "projects": [
             {"name":"Lite Knowledge Agent Support superagent","assignee":"GL","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
             {"name":"Knowledge Quality: hotips;PD","assignee":"Jinrui","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
@@ -300,7 +613,6 @@ var MILESTONE_DATA = [
     {
         "id": "e2e-knowledge-eval",
         "name": "E2E Knowledge Eval",
-        "className": "slide-eval",
         "projects": [
             {"name":"KMAE Dashboard","assignee":"Team","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
             {"name":"Knowledge Eva","assignee":"Guanming+linna","milestones":[{"date":"2026-09-01","icon":"🧪","type":"SIT","title":"SIT"},{"date":"2026-09-16","icon":"✅","type":"UAT","title":"UAT"},{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"1st draft version go live"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
@@ -308,6 +620,10 @@ var MILESTONE_DATA = [
         ]
     }
 ];
+
+/* ===========================================
+   DATE UTILITIES
+   =========================================== */
 function parseMilestoneDate(dateStr) {
     if (!dateStr) return null;
     var value = String(dateStr).trim();
@@ -371,14 +687,6 @@ function formatMonthDay(date) {
     return String(date.getMonth() + 1).padStart(2, '0') + String(date.getDate()).padStart(2, '0');
 }
 
-function getNearestFutureMilestone(validMs) {
-    var todayStart = new Date((new Date()).getFullYear(), (new Date()).getMonth(), (new Date()).getDate());
-    for (var i = 0; i < validMs.length; i++) {
-        if (validMs[i].dateObject >= todayStart) return validMs[i];
-    }
-    return null;
-}
-
 function getNextMilestoneForCategory(category, validMs) {
     var todayStart = new Date((new Date()).getFullYear(), (new Date()).getMonth(), (new Date()).getDate());
     var best = null;
@@ -390,57 +698,18 @@ function getNextMilestoneForCategory(category, validMs) {
     return best;
 }
 
+function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* ===========================================
+   GLOBALS
+   =========================================== */
 var VALID_MILESTONES = collectValidMilestones(MILESTONE_DATA);
 var TIMELINE_RANGE = computeTimelineRange(VALID_MILESTONES);
 var START_DATE = TIMELINE_RANGE.startDate;
 var END_DATE = TIMELINE_RANGE.endDate;
 var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
-
-function escapeHtml(str) {
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-var tooltip = document.getElementById('tooltip');
-
-function showTooltip(marker, m) {
-    tooltip.innerHTML = '<span class="tt-icon">' + m.icon + '</span> <span class="tt-type">' + m.type + '</span>'
-        + '<div class="tt-date">' + m.date + '</div>'
-        + '<div class="tt-title">' + m.title + '</div>';
-    tooltip.style.display = 'block';
-
-    var rect = marker.getBoundingClientRect();
-    var left = rect.left;
-    var top = rect.bottom + 8;
-
-    if (left + 280 > window.innerWidth - 12) left = rect.right - 280;
-    if (top + 80 > window.innerHeight - 12) top = rect.top - 86;
-    if (left < 12) left = 12;
-
-    tooltip.style.left = left + 'px';
-    tooltip.style.top = top + 'px';
-}
-
-function hideTooltip() {
-    tooltip.style.display = 'none';
-}
-
-function renderLegend() {
-    var legend = document.getElementById('legendBar');
-    var items = [
-        { icon: '🔑', label: 'Req. lock' },
-        { icon: '✍️', label: 'Req. Spec Sign off' },
-        { icon: '🎯', label: 'MVP Design' },
-        { icon: '🏆', label: 'MVP Finish' },
-        { icon: '🧪', label: 'SIT' },
-        { icon: '✅', label: 'UAT' },
-        { icon: '🚀', label: 'Go live' }
-    ];
-    legend.innerHTML = items.map(function(i) {
-        return '<span style="display:inline-flex;align-items:center;gap:4px;">' + i.icon + ' ' + i.label + '</span>';
-    }).join('');
-}
-
-renderLegend();
 
 function dateToPercent(dateStr) {
     var date = parseMilestoneDate(dateStr);
@@ -459,6 +728,40 @@ function buildMonthHeaders() {
     return months;
 }
 
+/* ===========================================
+   TOOLTIP
+   =========================================== */
+var tooltip = document.getElementById('tooltip');
+
+function showTooltip(marker, m, project) {
+    var html = '<span class="tt-icon">' + m.icon + '</span> <span class="tt-type">' + escapeHtml(m.type) + '</span>';
+    html += '<div class="tt-date">' + m.date + '</div>';
+    html += '<div class="tt-title">' + escapeHtml(m.title) + '</div>';
+    if (project && project.assignee) {
+        html += '<div class="tt-owner">Owner: ' + escapeHtml(project.assignee) + '</div>';
+    }
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    var rect = marker.getBoundingClientRect();
+    var left = rect.left;
+    var top = rect.bottom + 8;
+
+    if (left + 300 > window.innerWidth - 12) left = rect.right - 300;
+    if (top + 90 > window.innerHeight - 12) top = rect.top - 96;
+    if (left < 12) left = 12;
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+}
+
+function hideTooltip() {
+    tooltip.style.display = 'none';
+}
+
+/* ===========================================
+   SLIDE RENDERING
+   =========================================== */
 function renderSlides() {
     var container = document.getElementById('slidesContainer');
     var months = buildMonthHeaders();
@@ -467,22 +770,23 @@ function renderSlides() {
     MILESTONE_DATA.forEach(function(cat, idx) {
         var projects = cat.projects || [];
         var catNextMs = getNextMilestoneForCategory(cat, VALID_MILESTONES);
-        var nextDateStr = catNextMs ? formatMonthDay(catNextMs.dateObject) : '—';
+        var nextDateStr = catNextMs ? formatMonthDay(catNextMs.dateObject) : '--';
 
-        html += '<div class="slide ' + cat.className + '">';
-        // Header
+        html += '<section class="slide" id="slide-' + cat.id + '">';
+        html += '<div class="slide-content">';
         html += '<div class="slide-header">';
-        html += '<div class="slide-header-left">';
-        html += '<div class="cat-label">Category ' + (idx + 1) + ' / ' + MILESTONE_DATA.length + '</div>';
-        html += '<div class="cat-name">' + escapeHtml(cat.name) + '</div>';
+        html += '<div>';
+        html += '<div class="cat-tag">' + escapeHtml(cat.name) + '</div>';
+        html += '<div class="cat-name" contenteditable="false">' + escapeHtml(cat.name) + '</div>';
         html += '</div>';
-        html += '<div class="slide-header-right">';
-        html += '<div class="stat-badge"><div class="stat-value">' + projects.length + '</div><div class="stat-label">Projects</div></div>';
-        html += '<div class="stat-badge"><div class="stat-value">' + nextDateStr + '</div><div class="stat-label">Next MS</div></div>';
-        html += '</div>';
+        html += '<div class="slide-num">' + String(idx + 1).padStart(2, '0') + ' / ' + String(MILESTONE_DATA.length).padStart(2, '0') + '</div>';
         html += '</div>';
 
-        // Gantt white card
+        html += '<div class="stats-row">';
+        html += '<div class="stat-badge"><div class="stat-num">' + projects.length + '</div><div class="stat-label">Projects</div></div>';
+        html += '<div class="stat-badge"><div class="stat-num">' + nextDateStr + '</div><div class="stat-label">Next MS</div></div>';
+        html += '</div>';
+
         html += '<div class="gantt-card" id="gantt-' + cat.id + '">';
         html += '<div class="timeline-header">';
         html += '<div class="project-col">Project</div>';
@@ -490,33 +794,31 @@ function renderSlides() {
         months.forEach(function(m) { html += '<span>' + m + '</span>'; });
         html += '</div>';
         html += '</div>';
-
-        // Project rows
         html += '<div class="gantt-rows">';
         projects.forEach(function(proj) {
+            var msJson = JSON.stringify(proj.milestones || [])
+                .replace(/&/g, '&amp;').replace(/'/g, '&#39;');
             html += '<div class="project-row">';
-            html += '<div class="project-name" title="' + escapeHtml(proj.name) + '">' + escapeHtml(proj.name) + '</div>';
-            var milestonesJson = JSON.stringify(proj.milestones || [])
-                .replace(/&/g, '&amp;')
-                .replace(/'/g, '&#39;');
-            html += '<div class="project-timeline" data-milestones=\'' + milestonesJson + '\'></div>';
+            html += '<div class="project-name" title="Owner: ' + escapeHtml(proj.assignee || '—') + '" contenteditable="false">' + escapeHtml(proj.name) + '</div>';
+            html += '<div class="project-timeline" data-milestones=\'' + msJson + '\' data-project-name=\'' + escapeHtml(proj.name) + '\' data-assignee=\'' + escapeHtml(proj.assignee || '') + '\'></div>';
             html += '</div>';
         });
-        html += '</div>'; // .gantt-rows
-        html += '</div>'; // .gantt-card
+        html += '</div></div>';
 
-        // Footer
         html += '<div class="slide-footer">';
-        html += '<span>';
-        if (idx < MILESTONE_DATA.length - 1) html += '↓ Scroll for ' + escapeHtml(MILESTONE_DATA[idx + 1].name);
-        html += '</span>';
-        html += '<span>' + escapeHtml(cat.name) + ' · UKM Milestones 2026</span>';
+        if (idx < MILESTONE_DATA.length - 1) {
+            html += '<span>&darr; ' + escapeHtml(MILESTONE_DATA[idx + 1].name) + '</span>';
+        } else {
+            html += '<span></span>';
+        }
+        html += '<span>' + escapeHtml(cat.name) + ' &middot; UKM 2026</span>';
         html += '</div>';
 
-        html += '</div>'; // .slide
+        html += '</div></section>';
     });
 
     container.innerHTML = html;
+
     renderAllMarkers();
     renderAllTodayLines();
 }
@@ -527,8 +829,11 @@ function renderAllMarkers() {
         if (!raw) return;
         var milestones = JSON.parse(raw);
         var validMarkers = milestones.filter(function(m) { return isValidMilestoneDate(m.date); });
+        var projectName = tl.getAttribute('data-project-name') || '';
+        var assignee = tl.getAttribute('data-assignee') || '';
 
-        // Assign rows for stacking markers on same date
+        var project = { name: projectName, assignee: assignee };
+
         var dateSlots = {};
         validMarkers.forEach(function(m) {
             if (!dateSlots[m.date]) dateSlots[m.date] = 0;
@@ -547,15 +852,11 @@ function renderAllMarkers() {
             var marker = document.createElement('div');
             marker.className = 'milestone-marker';
             marker.textContent = m.icon;
-            marker.title = m.type + ': ' + m.title + ' (' + m.date + ')';
+            marker.title = m.type + ': ' + m.title + ' (' + m.date + ')' + (assignee ? ' | Owner: ' + assignee : '');
             marker.style.left = 'calc(' + pct + '% - 7px)';
             marker.style.top = (2 + m._row * 16) + 'px';
-            marker.setAttribute('data-icon', m.icon);
-            marker.setAttribute('data-type', m.type);
-            marker.setAttribute('data-date', m.date);
-            marker.setAttribute('data-title', m.title);
 
-            marker.addEventListener('mouseenter', function() { showTooltip(marker, m); });
+            marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
             marker.addEventListener('mouseleave', hideTooltip);
 
             tl.appendChild(marker);
@@ -572,12 +873,9 @@ function renderAllTodayLines() {
     var position = days / TOTAL_DAYS;
 
     document.querySelectorAll('.gantt-card').forEach(function(card) {
-        var monthsCol = card.querySelector('.months-col');
-        if (!monthsCol) return;
-
         var line = document.createElement('div');
         line.className = 'today-line';
-        line.style.left = 'calc(' + Math.min(Math.max(position, 0), 1) * 100 + '% + ' + (position < 0 ? 0 : position > 1 ? -2 : -1) + 'px)';
+        line.style.left = 'calc(' + Math.min(Math.max(position, 0), 1) * 100 + '% + ' + (position < 0 ? 0 : position > 1 ? -1 : 0) + 'px)';
         card.appendChild(line);
 
         var label = document.createElement('div');
@@ -590,9 +888,197 @@ function renderAllTodayLines() {
     });
 }
 
-// Call renderSlides to populate the DOM
-renderSlides();
-</script>
+/* ===========================================
+   LEGEND
+   =========================================== */
+function renderLegend() {
+    var legend = document.getElementById('legendOverlay');
+    var items = [
+        { icon: '🔑', label: 'Req. lock' },
+        { icon: '✍️', label: 'Spec Sign off' },
+        { icon: '🎯', label: 'MVP Design' },
+        { icon: '🏆', label: 'MVP Finish' },
+        { icon: '🧪', label: 'SIT' },
+        { icon: '✅', label: 'UAT' },
+        { icon: '🚀', label: 'Go live' }
+    ];
+    legend.innerHTML = items.map(function(i) {
+        return '<span class="legend-item">' + i.icon + ' ' + i.label + '</span>';
+    }).join('');
+}
 
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+function SlidePresentation() {
+    var self = this;
+    this.slides = [];
+    this.currentSlide = 0;
+
+    this.init = function() {
+        self.slides = document.querySelectorAll('.slide');
+        self.setupNavDots();
+        self.setupKeyboardNav();
+        self.setupVisibilityObserver();
+        setTimeout(function() {
+            if (self.slides.length) self.slides[0].classList.add('visible');
+        }, 100);
+    };
+
+    this.setupNavDots = function() {
+        var dotsContainer = document.getElementById('navDots');
+        dotsContainer.innerHTML = '';
+        self.slides.forEach(function(_, i) {
+            var dot = document.createElement('button');
+            dot.className = 'nav-dot';
+            dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+            dot.addEventListener('click', function() { self.goToSlide(i); });
+            dotsContainer.appendChild(dot);
+        });
+        self.updateNavDots();
+    };
+
+    this.updateNavDots = function() {
+        var dots = document.querySelectorAll('.nav-dot');
+        dots.forEach(function(d, i) {
+            d.classList.toggle('active', i === self.currentSlide);
+        });
+    };
+
+    this.setupKeyboardNav = function() {
+        document.addEventListener('keydown', function(e) {
+            if (e.target.getAttribute('contenteditable') === 'true') return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                self.nextSlide();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                self.prevSlide();
+            }
+        });
+    };
+
+    this.setupVisibilityObserver = function() {
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    var idx = Array.from(self.slides).indexOf(entry.target);
+                    if (idx >= 0) {
+                        self.currentSlide = idx;
+                        self.updateNavDots();
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        self.slides.forEach(function(slide) { observer.observe(slide); });
+    };
+
+    this.goToSlide = function(idx) {
+        if (idx < 0 || idx >= self.slides.length) return;
+        self.slides[idx].scrollIntoView({ behavior: 'smooth' });
+        self.currentSlide = idx;
+        self.updateNavDots();
+    };
+
+    this.nextSlide = function() {
+        if (self.currentSlide < self.slides.length - 1) self.goToSlide(self.currentSlide + 1);
+    };
+
+    this.prevSlide = function() {
+        if (self.currentSlide > 0) self.goToSlide(self.currentSlide - 1);
+    };
+}
+
+/* ===========================================
+   INLINE EDITING
+   =========================================== */
+function InlineEditor() {
+    var self = this;
+    this.isActive = false;
+    this.editToggle = document.getElementById('editToggle');
+    this.editBanner = document.getElementById('editBanner');
+
+    this.init = function() {
+        var hotzone = document.querySelector('.edit-hotzone');
+        var hideTimeout = null;
+
+        hotzone.addEventListener('mouseenter', function() {
+            clearTimeout(hideTimeout);
+            self.editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', function() {
+            hideTimeout = setTimeout(function() {
+                if (!self.isActive) self.editToggle.classList.remove('show');
+            }, 400);
+        });
+        self.editToggle.addEventListener('mouseenter', function() {
+            clearTimeout(hideTimeout);
+        });
+        self.editToggle.addEventListener('mouseleave', function() {
+            hideTimeout = setTimeout(function() {
+                if (!self.isActive) self.editToggle.classList.remove('show');
+            }, 400);
+        });
+
+        self.editToggle.addEventListener('click', function() { self.toggleEditMode(); });
+        hotzone.addEventListener('click', function() { self.toggleEditMode(); });
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.key === 'e' || e.key === 'E') && (!e.ctrlKey && !e.metaKey) && e.target.getAttribute('contenteditable') !== 'true') {
+                self.toggleEditMode();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                self.exportFile();
+            }
+        });
+    };
+
+    this.toggleEditMode = function() {
+        self.isActive = !self.isActive;
+        document.body.classList.toggle('edit-active', self.isActive);
+        self.editToggle.classList.toggle('active', self.isActive);
+        self.editBanner.classList.toggle('active', self.isActive);
+
+        var editables = document.querySelectorAll('[contenteditable]');
+        editables.forEach(function(el) {
+            el.setAttribute('contenteditable', self.isActive ? 'true' : 'false');
+        });
+    };
+
+    this.exportFile = function() {
+        var wasActive = self.isActive;
+        var editables = document.querySelectorAll('[contenteditable]');
+        editables.forEach(function(el) { el.removeAttribute('contenteditable'); });
+        document.body.classList.remove('edit-active');
+        self.editToggle.classList.remove('active', 'show');
+        self.editBanner.classList.remove('active');
+
+        var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([html], { type: 'text/html' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ukm-milestones.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+
+        if (wasActive) {
+            document.body.classList.add('edit-active');
+            editables.forEach(function(el) { el.setAttribute('contenteditable', 'true'); });
+            self.editToggle.classList.add('active');
+            self.editBanner.classList.add('active');
+        }
+    };
+}
+
+/* ===========================================
+   INIT
+   =========================================== */
+renderLegend();
+renderSlides();
+new SlidePresentation().init();
+new InlineEditor().init();
+</script>
 </body>
 </html>
