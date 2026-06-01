@@ -8,6 +8,7 @@ description: >
   - "删除里程碑"、"去掉 XX"
   - "移动条目"、"把这个移到 XX 分类下"
   - "帮我在 milestone 里加一条"、"更新一下 key milestone"
+  - "更新项目状态"、"更新 status"、"this week update"
   即使用户没有明确说"更新 markdown"，只要意图是修改 key milestone.md 的内容，都应触发此 skill。
 ---
 
@@ -23,7 +24,7 @@ description: >
 
 ### 分类结构
 
-文件使用 H2 标题作为分类，H3 标题作为项目：
+文件使用 H2 标题作为分类，H3 标题作为项目，H4 子标题区分里程碑和状态：
 
 ```markdown
 # Key Milestones
@@ -31,11 +32,16 @@ description: >
 ## SSOT
 
 ### Project Name (Owner)
-- [里程碑][Go live] 2026-06-30: Go live
 
-### Another Project (Owner2)
-- [里程碑][Go live] 2026-07-30: Task name
-- [里程碑][SIT] 2026-09-01: SIT
+#### Milestones
+- [Go live] 2026-06-30: Go live
+- [SIT] 2026-09-01: SIT
+
+#### Status
+- status: Green
+- summary: On track.
+- this_week: ...
+- next_week: ...
 ```
 
 当前分类：`SSOT`、`Ontology`、`Knowledge Agent`、`E2E Knowledge Eval`
@@ -52,13 +58,25 @@ H3 项目标题格式：
 
 ### 里程碑格式
 
-每条里程碑必须严格遵循以下格式：
+每条里程碑必须严格遵循以下格式（在 `#### Milestones` 下）：
 
 ```
-- [里程碑][Type] YYYY-MM-DD: Task name (Owner)
+- [Type] YYYY-MM-DD: Task name
 ```
 
-里程碑必须在某个 H3 项目下，不能独立存在于分类中。
+Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off, SIT, UAT, POC
+
+里程碑必须在某个 H3 项目的 `#### Milestones` 下，不能独立存在于分类中。
+
+### Status 字段格式
+
+在 `#### Status` 下，每条状态字段格式为：
+
+```
+- key: value
+```
+
+可编辑的字段：status, summary, this_week, next_week, current_phase, next_milestone, top_risk, dependency, support_needed, confidence, weekly_review
 
 ## 操作类型
 
@@ -125,6 +143,15 @@ H3 项目标题格式：
 1. 找到源里程碑
 2. 确认目标项目
 3. 从原项目删除，插入到目标项目的正确位置（按日期排序）
+
+### 7. 更新 Status 字段
+
+用户说"更新项目状态"、"this week update"时：
+
+1. 找到目标项目的 `#### Status` 部分
+2. 确认要修改的字段和新值
+3. 原地修改 `- key: value` 行
+4. 自动更新 `last_updated` 为今天日期
 
 ## 执行步骤
 

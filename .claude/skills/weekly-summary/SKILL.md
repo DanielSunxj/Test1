@@ -17,34 +17,26 @@ Generate the Project Cockpit weekly review page (`project-cockpit.html`).
 
 ## Target Files
 
-- Source: `project-cockpit.md` + `key milestone.md`
+- Source: `key milestone.md` (single source of truth)
 - Output: `project-cockpit.html`
 
 ## Execution Steps
 
-### Step 1: Read `project-cockpit.md`
-
-Parse all projects and check for stale updates (>7 days since last_updated).
-
-### Step 2: Read `key milestone.md`
-
-Parse all projects and milestones.
-
-### Step 3: Render cockpit
+### Step 1: Render cockpit
 
 ```bash
-python scripts/generate_cockpit.py project-cockpit.md "key milestone.md" project-cockpit.html
+python scripts/generate_cockpit.py "key milestone.md" project-cockpit.html
 ```
 
-### Step 4: Report results
+### Step 2: Report results
 
 Show the user:
 - Total projects counted
 - Status distribution (Green/Yellow/Red)
 - Number of projects flagged for weekly review
-- Any validation warnings (project name mismatches, missing summaries)
+- Any validation warnings
 
-### Step 5: Open in browser
+### Step 3: Open in browser
 
 The cockpit page can be opened directly at `project-cockpit.html`.
 

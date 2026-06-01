@@ -19,7 +19,7 @@ Generate/update `milestone.html` Gantt chart from `key milestone.md`.
 
 1. Run the script to generate HTML:
    ```bash
-   python .claude/skills/html-update/scripts/generate_html.py "key milestone.md" "milestone.html"
+   python .claude/skills/timeline-render/scripts/generate_html.py "key milestone.md" "milestone.html"
    ```
 2. The script automatically handles: parse markdown → inject data → generate HTML → verification
 3. Report file location and verification results to the user
@@ -27,7 +27,7 @@ Generate/update `milestone.html` Gantt chart from `key milestone.md`.
 ## Script Details
 
 Script `scripts/generate_html.py` handles everything:
-- **Parse** `key milestone.md`: H2 → Category, H3 → Project (supports English and Chinese parentheses), `- [里程碑][Type]...` → Milestone
+- **Parse** `key milestone.md`: H2 → Category, H3 → Project, `#### Milestones` → milestone section, `- [Type]...` → Milestone
 - **Inject** `MILESTONE_DATA` JS block into template: the script outputs a `var MILESTONE_DATA = [...]` data structure
 - **Verify**: automatically compare project titles in generated data against markdown source, report match results
 
@@ -56,20 +56,26 @@ key milestone.md → generate_html.py → milestone.html
 ## [Category Name]
 
 ### [Project Name] (Assignee)
-- [里程碑][Go live] Date: Task name
-- [里程碑][SIT] Date: Task name
+
+#### Milestones
+- [Go live] Date: Task name
+- [SIT] Date: Task name
 
 ### [Project 2 Name] (Assignee)
-- [里程碑][Go live] Date: Task name
+
+#### Milestones
+- [Go live] Date: Task name
 ```
 
 ### Parsing Rules
 
 1. H2 (`##`) → Category
 2. H3 (`###`) → Project (supports English parentheses `(name)` and Chinese parentheses `（name）`)
-3. `- [里程碑][Type] Date: Title` → Milestone under the Project
-4. Each Project renders as one row with multiple milestone markers
-5. TBD-date milestones are not rendered
+3. `#### Milestones` → start parsing milestone lines
+4. `#### Status` → skip (not relevant for Gantt chart)
+5. `- [Type] Date: Title` → Milestone under the Project
+6. Each Project renders as one row with multiple milestone markers
+7. TBD-date milestones are not rendered
 
 ## Verification
 

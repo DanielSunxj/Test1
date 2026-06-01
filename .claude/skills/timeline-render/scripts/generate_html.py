@@ -35,9 +35,10 @@ def slugify(name):
 
 
 def parse_markdown(filepath):
-    """解析 key milestone.md，返回结构化数据"""
+    """Parse key milestone.md, return structured data."""
     categories = []
     current_category = None
+    current_section = None
 
     with open(filepath, 'r', encoding='utf-8') as f:
         lines = f.readlines()
@@ -45,14 +46,13 @@ def parse_markdown(filepath):
     for line in lines:
         stripped = line.strip()
 
-        # H2 → Category
-        if stripped.startswith('## '):
+        if stripped.startswith('## ') and not stripped.startswith('### '):
             cat_name = stripped[3:].strip()
             current_category = {'name': cat_name, 'projects': []}
             categories.append(current_category)
+            current_section = None
             continue
 
-        # H3 → Project
         if stripped.startswith('### ') and current_category is not None:
             header = stripped[4:].strip()
             match = re.match(r'^(.+?)\s*[（(](.+?)[）)]\s*$', header)
@@ -67,17 +67,25 @@ def parse_markdown(filepath):
                 'assignee': assignee,
                 'milestones': []
             })
+            current_section = None
             continue
 
-        # - [里程碑][Type] Date: Title → Milestone
-        if stripped.startswith('- [里程碑]') and current_category and current_category['projects']:
-            m = re.match(r'^-\s*\[里程碑\]\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
+        if stripped.startswith('#### Milestones'):
+            current_section = 'milestones'
+            continue
+
+        if stripped.startswith('#### Status'):
+            current_section = 'status'
+            continue
+
+        # Only parse milestones under #### Milestones section
+        if current_section == 'milestones' and current_category and current_category['projects']:
+            m = re.match(r'^-\s*\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
             if m:
                 milestone_type = m.group(1)
                 date_str = m.group(2)
                 title = m.group(3).strip()
                 icon = MILESTONE_ICONS.get(milestone_type, '📌')
-
                 current_category['projects'][-1]['milestones'].append({
                     'type': milestone_type,
                     'date': date_str,

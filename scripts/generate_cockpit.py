@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Parse project-cockpit.md and key milestone.md, join by normalized project title,
-and render project-cockpit.html.
+Parse key milestone.md with H4 sections and render project-cockpit.html.
 """
 
 import re
@@ -37,11 +36,12 @@ def normalize_project_title(h3_text):
     return h3_text
 
 
-def parse_cockpit(filepath):
-    """Parse project-cockpit.md into list of project dicts."""
+def parse_milestone_md(filepath):
+    """Parse key milestone.md with H4 sections into list of project dicts."""
     projects = []
     current_category = None
     current_project = None
+    current_section = None  # 'milestones' or 'status'
     file_lines = Path(filepath).read_text(encoding='utf-8').splitlines()
 
     for line in file_lines:
@@ -50,55 +50,7 @@ def parse_cockpit(filepath):
         if stripped.startswith('## ') and not stripped.startswith('### '):
             current_category = stripped[3:].strip()
             current_project = None
-            continue
-
-        if stripped.startswith('### '):
-            title = stripped[4:].strip()
-            current_project = {
-                'raw_title': title,
-                'normalized_title': normalize_project_title(title),
-                'category': current_category or '',
-                'owner': '',
-                'collaborating_teams': '',
-                'status': 'Green',
-                'last_updated': '',
-                'summary': '',
-                'this_week': '',
-                'next_week': '',
-                'current_phase': '',
-                'next_milestone': '',
-                'top_risk': '',
-                'dependency': '',
-                'support_needed': '',
-                'confidence': 'High',
-                'weekly_review': 'No',
-            }
-            projects.append(current_project)
-            continue
-
-        if current_project and stripped.startswith('- ') and ': ' in stripped:
-            key, _, value = stripped[2:].partition(': ')
-            key = key.strip()
-            value = value.strip()
-            if key in current_project:
-                current_project[key] = value
-
-    return projects
-
-
-def parse_milestone(filepath):
-    """Parse key milestone.md into list of project dicts with milestones."""
-    projects = []
-    current_category = None
-    current_project = None
-    file_lines = Path(filepath).read_text(encoding='utf-8').splitlines()
-
-    for line in file_lines:
-        stripped = line.strip()
-
-        if stripped.startswith('## ') and not stripped.startswith('### '):
-            current_category = stripped[3:].strip()
-            current_project = None
+            current_section = None
             continue
 
         if stripped.startswith('### '):
@@ -116,45 +68,52 @@ def parse_milestone(filepath):
                 'name': project_name,
                 'assignee': assignee,
                 'category': current_category or '',
+                'owner': assignee,
+                'collaborating_teams': current_category or '',
                 'milestones': [],
+                'status': 'Green',
+                'last_updated': '',
+                'summary': '',
+                'this_week': '',
+                'next_week': '',
+                'current_phase': '',
+                'next_milestone': '',
+                'top_risk': '',
+                'dependency': '',
+                'support_needed': '',
+                'confidence': 'High',
+                'weekly_review': 'No',
             }
             projects.append(current_project)
+            current_section = None
             continue
 
-        if current_project and stripped.startswith('- [里程碑]'):
-            m = re.match(r'^-\s*\[里程碑\]\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
+        if stripped.startswith('#### Milestones'):
+            current_section = 'milestones'
+            continue
+
+        if stripped.startswith('#### Status'):
+            current_section = 'status'
+            continue
+
+        if current_project and current_section == 'milestones':
+            m = re.match(r'^-\s*\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
             if m:
-                milestone_type = m.group(1)
-                date_str = m.group(2)
-                title = m.group(3).strip()
                 current_project['milestones'].append({
-                    'type': milestone_type,
-                    'date': date_str,
-                    'title': title,
+                    'type': m.group(1),
+                    'date': m.group(2),
+                    'title': m.group(3).strip(),
                 })
 
+        if current_project and current_section == 'status':
+            if stripped.startswith('- ') and ': ' in stripped:
+                key, _, value = stripped[2:].partition(': ')
+                key = key.strip()
+                value = value.strip()
+                if key in current_project:
+                    current_project[key] = value
+
     return projects
-
-
-def join_cockpit_and_milestone(cockpit_projects, milestone_projects):
-    """Join by normalized title. Returns list of merged dicts."""
-    milestone_by_title = {p['normalized_title']: p for p in milestone_projects}
-    joined = []
-
-    for cp in cockpit_projects:
-        mp = milestone_by_title.get(cp['normalized_title'])
-        entry = dict(cp)
-        if mp:
-            entry['milestones'] = mp['milestones']
-            entry['milestone_raw_title'] = mp['raw_title']
-            entry['timeline_matched'] = True
-        else:
-            entry['milestones'] = []
-            entry['milestone_raw_title'] = ''
-            entry['timeline_matched'] = False
-        joined.append(entry)
-
-    return joined
 
 
 def is_stale(last_updated_str):
@@ -290,12 +249,12 @@ def render_timeline_rows(projects):
     return '\n        '.join(rows)
 
 
-def render_warnings(joined_projects):
+def render_warnings(projects):
     """Render validation warnings."""
     warnings = []
-    for p in joined_projects:
-        if not p.get('timeline_matched'):
-            warnings.append(f'Project "{p["raw_title"]}" has no matching timeline entry in key milestone.md.')
+    for p in projects:
+        if not p.get('milestones'):
+            warnings.append(f'Project "{p["raw_title"]}" has no milestones.')
 
     if not warnings:
         return ''
@@ -309,42 +268,34 @@ def render_warnings(joined_projects):
 </div>'''
 
 
-def render_cockpit(cockpit_path, milestone_path, output_path):
-    """Parse both files, join, sort, and render cockpit HTML."""
-    cockpit_projects = parse_cockpit(cockpit_path)
-    milestone_projects = parse_milestone(milestone_path)
-    joined = join_cockpit_and_milestone(cockpit_projects, milestone_projects)
-    sorted_projects = sort_projects(joined)
+def render_cockpit(milestone_path, output_path):
+    """Parse key milestone.md and render cockpit HTML."""
+    projects = parse_milestone_md(milestone_path)
+    sorted_projects = sort_projects(projects)
 
-    # Read template
     template = Path(__file__).parent.parent / 'templates' / 'cockpit_template.html'
     html = template.read_text(encoding='utf-8')
 
-    # Fill placeholders
     html = html.replace('{{SUMMARY_CHIPS}}', render_summary_chips(sorted_projects))
     html = html.replace('{{PROJECT_CARDS}}', '\n        '.join(render_card(p) for p in sorted_projects))
     html = html.replace('{{TIMELINE_ROWS}}', render_timeline_rows(sorted_projects))
-    # Collect warning messages for validation output
-    warning_messages = []
-    for p in joined:
-        if not p.get('timeline_matched'):
-            warning_messages.append(f'Project "{p["raw_title"]}" has no matching timeline entry in key milestone.md.')
 
     warnings_html = render_warnings(sorted_projects)
     html = html.replace('{{WARNINGS}}', warnings_html)
 
     Path(output_path).write_text(html, encoding='utf-8')
 
-    return warning_messages
+    warnings = [f'Project "{p["raw_title"]}" has no milestones.' for p in projects if not p.get('milestones')]
+    return warnings
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4:
-        print("Usage: python generate_cockpit.py <cockpit.md> <milestone.md> <output.html>")
+    if len(sys.argv) != 3:
+        print("Usage: python generate_cockpit.py <milestone.md> <output.html>")
         sys.exit(1)
-    warnings = render_cockpit(sys.argv[1], sys.argv[2], sys.argv[3])
+    warnings = render_cockpit(sys.argv[1], sys.argv[2])
     if warnings:
         print("Warnings:")
         for w in warnings:
             print(f"  - {w}")
-    print(f"Generated: {sys.argv[3]}")
+    print(f"Generated: {sys.argv[2]}")

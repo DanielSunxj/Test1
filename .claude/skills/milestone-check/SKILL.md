@@ -105,32 +105,45 @@ $SKILL_DIR/scripts/render-milestone.sh "$SCREEN_DIR" --batch '<JSON数组数据>
 
 检查是否有里程碑的日期为 `TBD`（未确定），这些是需要确认的时间点。
 
+### 3. Status 字段完整性
+
+检查每个项目的 `#### Status` 部分：
+- 所有必填字段是否存在（status, summary, current_phase, confidence）
+- summary 是否仍为 TBD
+- last_updated 是否超过 7 天（标记为 stale）
+
 ## 执行步骤
 
 ### Step 1: 读取并解析
 
 读取 `key milestone.md`，解析所有项目：
 
-对每个项目（H3 标题），提取：
+对每个项目（H3 标题），在 `#### Milestones` 下提取：
 - 项目名称和负责人
 - 已有的里程碑类型列表
 - 已有的里程碑日期
 - TBD 标记的里程碑
 - 缺失的里程碑类型（与 7 种标准类型对比）
 
+在 `#### Status` 下提取：
+- status 是否存在
+- summary 是否为 TBD
+- last_updated 是否超过 7 天
+
 ### Step 2: 排序
 
 按优先级排序项目：
 1. 有 TBD 日期的项目（更紧急）
 2. 仅有缺失类型的项目
-3. 无缺失、无 TBD 的项目（跳过，不询问）
+3. Status stale（last_updated > 7天）的项目
+4. 无缺失、无 TBD、非 stale 的项目（跳过，不询问）
 
 ### Step 3: 批量 check
 
 #### 3.1 启动 server
 
 ```bash
-SKILL_DIR="<skill-base-dir>/.claude/skills/markdown-check"
+SKILL_DIR="<skill-base-dir>/.claude/skills/milestone-check"
 $SKILL_DIR/scripts/start-server.sh --project-dir /path/to/project
 # 记录返回的 screen_dir 和 state_dir
 ```
@@ -223,7 +236,7 @@ for each project in event.projects:
 
 - **不强制补全**：检查的目的是发现可能的遗漏，不是要求所有项目都有 7 种类型。简单项目（如只做运维、迁移）可能只需要 Go live
 - **尊重用户判断**：用户可能知道某些类型对特定项目不适用，不要反复追问
-- **与 markdown-update 协作**：如果用户确认要补充，使用 markdown-update skill 的格式规范来添加
+- **与 milestone-update 协作**：如果用户确认要补充，使用 milestone-update skill 的格式规范来添加
 - **TBD 优先级高于缺失类型**：已有 TBD 的里程碑比完全缺失的类型更紧急，应优先排序
 - **输入即更新**：用户勾选并输入日期才更新，没勾选或没输入日期就跳过
 - **日期格式验证**：支持 YYYY-MM-DD 格式，验证日期合理性（2026-2027）
