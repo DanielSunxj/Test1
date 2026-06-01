@@ -335,6 +335,20 @@ CATEGORIES.forEach(function(cat) {
   var upcoming = nearestUpcomingMilestone(cat.projects);
   var top3 = top3Priorities(cat.projects);
 
+  // Compute work week (Mon-Fri) from earliest upcoming milestone
+  var weekStart = null, weekEnd = null, weekMonday = '';
+  if (upcoming) {
+    var dayOfWeek = upcoming.date.getDay();
+    var mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    weekStart = new Date(upcoming.date);
+    weekStart.setDate(weekStart.getDate() + mondayOffset);
+    weekStart.setHours(0, 0, 0, 0);
+    weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekEnd.getDate() + 4);
+    weekEnd.setHours(23, 59, 59, 999);
+    weekMonday = fmtDate(weekStart).slice(5);
+  }
+
   var milestoneText = '—', ownerText = '—';
   if (upcoming) {
     milestoneText = upcoming.milestone.icon + ' ' + upcoming.milestone.type;
@@ -367,7 +381,7 @@ CATEGORIES.forEach(function(cat) {
 
   tw.innerHTML =
     '<table>' +
-    '<tr class="hdr"><td style="width:50%">Planned Milestone<br>for Week XX</td><td style="width:50%">Owner</td></tr>' +
+    '<tr class="hdr"><td style="width:50%">Planned Milestone<br>for Week ' + weekMonday + '</td><td style="width:50%">Owner</td></tr>' +
     '<tr class="ctn"><td>' + row1Left + '</td><td>' + row1Right + '</td></tr>' +
     '<tr class="hdr"><td>Blocker &amp; Impact</td><td>Stakeholder</td></tr>' +
     '<tr class="ctn"><td class="empty">—</td><td class="empty">—</td></tr>' +
@@ -384,7 +398,22 @@ CATEGORIES.forEach(function(cat) {
   var scroll = document.createElement('div');
   scroll.className = 'tl-scroll';
 
-  cat.projects.forEach(function(proj) {
+  var sorted = cat.projects.slice().sort(function(a, b) {
+    var da = nextMilestoneDate(a), db = nextMilestoneDate(b);
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    return da - db;
+  });
+  // Filter to work week (Mon-Fri) of earliest upcoming milestone
+  if (weekStart) {
+    sorted = sorted.filter(function(proj) {
+      var nd = nextMilestoneDate(proj);
+      return nd && nd >= weekStart && nd <= weekEnd;
+    });
+  }
+
+  sorted.forEach(function(proj) {
     var gap = milestoneGap(proj);
     var pct = progressPct(proj);
     var cls = statusClass(proj.status);
