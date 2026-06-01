@@ -393,11 +393,88 @@ function getNextMilestoneForCategory(category, validMs) {
     return best;
 }
 
-var vm = collectValidMilestones(MILESTONE_DATA);
-var range = computeTimelineRange(vm);
-console.log('Range:', formatYearMonth(range.startDate), '→', formatYearMonth(range.endDate));
-console.log('Valid milestones:', vm.length);
-console.log('Nearest:', getNearestFutureMilestone(vm));
+var VALID_MILESTONES = collectValidMilestones(MILESTONE_DATA);
+var TIMELINE_RANGE = computeTimelineRange(VALID_MILESTONES);
+var START_DATE = TIMELINE_RANGE.startDate;
+var END_DATE = TIMELINE_RANGE.endDate;
+var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
+
+function dateToPercent(dateStr) {
+    var date = parseMilestoneDate(dateStr);
+    if (!date) return null;
+    return ((date - START_DATE) / (1000 * 60 * 60 * 24)) / TOTAL_DAYS * 100;
+}
+
+function buildMonthHeaders() {
+    var months = [];
+    var current = new Date(START_DATE.getFullYear(), START_DATE.getMonth(), 1);
+    var endMonth = new Date(END_DATE.getFullYear(), END_DATE.getMonth(), 1);
+    while (current <= endMonth) {
+        months.push(formatYearMonth(current));
+        current = new Date(current.getFullYear(), current.getMonth() + 1, 1);
+    }
+    return months;
+}
+
+function renderSlides() {
+    var container = document.getElementById('slidesContainer');
+    var months = buildMonthHeaders();
+
+    var html = '';
+    MILESTONE_DATA.forEach(function(cat, idx) {
+        var projects = cat.projects || [];
+        var catNextMs = getNextMilestoneForCategory(cat, VALID_MILESTONES);
+        var nextDateStr = catNextMs ? formatMonthDay(catNextMs.dateObject) : '—';
+
+        html += '<div class="slide ' + cat.className + '">';
+        // Header
+        html += '<div class="slide-header">';
+        html += '<div class="slide-header-left">';
+        html += '<div class="cat-label">Category ' + (idx + 1) + ' / ' + MILESTONE_DATA.length + '</div>';
+        html += '<div class="cat-name">' + cat.name + '</div>';
+        html += '</div>';
+        html += '<div class="slide-header-right">';
+        html += '<div class="stat-badge"><div class="stat-value">' + projects.length + '</div><div class="stat-label">Projects</div></div>';
+        html += '<div class="stat-badge"><div class="stat-value">' + nextDateStr + '</div><div class="stat-label">Next MS</div></div>';
+        html += '</div>';
+        html += '</div>';
+
+        // Gantt white card
+        html += '<div class="gantt-card" id="gantt-' + cat.id + '">';
+        html += '<div class="timeline-header">';
+        html += '<div class="project-col">Project</div>';
+        html += '<div class="months-col">';
+        months.forEach(function(m) { html += '<span>' + m + '</span>'; });
+        html += '</div>';
+        html += '</div>';
+
+        // Project rows
+        html += '<div class="gantt-rows">';
+        projects.forEach(function(proj) {
+            html += '<div class="project-row">';
+            html += '<div class="project-name" title="' + proj.name + '">' + proj.name + '</div>';
+            html += '<div class="project-timeline" data-milestones=\'' + JSON.stringify(proj.milestones || []) + '\'></div>';
+            html += '</div>';
+        });
+        html += '</div>'; // .gantt-rows
+        html += '</div>'; // .gantt-card
+
+        // Footer
+        html += '<div class="slide-footer">';
+        html += '<span>';
+        if (idx < MILESTONE_DATA.length - 1) html += '↓ Scroll for ' + MILESTONE_DATA[idx + 1].name;
+        html += '</span>';
+        html += '<span>' + cat.name + ' · UKM Milestones 2026</span>';
+        html += '</div>';
+
+        html += '</div>'; // .slide
+    });
+
+    container.innerHTML = html;
+}
+
+// Call renderSlides to populate the DOM
+renderSlides();
 </script>
 
 </body>
