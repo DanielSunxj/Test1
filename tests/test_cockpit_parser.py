@@ -1,5 +1,5 @@
 import pytest
-from scripts.generate_cockpit import normalize_project_title, parse_milestone_md, render_cockpit
+from generate_cockpit import normalize_project_title, parse_milestone_md, render_cockpit
 
 
 def test_normalize_strips_english_owner_suffix():

@@ -1,5 +1,5 @@
 import sys
 from pathlib import Path
 
-# Add project root to sys.path so that `scripts` package is importable
-sys.path.insert(0, str(Path(__file__).parent))
+# Add skill scripts dir to sys.path so generate_cockpit/generate_staff_call are importable
+sys.path.insert(0, str(Path(__file__).parent / ".claude" / "skills" / "weekly-summary" / "scripts"))
