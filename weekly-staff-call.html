@@ -85,8 +85,8 @@
   .col-head {
     background: var(--accent);
     color: #FFFFFF;
-    padding: 8px 12px;
-    font-size: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
     font-weight: 600;
     text-align: center;
     letter-spacing: 0.2px;
@@ -100,9 +100,9 @@
   .table-wrap table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 9px;
+    font-size: 10px;
     table-layout: fixed;
-    line-height: 1.35;
+    line-height: 1.4;
   }
   .table-wrap td {
     border: 1px solid var(--table-border);
@@ -112,8 +112,8 @@
     word-break: break-word;
   }
   /* Fixed row heights so all 4 tables occupy identical total height */
-  .table-wrap .hdr td { height: 32px; }
-  .table-wrap .ctn td { height: 38px; }
+  .table-wrap .hdr td { height: 34px; }
+  .table-wrap .ctn td { height: 42px; }
 
   .table-wrap .hdr td {
     background: var(--table-header-bg);
@@ -149,7 +149,7 @@
     flex-direction: column;
   }
   .timeline-wrap .tl-title {
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 600;
     color: var(--text-muted);
     margin-bottom: 4px;
@@ -166,7 +166,7 @@
   }
   .tl-row:last-child { margin-bottom: 0; }
   .tl-label {
-    font-size: 8px;
+    font-size: 9px;
     color: var(--text-primary);
     margin-bottom: 1px;
     display: flex;
@@ -205,7 +205,7 @@
   .tl-bar-fill.red    { background: var(--status-red); }
 
   .tl-range {
-    font-size: 7px;
+    font-size: 8px;
     color: var(--text-muted);
     display: flex;
     justify-content: space-between;
@@ -939,8 +939,8 @@ CATEGORIES.forEach(function(cat) {
   var row1Left = '<b>Top3 Priorities</b>';
   var row1Right = '';
   if (top3.length > 0) {
-    row1Left += '<br><span style="font-size:8px;color:var(--text-secondary)">';
-    row1Right = '<span style="font-size:8px;color:var(--text-secondary)">';
+    row1Left += '<br><span style="font-size:9px;color:var(--text-secondary)">';
+    row1Right = '<span style="font-size:9px;color:var(--text-secondary)">';
     top3.forEach(function(item, idx) {
       var proj = item.project;
       var nd = nextMilestoneDate(proj);
@@ -1002,7 +1002,7 @@ CATEGORIES.forEach(function(cat) {
     if (nextM) {
       var remaining = Math.ceil((nextM.date - TODAY) / 86400000);
       rightLabel = nextM.milestone.icon + ' ' + nextM.milestone.type + ' ' + fmtDate(nextM.date).slice(5);
-      rightLabel += ' <span style="font-size:7px;color:var(--text-muted)">(' + remaining + 'd)</span>';
+      rightLabel += ' <span style="font-size:8px;color:var(--text-muted)">(' + remaining + 'd)</span>';
     }
 
     var row = document.createElement('div');
