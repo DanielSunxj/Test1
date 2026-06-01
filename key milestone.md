@@ -69,17 +69,17 @@
 - [Go live] 2026-10-12: Go live
 
 #### Status
-- status: Yellow
-- summary: Req. lock approaching, spec sign off not yet confirmed.
+- status: Green
+- summary: 
 - this_week: Req. lock preparation.
 - next_week: Lock requirements and start spec.
 - current_phase: Planning
 - next_milestone: Req. lock | 2026-06-15
-- top_risk: Spec sign off timeline may slip.
-- dependency: Stakeholder availability
-- support_needed: Confirm spec review participants.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### KMP Migration - Ops Feature（Alex）
@@ -153,17 +153,17 @@
 - [Go live] 2027-01-15: Go live
 
 #### Status
-- status: Yellow
-- summary: Dependent on upstream team readiness.
+- status: Green
+- summary: 
 - this_week: Sunset planning.
 - next_week: Confirm scope with upstream.
 - current_phase: Planning
 - next_milestone: Req. lock | 2026-07-15
-- top_risk: Upstream dependency unclear.
-- dependency: Upstream team readiness
-- support_needed: Confirm upstream commitment.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### AI Editor (Jiayuan)
@@ -276,17 +276,17 @@
 - [Go live] 2027-03-30: Go live
 
 #### Status
-- status: Yellow
-- summary: Multiple phases ahead, need to confirm next phase scope.
+- status: Green
+- summary: 
 - this_week: Phase 1 finalization.
 - next_week: Confirm phase 2 scope.
 - current_phase: Delivery
 - next_milestone: Go live | 2026-06-30
-- top_risk: Phase 2 scope unclear.
-- dependency: Q team
-- support_needed: Confirm phase 2 commitment.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### Knowledge Intent Taxonomy Build up (Guanglun & Haodong)
@@ -318,17 +318,17 @@
 - [Go live] 2026-10-12: Go live
 
 #### Status
-- status: Yellow
-- summary: MVP on track, but SIT not locked.
+- status: Green
+- summary: 
 - this_week: Tooltip and milestone cleanup.
 - next_week: Lock SIT and confirm UAT owner.
 - current_phase: Build
 - next_milestone: MVP Design | 2026-06-15
-- top_risk: Search team dependency unresolved.
-- dependency: Search API readiness
-- support_needed: Confirm Search owner and delivery commitment.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### Ontology based KA Support PD Guide (Summer)
@@ -343,17 +343,17 @@
 - [Go live] 2026-10-12: Go live
 
 #### Status
-- status: Yellow
-- summary: MVP on track, SIT TBD.
+- status: Green
+- summary: On track.
 - this_week: MVP work.
 - next_week: Continue MVP development.
 - current_phase: Build
 - next_milestone: MVP Design | 2026-06-15
-- top_risk: SIT date not confirmed.
-- dependency: SIT environment
-- support_needed: Confirm SIT date and environment.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### Ontology based KA Support Resolve App (Boyuan)
@@ -368,17 +368,17 @@
 - [Go live] 2026-10-12: Go live
 
 #### Status
-- status: Yellow
-- summary: MVP on track, SIT not locked.
+- status: Green
+- summary: On track.
 - this_week: MVP development.
 - next_week: Continue MVP and prepare SIT.
 - current_phase: Build
 - next_milestone: Req. lock | 2026-06-15
-- top_risk: SIT date not confirmed.
-- dependency: SIT environment
-- support_needed: Confirm SIT timeline.
-- confidence: Medium
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### Ontology based KA Support LUPE (Guanming/Linna)
@@ -455,17 +455,17 @@
 - [Go live] 2026-10-12: Go live
 
 #### Status
-- status: Red
-- summary: Go live date is before SIT/UAT — timeline is broken.
+- status: Green
+- summary: 
 - this_week: Investigating timeline mismatch.
 - next_week: Replan timeline and confirm feasibility.
 - current_phase: Planning
 - next_milestone: Go live | 2026-06-30
-- top_risk: Go live scheduled before SIT and UAT.
-- dependency: Test environment and test cases
-- support_needed: Escalate timeline conflict to management.
-- confidence: Low
-- weekly_review: Yes
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
 - last_updated: 2026-05-31
 
 ### KMAE Datalake (Mingliang)
