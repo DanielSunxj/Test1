@@ -5,6 +5,7 @@ import re
 import json
 import sys
 import os
+from datetime import date
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(SKILL_DIR)))
@@ -20,6 +21,19 @@ ICON_MAP = {
     "SIT": "🧪",
     "UAT": "✅",
 }
+
+
+def get_next_milestone_date(proj):
+    """Return sort key: earliest milestone date >= today, or '9999' if none."""
+    today = date.today().isoformat()
+    best = "9999"
+    for m in proj.get("milestones", []):
+        d = m["date"]
+        if d == "TBD":
+            continue
+        if d >= today and d < best:
+            best = d
+    return best
 
 
 def parse_milestone_md(path):
@@ -108,6 +122,10 @@ def parse_milestone_md(path):
 
     if current_cat:
         categories.append(current_cat)
+
+    # Sort projects within each category by next milestone date
+    for cat in categories:
+        cat["projects"].sort(key=get_next_milestone_date)
 
     return categories
 
