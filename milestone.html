@@ -318,14 +318,22 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .project-owner {
-    width: clamp(50px, 10%, 90px);
-    flex-shrink: 0;
-    text-align: right;
+    display: none;
+    align-items: baseline;
+    gap: 0.35em;
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 4px;
+    padding: clamp(0.15rem, 0.4vw, 0.3rem) clamp(0.4rem, 0.8vw, 0.7rem);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-size: var(--small-size);
-    color: var(--text-muted);
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.project-row:hover .project-owner {
+    display: inline-flex;
 }
 
 .project-timeline {
@@ -804,7 +812,6 @@ function renderSlides() {
         html += '<div class="months-col">';
         months.forEach(function(m) { html += '<span>' + m + '</span>'; });
         html += '</div>';
-        html += '<div class="owner-col">Owner</div>';
         html += '</div>';
         html += '<div class="gantt-rows">';
         projects.forEach(function(proj) {
