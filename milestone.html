@@ -365,7 +365,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 20;
 }
 
-/* Today line */
+/* Today line — inside gantt-rows, spans full height */
 .today-line {
     position: absolute;
     top: 0; bottom: 0;
@@ -374,6 +374,17 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 5;
     pointer-events: none;
     box-shadow: 0 0 6px var(--accent-pink-glow);
+}
+
+/* Month boundary ticks */
+.month-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .today-label {
@@ -838,6 +849,7 @@ function renderSlides() {
 
     renderAllMarkers();
     renderAllTodayLines();
+    renderMonthTicks();
 }
 
 function renderAllMarkers() {
@@ -871,7 +883,7 @@ function renderAllMarkers() {
             var marker = document.createElement('div');
             marker.className = 'milestone-marker';
             marker.textContent = m.icon;
-            marker.style.left = 'calc(' + pct + '% - 7px)';
+            marker.style.left = pct + '%';
             marker.style.top = (4 + m._row * 20) + 'px';
 
             marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
@@ -888,21 +900,50 @@ function renderAllTodayLines() {
     var mm = String(today.getMonth() + 1).padStart(2, '0');
     var dd = String(today.getDate()).padStart(2, '0');
     var days = (today - START_DATE) / (1000 * 60 * 60 * 24);
-    var position = days / TOTAL_DAYS;
+    var position = Math.min(Math.max(days / TOTAL_DAYS, 0), 1);
 
     document.querySelectorAll('.gantt-card').forEach(function(card) {
+        var monthsCol = card.querySelector('.months-col');
+        var ganttRows = card.querySelector('.gantt-rows');
+        if (!monthsCol || !ganttRows) return;
+
+        var cardRect = card.getBoundingClientRect();
+        var monthsRect = monthsCol.getBoundingClientRect();
+        var offsetLeft = monthsRect.left - cardRect.left;
+        var monthsWidth = monthsRect.width;
+
         var line = document.createElement('div');
         line.className = 'today-line';
-        line.style.left = 'calc(' + Math.min(Math.max(position, 0), 1) * 100 + '% + ' + (position < 0 ? 0 : position > 1 ? -1 : 0) + 'px)';
-        card.appendChild(line);
+        line.style.left = (offsetLeft + position * monthsWidth) + 'px';
+        ganttRows.appendChild(line);
 
         var label = document.createElement('div');
         label.className = 'today-label';
         label.textContent = yyyy + '-' + mm + '-' + dd;
         label.style.left = line.style.left;
-        if (position < 0) label.style.transform = 'translateX(0)';
-        else if (position > 1) label.style.transform = 'translateX(-100%)';
         card.appendChild(label);
+    });
+}
+
+function renderMonthTicks() {
+    var months = buildMonthHeaders();
+    document.querySelectorAll('.gantt-card').forEach(function(card) {
+        var monthsCol = card.querySelector('.months-col');
+        var ganttRows = card.querySelector('.gantt-rows');
+        if (!monthsCol || !ganttRows) return;
+
+        var cardRect = card.getBoundingClientRect();
+        var monthsRect = monthsCol.getBoundingClientRect();
+        var offsetLeft = monthsRect.left - cardRect.left;
+        var monthsWidth = monthsRect.width;
+        var monthCount = months.length;
+
+        for (var i = 1; i < monthCount; i++) {
+            var tick = document.createElement('div');
+            tick.className = 'month-tick';
+            tick.style.left = (offsetLeft + (i / monthCount) * monthsWidth) + 'px';
+            ganttRows.appendChild(tick);
+        }
     });
 }
 
