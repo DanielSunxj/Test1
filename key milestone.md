@@ -189,7 +189,7 @@
 
 ## Ontology
 
-### PC First Version Ontology, Ontology platform (Alex,Jiayuan)
+### PC First Ontology (Alex)
 
 #### Milestones
 - [Go live] 2026-10-12: Go live
@@ -206,7 +206,26 @@
 - support_needed: None
 - confidence: High
 - weekly_review: No
-- last_updated: 2026-05-31
+- last_updated: 2026-06-01
+
+### Ontology Platform (Jiayuan)
+
+#### Milestones
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Ontology development.
+- next_week: Continue development.
+- current_phase: Build
+- next_milestone: Go live | 2026-10-12
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-06-01
 
 ## Knowledge Agent
 
