@@ -290,8 +290,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 /* Project rows */
 .gantt-rows {
     flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: visible;
 }
 
 .project-row {
@@ -584,10 +583,6 @@ body.edit-active [contenteditable]:focus {
     }
 }
 
-/* Scrollbar */
-.gantt-rows::-webkit-scrollbar { width: 3px; }
-.gantt-rows::-webkit-scrollbar-track { background: transparent; }
-.gantt-rows::-webkit-scrollbar-thumb { background: rgba(0,255,136,0.2); border-radius: 2px; }
 </style>
 </head>
 <body>
