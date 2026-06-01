@@ -68,3 +68,17 @@ Use Edit tool to insert the new H3 entry (with `#### Milestones` and `#### Statu
 ### Step 5: Verify
 
 Read the modified file to confirm the entry was inserted correctly.
+
+### Step 6: Git commit and push
+
+验证通过后，提交并推送变更：
+
+```bash
+git add "key milestone.md" && git commit -m "$(cat <<'EOF'
+add new project: <project name>
+EOF
+)" && git push
+```
+
+- `<project name>` 替换为新项目的名称
+- 如果 push 失败（如网络问题），告知用户手动 `git push`

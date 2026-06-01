@@ -23,6 +23,16 @@ Generate/update `milestone.html` Gantt chart from `key milestone.md`.
    ```
 2. The script automatically handles: parse markdown → inject data → generate HTML → verification
 3. Report file location and verification results to the user
+4. Git commit and push the updated HTML:
+
+```bash
+git add "milestone.html" && git commit -m "$(cat <<'EOF'
+update milestone.html Gantt chart
+EOF
+)" && git push
+```
+
+- 如果 push 失败（如网络问题），告知用户手动 `git push`
 
 ## Script Details
 

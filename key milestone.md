@@ -5,7 +5,9 @@
 ### modular PD support downstream (Jinrui)
 
 #### Milestones
-- [Go live] 2026-06-30: Go live
+- [Req. Spec Sign off] 2026-06-15: Req. Spec Sign off
+- [SIT] 2026-06-30: SIT with Super Agent
+- [Go live] 2026-10-12: Go live with KA
 
 #### Status
 - status: Green
@@ -101,7 +103,7 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-### isg onboarding (Cary)
+### ISG Onboarding (Cary)
 
 #### Milestones
 - [Req. lock] 2026-08-30: Req. lock
@@ -332,6 +334,8 @@
 ### Ontology based KA Support PD Guide (Summer)
 
 #### Milestones
+- [Req. lock] 2026-06-01: Req. lock
+- [Req. Spec Sign off] 2026-06-15: Req. Spec Sign off
 - [MVP Design] 2026-06-15: MVP
 - [MVP Finish] TBD: Ontology离线验证
 - [SIT] TBD: SIT
@@ -355,8 +359,8 @@
 ### Ontology based KA Support Resolve App (Boyuan)
 
 #### Milestones
-- [Req. lock] 2026-06-15: Req. lock
-- [Req. Spec Sign off] 2026-06-01: Req. Spec Sign off
+- [Req. lock] 2026-06-01: Req. lock
+- [Req. Spec Sign off] 2026-06-15: Req. Spec Sign off
 - [MVP Design] 2026-06-15: MVP
 - [MVP Finish] TBD: Ontology离线验证
 - [SIT] 2026-09-01: SIT
@@ -442,12 +446,13 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-### 1st bad case verify (Guanming+linna)
+### Knowledge Eva (Guanming+linna)
 
 #### Milestones
 - [SIT] 2026-09-01: SIT
 - [UAT] 2026-09-16: UAT
-- [Go live] 2026-06-30: Go live
+- [Go live] 2026-06-30: 1st draft version go live
+- [Go live] 2026-10-12: Go live
 
 #### Status
 - status: Red

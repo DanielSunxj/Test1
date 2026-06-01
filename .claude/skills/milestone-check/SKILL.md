@@ -237,6 +237,16 @@ for each project in event.projects:
 - **不强制补全**：检查的目的是发现可能的遗漏，不是要求所有项目都有 7 种类型。简单项目（如只做运维、迁移）可能只需要 Go live
 - **尊重用户判断**：用户可能知道某些类型对特定项目不适用，不要反复追问
 - **与 milestone-update 协作**：如果用户确认要补充，使用 milestone-update skill 的格式规范来添加
+- **Git commit and push**：所有更新完成后，在 Step 4 最终检查通过后，执行：
+
+```bash
+git add "key milestone.md" && git commit -m "$(cat <<'EOF'
+update milestone completeness check results
+EOF
+)" && git push
+```
+
+如果 push 失败（如网络问题），告知用户手动 `git push`
 - **TBD 优先级高于缺失类型**：已有 TBD 的里程碑比完全缺失的类型更紧急，应优先排序
 - **输入即更新**：用户勾选并输入日期才更新，没勾选或没输入日期就跳过
 - **日期格式验证**：支持 YYYY-MM-DD 格式，验证日期合理性（2026-2027）
