@@ -310,6 +310,94 @@ var MILESTONE_DATA = [
 ];
 console.log('Categories:', MILESTONE_DATA.length, MILESTONE_DATA.map(function(c) { return c.name; }));
 console.log('Total projects:', MILESTONE_DATA.reduce(function(sum, c) { return sum + c.projects.length; }, 0));
+
+function parseMilestoneDate(dateStr) {
+    if (!dateStr) return null;
+    var value = String(dateStr).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    var parts = value.split('-');
+    var year = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var day = parseInt(parts[2], 10);
+    var date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    return date;
+}
+
+function isValidMilestoneDate(dateStr) {
+    return parseMilestoneDate(dateStr) !== null;
+}
+
+function collectValidMilestones(categories) {
+    var milestones = [];
+    categories.forEach(function(cat) {
+        (cat.projects || []).forEach(function(proj) {
+            (proj.milestones || []).forEach(function(ms) {
+                if (!isValidMilestoneDate(ms.date)) return;
+                milestones.push({
+                    date: ms.date,
+                    dateObject: parseMilestoneDate(ms.date),
+                    icon: ms.icon,
+                    type: ms.type,
+                    title: ms.title,
+                    projectName: proj.name,
+                    categoryId: cat.id
+                });
+            });
+        });
+    });
+    milestones.sort(function(a, b) { return a.dateObject - b.dateObject; });
+    return milestones;
+}
+
+function computeTimelineRange(validMs) {
+    if (!validMs.length) {
+        var today = new Date();
+        return {
+            startDate: new Date(today.getFullYear(), today.getMonth() - 1, 1),
+            endDate: new Date(today.getFullYear(), today.getMonth() + 2, 0)
+        };
+    }
+    var minDate = validMs[0].dateObject;
+    var maxDate = validMs[validMs.length - 1].dateObject;
+    return {
+        startDate: new Date(minDate.getFullYear(), minDate.getMonth() - 1, 1),
+        endDate: new Date(maxDate.getFullYear(), maxDate.getMonth() + 2, 0)
+    };
+}
+
+function formatYearMonth(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+}
+
+function formatMonthDay(date) {
+    return String(date.getMonth() + 1).padStart(2, '0') + String(date.getDate()).padStart(2, '0');
+}
+
+function getNearestFutureMilestone(validMs) {
+    var todayStart = new Date((new Date()).getFullYear(), (new Date()).getMonth(), (new Date()).getDate());
+    for (var i = 0; i < validMs.length; i++) {
+        if (validMs[i].dateObject >= todayStart) return validMs[i];
+    }
+    return null;
+}
+
+function getNextMilestoneForCategory(category, validMs) {
+    var todayStart = new Date((new Date()).getFullYear(), (new Date()).getMonth(), (new Date()).getDate());
+    var best = null;
+    validMs.forEach(function(m) {
+        if (m.categoryId !== category.id) return;
+        if (m.dateObject < todayStart) return;
+        if (!best || m.dateObject < best.dateObject) best = m;
+    });
+    return best;
+}
+
+var vm = collectValidMilestones(MILESTONE_DATA);
+var range = computeTimelineRange(vm);
+console.log('Range:', formatYearMonth(range.startDate), '→', formatYearMonth(range.endDate));
+console.log('Valid milestones:', vm.length);
+console.log('Nearest:', getNearestFutureMilestone(vm));
 </script>
 
 </body>
