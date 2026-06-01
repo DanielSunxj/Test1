@@ -396,6 +396,10 @@ var START_DATE = TIMELINE_RANGE.startDate;
 var END_DATE = TIMELINE_RANGE.endDate;
 var TOTAL_DAYS = (END_DATE - START_DATE) / (1000 * 60 * 60 * 24);
 
+function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function dateToPercent(dateStr) {
     var date = parseMilestoneDate(dateStr);
     if (!date) return null;
@@ -428,7 +432,7 @@ function renderSlides() {
         html += '<div class="slide-header">';
         html += '<div class="slide-header-left">';
         html += '<div class="cat-label">Category ' + (idx + 1) + ' / ' + MILESTONE_DATA.length + '</div>';
-        html += '<div class="cat-name">' + cat.name + '</div>';
+        html += '<div class="cat-name">' + escapeHtml(cat.name) + '</div>';
         html += '</div>';
         html += '<div class="slide-header-right">';
         html += '<div class="stat-badge"><div class="stat-value">' + projects.length + '</div><div class="stat-label">Projects</div></div>';
@@ -449,8 +453,11 @@ function renderSlides() {
         html += '<div class="gantt-rows">';
         projects.forEach(function(proj) {
             html += '<div class="project-row">';
-            html += '<div class="project-name" title="' + proj.name + '">' + proj.name + '</div>';
-            html += '<div class="project-timeline" data-milestones=\'' + JSON.stringify(proj.milestones || []) + '\'></div>';
+            html += '<div class="project-name" title="' + escapeHtml(proj.name) + '">' + escapeHtml(proj.name) + '</div>';
+            var milestonesJson = JSON.stringify(proj.milestones || [])
+                .replace(/&/g, '&amp;')
+                .replace(/'/g, '&#39;');
+            html += '<div class="project-timeline" data-milestones=\'' + milestonesJson + '\'></div>';
             html += '</div>';
         });
         html += '</div>'; // .gantt-rows
@@ -459,9 +466,9 @@ function renderSlides() {
         // Footer
         html += '<div class="slide-footer">';
         html += '<span>';
-        if (idx < MILESTONE_DATA.length - 1) html += '↓ Scroll for ' + MILESTONE_DATA[idx + 1].name;
+        if (idx < MILESTONE_DATA.length - 1) html += '↓ Scroll for ' + escapeHtml(MILESTONE_DATA[idx + 1].name);
         html += '</span>';
-        html += '<span>' + cat.name + ' · UKM Milestones 2026</span>';
+        html += '<span>' + escapeHtml(cat.name) + ' · UKM Milestones 2026</span>';
         html += '</div>';
 
         html += '</div>'; // .slide
