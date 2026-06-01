@@ -1,7 +1,7 @@
 ---
 name: project-status-update
 description: >
-  Update project status, summary, and weekly progress in project-cockpit.md.
+  Update project status, summary, and weekly progress in key milestone.md.
   当用户提到以下场景时触发此 skill：
   - "更新项目状态"
   - "update project status"
@@ -13,11 +13,13 @@ description: >
 
 # Project Status Update
 
-Update project status, summary, this week, next week, and last updated in `project-cockpit.md`.
+Update project status, summary, this week, next week, and last updated in `key milestone.md`.
 
 ## Target File
 
-`project-cockpit.md` — project status and review source of truth.
+`key milestone.md` — project status and review source of truth.
+
+Status fields live under `#### Status` in each H3 project section.
 
 ## Updatable Fields
 
@@ -44,9 +46,9 @@ Ask for:
 - Which fields to change
 - New values for each field
 
-### Step 2: Read `project-cockpit.md`
+### Step 2: Read `key milestone.md`
 
-Find the target project entry.
+Find the target project's `#### Status` section.
 
 ### Step 3: Show change plan
 
@@ -54,7 +56,7 @@ Show the diff (old → new) for each field. Wait for user confirmation.
 
 ### Step 4: Apply changes
 
-Use Edit tool to modify the specific fields.
+Use Edit tool to modify the specific `- key: value` lines under `#### Status`.
 
 ### Step 5: Auto-update `last_updated`
 
