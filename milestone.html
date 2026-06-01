@@ -308,9 +308,6 @@ var MILESTONE_DATA = [
         ]
     }
 ];
-console.log('Categories:', MILESTONE_DATA.length, MILESTONE_DATA.map(function(c) { return c.name; }));
-console.log('Total projects:', MILESTONE_DATA.reduce(function(sum, c) { return sum + c.projects.length; }, 0));
-
 function parseMilestoneDate(dateStr) {
     if (!dateStr) return null;
     var value = String(dateStr).trim();
