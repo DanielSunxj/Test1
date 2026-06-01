@@ -960,7 +960,14 @@ CATEGORIES.forEach(function(cat) {
   var scroll = document.createElement('div');
   scroll.className = 'tl-scroll';
 
-  cat.projects.forEach(function(proj) {
+  var sorted = cat.projects.slice().sort(function(a, b) {
+    var da = nextMilestoneDate(a), db = nextMilestoneDate(b);
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    return da - db;
+  });
+  sorted.forEach(function(proj) {
     var gap = milestoneGap(proj);
     var pct = progressPct(proj);
     var cls = statusClass(proj.status);
