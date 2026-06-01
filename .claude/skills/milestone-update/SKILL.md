@@ -214,6 +214,20 @@ TodoWrite([
 - 检查是否有遗漏或错误
 - 更新 TodoWrite 为全部完成
 
+### Step 6: Git commit and push
+
+验证通过后，提交并推送变更：
+
+```bash
+git add "key milestone.md" && git commit -m "$(cat <<'EOF'
+update key milestone: <简述本次操作>
+EOF
+)" && git push
+```
+
+- `<简述本次操作>` 替换为本次操作的实际描述，例如 "add SIT milestone for Super Agent"、"update UAT date for KMAE"、"remove deprecated project" 等
+- 如果 push 失败（如网络问题），告知用户手动 `git push`
+
 ## 注意事项
 
 - **澄清优先于执行**：永远不要在没有和用户确认的情况下直接修改文件。即使你觉得自己理解了用户的意图，也要先展示变更计划等用户确认

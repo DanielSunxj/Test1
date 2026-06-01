@@ -853,23 +853,32 @@ function top3Priorities(projects) {
   return scored.slice(0, 3);
 }
 
-function projectDateRange(proj) {
+var FALLBACK_START = new Date(2026, 4, 29); // 2026-05-29
+
+function milestoneGap(proj) {
+  // Returns { prev, next } where prev < TODAY <= next
   var dates = [];
   proj.milestones.forEach(function(m) {
     var d = parseDate(m.date);
-    if (d) dates.push(d);
+    if (d) dates.push({ date: d, milestone: m });
   });
-  if (!dates.length) return { from: null, to: null };
-  dates.sort(function(a, b) { return a - b; });
-  return { from: dates[0], to: dates[dates.length - 1] };
+  dates.sort(function(a, b) { return a.date - b.date; });
+
+  var prev = null, next = null;
+  for (var i = 0; i < dates.length; i++) {
+    if (dates[i].date < TODAY) prev = dates[i];
+    if (dates[i].date >= TODAY && !next) next = dates[i];
+  }
+  if (!prev) prev = { date: FALLBACK_START, milestone: null };
+  return { prev: prev, next: next };
 }
 
 function progressPct(proj) {
-  var range = projectDateRange(proj);
-  if (!range.from || !range.to) return 0;
-  var total = range.to - range.from;
+  var gap = milestoneGap(proj);
+  if (!gap.next) return 100;
+  var total = gap.next.date - gap.prev.date;
   if (total <= 0) return 100;
-  var elapsed = TODAY - range.from;
+  var elapsed = TODAY - gap.prev.date;
   return Math.max(0, Math.min(100, (elapsed / total) * 100));
 }
 
@@ -952,10 +961,20 @@ CATEGORIES.forEach(function(cat) {
   scroll.className = 'tl-scroll';
 
   cat.projects.forEach(function(proj) {
+    var gap = milestoneGap(proj);
     var pct = progressPct(proj);
-    var range = projectDateRange(proj);
     var cls = statusClass(proj.status);
-    var nextM = nextMilestoneDate(proj);
+    var nextM = gap.next;
+
+    var leftLabel = gap.prev.milestone
+      ? gap.prev.milestone.icon + ' ' + gap.prev.milestone.type + ' ' + fmtDate(gap.prev.date).slice(5)
+      : 'Start ' + fmtDate(FALLBACK_START).slice(5);
+    var rightLabel = '';
+    if (nextM) {
+      var remaining = Math.ceil((nextM.date - TODAY) / 86400000);
+      rightLabel = nextM.milestone.icon + ' ' + nextM.milestone.type + ' ' + fmtDate(nextM.date).slice(5);
+      rightLabel += ' <span style="font-size:7px;color:var(--text-muted)">(' + remaining + 'd)</span>';
+    }
 
     var row = document.createElement('div');
     row.className = 'tl-row';
@@ -968,8 +987,8 @@ CATEGORIES.forEach(function(cat) {
         '<div class="tl-bar-fill ' + cls + '" style="width:' + pct.toFixed(0) + '%"></div>' +
       '</div>' +
       '<div class="tl-range">' +
-        '<span>' + (range.from ? fmtDate(range.from).slice(5) : '—') + '</span>' +
-        '<span>' + (nextM ? '🞄 ' + fmtDate(nextM).slice(5) : '') + '</span>' +
+        '<span>' + leftLabel + '</span>' +
+        '<span>' + rightLabel + '</span>' +
       '</div>';
     scroll.appendChild(row);
   });

@@ -65,3 +65,17 @@ Set `last_updated` to today's date.
 ### Step 6: Verify
 
 Read the modified file to confirm changes are correct.
+
+### Step 7: Git commit and push
+
+验证通过后，提交并推送变更：
+
+```bash
+git add "key milestone.md" && git commit -m "$(cat <<'EOF'
+update project status: <project name>
+EOF
+)" && git push
+```
+
+- `<project name>` 替换为本次更新的项目名称
+- 如果 push 失败（如网络问题），告知用户手动 `git push`
