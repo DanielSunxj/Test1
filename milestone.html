@@ -55,58 +55,76 @@
         .legend { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
         .legend-item { display: flex; align-items: center; gap: 4px; font-size: 9px; color: var(--text-secondary); }
 
-        .cards-container { display: flex; flex-direction: column; gap: 6px; }
+        .cards-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
         .gantt-card {
             background: var(--bg-card);
             border: 1px solid var(--border-default);
             border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow-md);
             overflow: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .card-header {
-            padding: 3px 12px;
+            padding: 5px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             transition: background 0.15s ease;
-            background: var(--bg-muted);
+            background: linear-gradient(135deg, var(--bg-muted) 0%, var(--bg-card) 100%);
             border-bottom: 1px solid var(--border-default);
+            flex-shrink: 0;
         }
         .card-header:hover { background: #E8ECF0; }
-        .card-name { font-size: 10px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-        .card-badge { font-size: 8px; font-weight: 500; padding: 1px 5px; border-radius: 10px; background: #E1E4E8; color: var(--text-muted); }
+        .card-name { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .card-badge { font-size: 9px; font-weight: 500; padding: 1px 6px; border-radius: 10px; background: #E1E4E8; color: var(--text-muted); }
         .card-toggle { font-size: 10px; color: var(--text-muted); transition: transform 0.2s ease; }
         .gantt-card.collapsed .card-toggle { transform: rotate(-90deg); }
         .gantt-card.collapsed .card-body { display: none; }
 
-        .cat-ssot .card-header { border-left: 2px solid var(--accent-blue); }
-        .cat-ontology .card-header { border-left: 2px solid var(--accent-green); }
-        .cat-ka .card-header { border-left: 2px solid var(--accent-orange); }
-        .cat-eval .card-header { border-left: 2px solid var(--accent-purple); }
+        .cat-ssot { border-top: 3px solid var(--accent-blue); }
+        .cat-ontology { border-top: 3px solid var(--accent-green); }
+        .cat-ka { border-top: 3px solid var(--accent-orange); }
+        .cat-eval { border-top: 3px solid var(--accent-purple); }
 
-        .timeline-header { display: grid; grid-template-columns: 240px 1fr; padding: 3px 12px; background: var(--bg-card); border-bottom: 1px solid var(--border-muted); }
+        .card-header::before {
+            content: '';
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            margin-right: 2px;
+            flex-shrink: 0;
+        }
+        .cat-ssot .card-header::before { background: var(--accent-blue); }
+        .cat-ontology .card-header::before { background: var(--accent-green); }
+        .cat-ka .card-header::before { background: var(--accent-orange); }
+        .cat-eval .card-header::before { background: var(--accent-purple); }
+
+        .card-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        .timeline-header { display: grid; grid-template-columns: 200px 1fr; padding: 2px 12px; background: var(--bg-card); border-bottom: 1px solid var(--border-muted); flex-shrink: 0; }
         .timeline-header .col-label { font-size: 7px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
         .timeline-months { display: flex; position: relative; }
-        .month { flex: 1; text-align: center; font-size: 7px; font-weight: 500; color: var(--text-secondary); padding: 1px 0; border-left: 1px solid var(--border-muted); }
+        .month { flex: 1; text-align: center; font-size: 6px; font-weight: 500; color: var(--text-secondary); padding: 1px 0; border-left: 1px solid var(--border-muted); }
         .month:first-child { border-left: none; }
 
         .gantt-today-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent-red); z-index: 15; pointer-events: none; }
-        .gantt-today-label { position: absolute; top: 0; transform: translateX(-50%); font-size: 7px; font-weight: 600; color: var(--accent-red); background: var(--bg-card); padding: 1px 4px; border-radius: 3px; border: 1px solid var(--accent-red); white-space: nowrap; z-index: 16; }
+        .gantt-today-label { position: absolute; top: 0; transform: translateX(-50%); font-size: 6px; font-weight: 600; color: var(--accent-red); background: var(--bg-card); padding: 1px 3px; border-radius: 2px; border: 1px solid var(--accent-red); white-space: nowrap; z-index: 16; }
 
-        .task-row { display: grid; grid-template-columns: 240px 1fr; padding: 1px 12px; border-top: 1px solid var(--border-muted); align-items: start; transition: background 0.15s ease; }
+        .task-row { display: grid; grid-template-columns: 200px 1fr; padding: 1px 12px; border-top: 1px solid var(--border-muted); align-items: start; transition: background 0.15s ease; }
         .task-row:hover { background: var(--bg-hover); }
 
-        .task-name { font-size: 9px; color: var(--text-primary); padding-right: 8px; display: flex; align-items: flex-start; gap: 3px; flex-wrap: wrap; }
+        .task-name { font-size: 8px; color: var(--text-primary); padding-right: 6px; display: flex; align-items: flex-start; gap: 2px; flex-wrap: wrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .task-timeline { position: relative; min-height: 18px; overflow: hidden; }
+        .task-timeline { position: relative; min-height: 16px; overflow: hidden; }
 
         .milestone-marker {
             position: absolute;
-            font-size: 11px;
+            font-size: 10px;
             cursor: pointer;
             transition: all 0.2s ease;
             line-height: 1;
