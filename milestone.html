@@ -31,7 +31,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             padding: 32px;
@@ -46,7 +46,7 @@
         .stats-bar { display: flex; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
         .stat-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px 20px; min-width: 140px; box-shadow: var(--shadow-sm); }
         .stat-card .label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 4px; }
-        .stat-card .value { font-size: 24px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .stat-card .value { font-size: 24px; font-weight: 600; font-family: monospace; }
         .stat-card .value.blue { color: var(--accent-blue); }
         .stat-card .value.green { color: var(--accent-green); }
         .stat-card .value.orange { color: var(--accent-orange); }
@@ -97,6 +97,13 @@
         .milestone-marker::before { content: attr(data-icon); }
         .milestone-marker:hover { transform: scale(1.2); }
 
+        .milestone-connector {
+            position: absolute;
+            width: 2px;
+            background: var(--border-default);
+            pointer-events: none;
+        }
+
         .milestone-card {
             position: fixed;
             display: none;
@@ -115,7 +122,7 @@
         }
         .milestone-card .card-icon { font-size: 16px; margin-right: 4px; }
         .milestone-card .card-type { font-weight: 600; }
-        .milestone-card .card-date { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+        .milestone-card .card-date { color: var(--text-muted); font-family: monospace; font-size: 11px; }
         .milestone-card .card-title { color: var(--text-secondary); margin-top: 2px; }
 
         .cat-ssot .category-header { border-left: 3px solid var(--accent-blue); }
@@ -164,230 +171,534 @@
     </div>
 
     <script>
-        var MILESTONE_DATA = [
+var MILESTONE_DATA = [
+    {
+        "id": "ssot",
+        "name": "SSOT",
+        "className": "cat-ssot",
+        "projects": [
             {
-                id: 'ssot',
-                name: 'SSOT',
-                className: 'cat-ssot',
-                projects: [
+                "name": "modular PD support downstream",
+                "assignee": "Jinrui",
+                "milestones": [
                     {
-                        name: 'modular PD support downstream',
-                        assignee: 'Jinrui',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: '90% of MBG Onboarding',
-                        assignee: 'Theo+Jiayuan',
-                        milestones: [
-                            { date: '2026-07-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'ukm chatbot',
-                        assignee: 'Jiayuan',
-                        milestones: [
-                            { date: '2026-07-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'KMP Migration: Feature & Knowledge',
-                        assignee: 'David',
-                        milestones: [
-                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-06-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'KMP Migration - Ops Feature',
-                        assignee: 'Alex',
-                        milestones: [
-                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-06-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'isg onboarding',
-                        assignee: 'Cary',
-                        milestones: [
-                            { date: '2026-08-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-09-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'ISG Knowledge Governence',
-                        assignee: 'Cary',
-                        milestones: [
-                            { date: '2026-08-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-09-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'ESS sunset',
-                        assignee: 'Alex,GL',
-                        milestones: [
-                            { date: '2026-07-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-07-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'AI Editor',
-                        assignee: 'Jiayuan',
-                        milestones: [
-                            { date: '2026-09-30', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-10-30', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2027-03-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
                     }
                 ]
             },
             {
-                id: 'ontology',
-                name: 'Ontology',
-                className: 'cat-ontology',
-                projects: [
+                "name": "90% of MBG Onboarding",
+                "assignee": "Theo+Jiayuan",
+                "milestones": [
                     {
-                        name: 'PC First Version Ontology, Ontology platform',
-                        assignee: 'Alex,Jiayuan',
-                        milestones: [
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-07-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
                     }
                 ]
             },
             {
-                id: 'knowledge-agent',
-                name: 'Knowledge Agent',
-                className: 'cat-ka',
-                projects: [
+                "name": "ukm chatbot",
+                "assignee": "Jiayuan",
+                "milestones": [
                     {
-                        name: 'Lite Knowledge Agent Support superagent',
-                        assignee: 'GL',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Knowledge Quality: hotips;PD',
-                        assignee: 'Jinrui',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Knowledge Quality: How to',
-                        assignee: 'Huanan',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'HCS Upgrade by Q',
-                        assignee: 'Summer',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' },
-                            { date: '2026-09-30', icon: '🚀', type: 'Go live', title: 'Go live' },
-                            { date: '2026-12-30', icon: '🚀', type: 'Go live', title: 'Go live' },
-                            { date: '2027-03-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Knowledge Intent Taxonomy Build up',
-                        assignee: 'Guanglun & Haodong',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Ontology based KA Support Super Agent',
-                        assignee: 'GL',
-                        milestones: [
-                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
-                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
-                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Ontology based KA Support PD Guide',
-                        assignee: 'Summer',
-                        milestones: [
-                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
-                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Ontology based KA Support Resolve App',
-                        assignee: 'Boyuan',
-                        milestones: [
-                            { date: '2026-06-15', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-06-01', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2026-06-15', icon: '🎯', type: 'MVP Design', title: 'MVP' },
-                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
-                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
-                            { date: '2026-10-12', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Ontology based KA Support LUPE',
-                        assignee: 'Guanming/Linna',
-                        milestones: [
-                            { date: '2026-07-01', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-07-15', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2026-08-14', icon: '🎯', type: 'MVP Design', title: 'MVP' },
-                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
-                    },
-                    {
-                        name: 'Ontology based KA Support MBG Repair Bot',
-                        assignee: 'Zhuyi',
-                        milestones: [
-                            { date: '2026-07-01', icon: '🔑', type: 'Req. lock', title: 'Req. lock' },
-                            { date: '2026-07-15', icon: '✍️', type: 'Req. Spec Sign off', title: 'Req. Spec Sign off' },
-                            { date: '2026-08-14', icon: '🎯', type: 'MVP Design', title: 'MVP' },
-                            { date: '2027-01-15', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-07-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
                     }
                 ]
             },
             {
-                id: 'e2e-knowledge-eval',
-                name: 'E2E Knowledge Eval',
-                className: 'cat-eval',
-                projects: [
+                "name": "KMP Migration: Feature & Knowledge",
+                "assignee": "David",
+                "milestones": [
                     {
-                        name: 'KMAE Dashboard',
-                        assignee: 'Team',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-06-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
                     },
                     {
-                        name: '1st bad case verify',
-                        assignee: 'Guanming+linna',
-                        milestones: [
-                            { date: '2026-09-01', icon: '🧪', type: 'SIT', title: 'SIT' },
-                            { date: '2026-09-16', icon: '✅', type: 'UAT', title: 'UAT' },
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-06-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
                     },
                     {
-                        name: 'KMAE Datalake',
-                        assignee: 'Mingliang',
-                        milestones: [
-                            { date: '2026-06-30', icon: '🚀', type: 'Go live', title: 'Go live' }
-                        ]
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "KMP Migration - Ops Feature",
+                "assignee": "Alex",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "isg onboarding",
+                "assignee": "Cary",
+                "milestones": [
+                    {
+                        "date": "2026-08-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ISG Knowledge Governence",
+                "assignee": "Cary",
+                "milestones": [
+                    {
+                        "date": "2026-08-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ESS sunset",
+                "assignee": "Alex,GL",
+                "milestones": [
+                    {
+                        "date": "2026-07-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "AI Editor",
+                "assignee": "Jiayuan",
+                "milestones": [
+                    {
+                        "date": "2026-09-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-10-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-03-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
                     }
                 ]
             }
-        ];
+        ]
+    },
+    {
+        "id": "ontology",
+        "name": "Ontology",
+        "className": "cat-ontology",
+        "projects": [
+            {
+                "name": "PC First Version Ontology, Ontology platform",
+                "assignee": "Alex,Jiayuan",
+                "milestones": [
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "knowledge-agent",
+        "name": "Knowledge Agent",
+        "className": "cat-ka",
+        "projects": [
+            {
+                "name": "Lite Knowledge Agent Support superagent",
+                "assignee": "GL",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Quality: hotips;PD",
+                "assignee": "Jinrui",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Quality: How to",
+                "assignee": "Huanan",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "HCS Upgrade by Q",
+                "assignee": "Summer",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2026-12-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2027-03-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Intent Taxonomy Build up",
+                "assignee": "Guanglun & Haodong",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support Super Agent",
+                "assignee": "GL",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support PD Guide",
+                "assignee": "Summer",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support Resolve App",
+                "assignee": "Boyuan",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-01",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support LUPE",
+                "assignee": "Guanming/Linna",
+                "milestones": [
+                    {
+                        "date": "2026-07-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-08-14",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support MBG Repair Bot",
+                "assignee": "Zhuyi",
+                "milestones": [
+                    {
+                        "date": "2026-07-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-08-14",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e2e-knowledge-eval",
+        "name": "E2E Knowledge Eval",
+        "className": "cat-eval",
+        "projects": [
+            {
+                "name": "KMAE Dashboard",
+                "assignee": "Team",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "1st bad case verify",
+                "assignee": "Guanming+linna",
+                "milestones": [
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "KMAE Datalake",
+                "assignee": "Mingliang",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    }
+];
 
         function parseMilestoneDate(dateStr) {
             if (!dateStr) return null;

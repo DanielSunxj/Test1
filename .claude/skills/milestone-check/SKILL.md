@@ -143,7 +143,7 @@ $SKILL_DIR/scripts/render-milestone.sh "$SCREEN_DIR" --batch '<JSON数组数据>
 #### 3.1 启动 server
 
 ```bash
-SKILL_DIR="<skill-base-dir>/.claude/skills/markdown-check"
+SKILL_DIR="<skill-base-dir>/.claude/skills/milestone-check"
 $SKILL_DIR/scripts/start-server.sh --project-dir /path/to/project
 # 记录返回的 screen_dir 和 state_dir
 ```
