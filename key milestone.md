@@ -3,114 +3,481 @@
 ## SSOT
 
 ### modular PD support downstream (Jinrui)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Final integration work.
+- next_week: Prepare go live checklist.
+- current_phase: Delivery
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### 90% of MBG Onboarding (Theo+Jiayuan)
-- [里程碑][Go live] 2026-07-30: Go live
+
+#### Milestones
+- [Go live] 2026-07-30: Go live
+
+#### Status
+- status: Green
+- summary: On track.
+- this_week: Continued onboarding work.
+- next_week: Continue next batch.
+- current_phase: Build
+- next_milestone: Go live | 2026-07-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### ukm chatbot (Jiayuan)
-- [里程碑][Go live] 2026-07-30: Go live
+
+#### Milestones
+- [Go live] 2026-07-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Continued development.
+- next_week: Continue features.
+- current_phase: Build
+- next_milestone: Go live | 2026-07-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### KMP Migration: Feature & Knowledge (David)
-- [里程碑][Req. lock] 2026-06-15: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-06-30: Req. Spec Sign off
-- [里程碑][Go live] 2026-10-12: Go live
+
+#### Milestones
+- [Req. lock] 2026-06-15: Req. lock
+- [Req. Spec Sign off] 2026-06-30: Req. Spec Sign off
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Yellow
+- summary: Req. lock approaching, spec sign off not yet confirmed.
+- this_week: Req. lock preparation.
+- next_week: Lock requirements and start spec.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-06-15
+- top_risk: Spec sign off timeline may slip.
+- dependency: Stakeholder availability
+- support_needed: Confirm spec review participants.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### KMP Migration - Ops Feature（Alex）
-- [里程碑][Req. lock] 2026-06-15: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-06-30: Req. Spec Sign off
-- [里程碑][Go live] 2026-10-12: Go live
 
+#### Milestones
+- [Req. lock] 2026-06-15: Req. lock
+- [Req. Spec Sign off] 2026-06-30: Req. Spec Sign off
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Green
+- summary: On track, parallel to Feature & Knowledge migration.
+- this_week: Req. lock preparation.
+- next_week: Lock requirements.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-06-15
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### isg onboarding (Cary)
-- [里程碑][Req. lock] 2026-08-30: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-09-30: Req. Spec Sign off
-- [里程碑][Go live] 2027-01-15: Go live
+
+#### Milestones
+- [Req. lock] 2026-08-30: Req. lock
+- [Req. Spec Sign off] 2026-09-30: Req. Spec Sign off
+- [Go live] 2027-01-15: Go live
+
+#### Status
+- status: Green
+- summary: Early planning, timeline is stable.
+- this_week: Initial requirements gathering.
+- next_week: Continue requirements.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-08-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### ISG Knowledge Governence (Cary)
-- [里程碑][Req. lock] 2026-08-30: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-09-30: Req. Spec Sign off
-- [里程碑][Go live] 2027-01-15: Go live
+
+#### Milestones
+- [Req. lock] 2026-08-30: Req. lock
+- [Req. Spec Sign off] 2026-09-30: Req. Spec Sign off
+- [Go live] 2027-01-15: Go live
+
+#### Status
+- status: Green
+- summary: Early planning, timeline is stable.
+- this_week: Initial requirements gathering.
+- next_week: Continue requirements.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-08-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### ESS sunset (Alex,GL)
-- [里程碑][Req. lock] 2026-07-15: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-07-30: Req. Spec Sign off
-- [里程碑][Go live] 2027-01-15: Go live
+
+#### Milestones
+- [Req. lock] 2026-07-15: Req. lock
+- [Req. Spec Sign off] 2026-07-30: Req. Spec Sign off
+- [Go live] 2027-01-15: Go live
+
+#### Status
+- status: Yellow
+- summary: Dependent on upstream team readiness.
+- this_week: Sunset planning.
+- next_week: Confirm scope with upstream.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-07-15
+- top_risk: Upstream dependency unclear.
+- dependency: Upstream team readiness
+- support_needed: Confirm upstream commitment.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### AI Editor (Jiayuan)
-- [里程碑][Req. lock] 2026-09-30: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-10-30: Req. Spec Sign off
-- [里程碑][Go live] 2027-03-30: Go live
+
+#### Milestones
+- [Req. lock] 2026-09-30: Req. lock
+- [Req. Spec Sign off] 2026-10-30: Req. Spec Sign off
+- [Go live] 2027-03-30: Go live
+
+#### Status
+- status: Green
+- summary: Early stage, timeline stable.
+- this_week: Initial planning.
+- next_week: Continue planning.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-09-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ## Ontology
 
 ### PC First Version Ontology, Ontology platform (Alex,Jiayuan)
-- [里程碑][Go live] 2026-10-12: Go live
+
+#### Milestones
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Ontology development.
+- next_week: Continue development.
+- current_phase: Build
+- next_milestone: Go live | 2026-10-12
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ## Knowledge Agent
 
 ### Lite Knowledge Agent Support superagent (GL)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Final touches.
+- next_week: Go live prep.
+- current_phase: Delivery
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### Knowledge Quality: hotips;PD (Jinrui)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Knowledge quality work.
+- next_week: Continue work.
+- current_phase: Build
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### Knowledge Quality: How to (Huanan)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Knowledge quality work.
+- next_week: Continue work.
+- current_phase: Build
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### HCS Upgrade by Q (Summer)
-- [里程碑][Go live] 2026-06-30: Go live
-- [里程碑][Go live] 2026-09-30: Go live
-- [里程碑][Go live] 2026-12-30: Go live
-- [里程碑][Go live] 2027-03-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+- [Go live] 2026-09-30: Go live
+- [Go live] 2026-12-30: Go live
+- [Go live] 2027-03-30: Go live
+
+#### Status
+- status: Yellow
+- summary: Multiple phases ahead, need to confirm next phase scope.
+- this_week: Phase 1 finalization.
+- next_week: Confirm phase 2 scope.
+- current_phase: Delivery
+- next_milestone: Go live | 2026-06-30
+- top_risk: Phase 2 scope unclear.
+- dependency: Q team
+- support_needed: Confirm phase 2 commitment.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### Knowledge Intent Taxonomy Build up (Guanglun & Haodong)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Taxonomy work.
+- next_week: Continue work.
+- current_phase: Build
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### Ontology based KA Support Super Agent (GL)
-- [里程碑][MVP Design] 2026-06-15: MVP
-- [里程碑][MVP Finish] TBD: Ontology离线验证
-- [里程碑][SIT] 2026-09-01: SIT
-- [里程碑][UAT] 2026-09-16: UAT
-- [里程碑][Go live] 2026-10-12: Go live
+
+#### Milestones
+- [MVP Design] 2026-06-15: MVP
+- [MVP Finish] TBD: Ontology离线验证
+- [SIT] 2026-09-01: SIT
+- [UAT] 2026-09-16: UAT
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Yellow
+- summary: MVP on track, but SIT not locked.
+- this_week: Tooltip and milestone cleanup.
+- next_week: Lock SIT and confirm UAT owner.
+- current_phase: Build
+- next_milestone: MVP Design | 2026-06-15
+- top_risk: Search team dependency unresolved.
+- dependency: Search API readiness
+- support_needed: Confirm Search owner and delivery commitment.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### Ontology based KA Support PD Guide (Summer)
-- [里程碑][MVP Design] 2026-06-15: MVP
-- [里程碑][MVP Finish] TBD: Ontology离线验证
-- [里程碑][SIT] TBD: SIT
-- [里程碑][UAT] 2026-09-16: UAT
-- [里程碑][Go live] 2026-10-12: Go live
+
+#### Milestones
+- [MVP Design] 2026-06-15: MVP
+- [MVP Finish] TBD: Ontology离线验证
+- [SIT] TBD: SIT
+- [UAT] 2026-09-16: UAT
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Yellow
+- summary: MVP on track, SIT TBD.
+- this_week: MVP work.
+- next_week: Continue MVP development.
+- current_phase: Build
+- next_milestone: MVP Design | 2026-06-15
+- top_risk: SIT date not confirmed.
+- dependency: SIT environment
+- support_needed: Confirm SIT date and environment.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### Ontology based KA Support Resolve App (Boyuan)
-- [里程碑][Req. lock] 2026-06-15: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-06-01: Req. Spec Sign off
-- [里程碑][MVP Design] 2026-06-15: MVP
-- [里程碑][MVP Finish] TBD: Ontology离线验证
-- [里程碑][SIT] 2026-09-01: SIT
-- [里程碑][UAT] 2026-09-16: UAT
-- [里程碑][Go live] 2026-10-12: Go live
+
+#### Milestones
+- [Req. lock] 2026-06-15: Req. lock
+- [Req. Spec Sign off] 2026-06-01: Req. Spec Sign off
+- [MVP Design] 2026-06-15: MVP
+- [MVP Finish] TBD: Ontology离线验证
+- [SIT] 2026-09-01: SIT
+- [UAT] 2026-09-16: UAT
+- [Go live] 2026-10-12: Go live
+
+#### Status
+- status: Yellow
+- summary: MVP on track, SIT not locked.
+- this_week: MVP development.
+- next_week: Continue MVP and prepare SIT.
+- current_phase: Build
+- next_milestone: Req. lock | 2026-06-15
+- top_risk: SIT date not confirmed.
+- dependency: SIT environment
+- support_needed: Confirm SIT timeline.
+- confidence: Medium
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### Ontology based KA Support LUPE (Guanming/Linna)
-- [里程碑][Req. lock] 2026-07-01: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-07-15: Req. Spec Sign off
-- [里程碑][MVP Design] 2026-08-14: MVP
-- [里程碑][Go live] 2027-01-15: Go live
+
+#### Milestones
+- [Req. lock] 2026-07-01: Req. lock
+- [Req. Spec Sign off] 2026-07-15: Req. Spec Sign off
+- [MVP Design] 2026-08-14: MVP
+- [Go live] 2027-01-15: Go live
+
+#### Status
+- status: Green
+- summary: On track.
+- this_week: Requirements work.
+- next_week: Continue requirements.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-07-01
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### Ontology based KA Support MBG Repair Bot (Zhuyi)
-- [里程碑][Req. lock] 2026-07-01: Req. lock
-- [里程碑][Req. Spec Sign off] 2026-07-15: Req. Spec Sign off
-- [里程碑][MVP Design] 2026-08-14: MVP
-- [里程碑][Go live] 2027-01-15: Go live
+
+#### Milestones
+- [Req. lock] 2026-07-01: Req. lock
+- [Req. Spec Sign off] 2026-07-15: Req. Spec Sign off
+- [MVP Design] 2026-08-14: MVP
+- [Go live] 2027-01-15: Go live
+
+#### Status
+- status: Green
+- summary: On track.
+- this_week: Requirements work.
+- next_week: Continue requirements.
+- current_phase: Planning
+- next_milestone: Req. lock | 2026-07-01
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ## E2E Knowledge Eval
 
 ### KMAE Dashboard (Team)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Dashboard development.
+- next_week: Continue development.
+- current_phase: Build
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
 
 ### 1st bad case verify (Guanming+linna)
-- [里程碑][SIT] 2026-09-01: SIT
-- [里程碑][UAT] 2026-09-16: UAT
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [SIT] 2026-09-01: SIT
+- [UAT] 2026-09-16: UAT
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Red
+- summary: Go live date is before SIT/UAT — timeline is broken.
+- this_week: Investigating timeline mismatch.
+- next_week: Replan timeline and confirm feasibility.
+- current_phase: Planning
+- next_milestone: Go live | 2026-06-30
+- top_risk: Go live scheduled before SIT and UAT.
+- dependency: Test environment and test cases
+- support_needed: Escalate timeline conflict to management.
+- confidence: Low
+- weekly_review: Yes
+- last_updated: 2026-05-31
 
 ### KMAE Datalake (Mingliang)
-- [里程碑][Go live] 2026-06-30: Go live
+
+#### Milestones
+- [Go live] 2026-06-30: Go live
+
+#### Status
+- status: Green
+- summary: On track for go live.
+- this_week: Datalake work.
+- next_week: Continue work.
+- current_phase: Build
+- next_milestone: Go live | 2026-06-30
+- top_risk: None
+- dependency: None
+- support_needed: None
+- confidence: High
+- weekly_review: No
+- last_updated: 2026-05-31
