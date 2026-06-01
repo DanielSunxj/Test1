@@ -302,6 +302,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     font-size: var(--body-size);
     color: var(--text-secondary);
     transition: background 0.15s;
+    position: relative;
 }
 
 .project-row:hover {
@@ -318,22 +319,27 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .project-owner {
-    display: none;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    display: inline-flex;
     align-items: baseline;
     gap: 0.35em;
-    background: rgba(0,255,136,0.05);
-    border: 1px solid rgba(0,255,136,0.15);
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.2);
     border-radius: 4px;
     padding: clamp(0.15rem, 0.4vw, 0.3rem) clamp(0.4rem, 0.8vw, 0.7rem);
     white-space: nowrap;
     font-size: var(--small-size);
     color: var(--accent);
-    flex-shrink: 0;
-    margin-left: auto;
+    pointer-events: none;
+    transition: opacity 0.2s;
 }
 
 .project-row:hover .project-owner {
-    display: inline-flex;
+    opacity: 1;
 }
 
 .project-timeline {
