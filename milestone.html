@@ -24,14 +24,14 @@
     --font-display: 'Orbitron', sans-serif;
     --font-body: 'Chakra Petch', sans-serif;
 
-    --title-size: clamp(2rem, 7vw, 5rem);
-    --body-size: clamp(0.55rem, 1vw, 0.8rem);
-    --small-size: clamp(0.45rem, 0.8vw, 0.65rem);
-    --row-height: clamp(22px, 3.5vh, 30px);
+    --title-size: clamp(2.5rem, 8vw, 6rem);
+    --body-size: clamp(0.65rem, 1.2vw, 0.95rem);
+    --small-size: clamp(0.5rem, 0.9vw, 0.75rem);
+    --row-height: clamp(26px, 4vh, 36px);
 
-    --slide-padding: clamp(1.5rem, 4vw, 3rem);
-    --card-padding: clamp(0.8rem, 1.5vw, 1.5rem);
-    --content-gap: clamp(0.5rem, 1.5vh, 1rem);
+    --slide-padding: clamp(1.5rem, 4vw, 3.5rem);
+    --card-padding: clamp(1rem, 2vw, 2rem);
+    --content-gap: clamp(0.6rem, 2vh, 1.2rem);
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --duration: 0.6s;
@@ -199,7 +199,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 
 .stat-num {
     font-family: var(--font-display);
-    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-size: clamp(1.3rem, 3vw, 2.5rem);
     font-weight: 900;
     color: var(--accent);
 }
@@ -272,7 +272,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .timeline-header .months-col span {
     flex: 1;
     text-align: center;
-    font-size: clamp(0.4rem, 0.7vw, 0.55rem);
+    font-size: clamp(0.5rem, 0.85vw, 0.7rem);
     white-space: nowrap;
     overflow: hidden;
 }
@@ -321,7 +321,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 /* Milestone markers */
 .milestone-marker {
     position: absolute;
-    font-size: clamp(0.55rem, 1vw, 0.85rem);
+    font-size: clamp(0.7rem, 1.3vw, 1.1rem);
     cursor: pointer;
     transition: transform 0.15s, filter 0.2s;
     line-height: 1;
@@ -843,7 +843,7 @@ function renderAllMarkers() {
 
         var maxRows = 1;
         Object.keys(dateSlots).forEach(function(k) { if (dateSlots[k] > maxRows) maxRows = dateSlots[k]; });
-        tl.style.minHeight = (4 + maxRows * 16) + 'px';
+        tl.style.minHeight = (4 + maxRows * 18) + 'px';
 
         validMarkers.forEach(function(m) {
             var pct = dateToPercent(m.date);
@@ -854,7 +854,7 @@ function renderAllMarkers() {
             marker.textContent = m.icon;
             marker.title = m.type + ': ' + m.title + ' (' + m.date + ')' + (assignee ? ' | Owner: ' + assignee : '');
             marker.style.left = 'calc(' + pct + '% - 7px)';
-            marker.style.top = (2 + m._row * 16) + 'px';
+            marker.style.top = (3 + m._row * 18) + 'px';
 
             marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
             marker.addEventListener('mouseleave', hideTooltip);
