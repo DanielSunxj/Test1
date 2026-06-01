@@ -253,5 +253,64 @@
 
     <!-- Tooltip -->
     <div class="tooltip" id="tooltip"></div>
+
+    <script>
+var MILESTONE_DATA = [
+    {
+        "id": "ssot",
+        "name": "SSOT",
+        "className": "slide-ssot",
+        "projects": [
+            {"name":"modular PD support downstream","assignee":"Jinrui","milestones":[{"date":"2026-06-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-06-30","icon":"🧪","type":"SIT","title":"SIT with Super Agent"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live with KA"}]},
+            {"name":"90% of MBG Onboarding","assignee":"Theo+Jiayuan","milestones":[{"date":"2026-07-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"ukm chatbot","assignee":"Jiayuan","milestones":[{"date":"2026-07-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"KMP Migration: Feature & Knowledge","assignee":"David","milestones":[{"date":"2026-06-15","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-06-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"KMP Migration - Ops Feature","assignee":"Alex","milestones":[{"date":"2026-06-15","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-06-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"ISG Onboarding","assignee":"Cary","milestones":[{"date":"2026-08-30","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-09-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2027-01-15","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"ISG Knowledge Governence","assignee":"Cary","milestones":[{"date":"2026-08-30","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-09-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2027-01-15","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"ESS sunset","assignee":"Alex,GL","milestones":[{"date":"2026-07-15","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-07-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2027-01-15","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"AI Editor","assignee":"Jiayuan","milestones":[{"date":"2026-09-30","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-10-30","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2027-03-30","icon":"🚀","type":"Go live","title":"Go live"}]}
+        ]
+    },
+    {
+        "id": "ontology",
+        "name": "Ontology",
+        "className": "slide-ontology",
+        "projects": [
+            {"name":"PC First Version Ontology, Ontology platform","assignee":"Alex,Jiayuan","milestones":[{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]}
+        ]
+    },
+    {
+        "id": "knowledge-agent",
+        "name": "Knowledge Agent",
+        "className": "slide-ka",
+        "projects": [
+            {"name":"Lite Knowledge Agent Support superagent","assignee":"GL","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Knowledge Quality: hotips;PD","assignee":"Jinrui","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Knowledge Quality: How to","assignee":"Huanan","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"HCS Upgrade by Q","assignee":"Summer","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"},{"date":"2026-09-30","icon":"🚀","type":"Go live","title":"Go live"},{"date":"2026-12-30","icon":"🚀","type":"Go live","title":"Go live"},{"date":"2027-03-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Knowledge Intent Taxonomy Build up","assignee":"Guanglun & Haodong","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Ontology based KA Support Super Agent","assignee":"GL","milestones":[{"date":"2026-06-15","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"TBD","icon":"🏆","type":"MVP Finish","title":"Ontology离线验证"},{"date":"2026-09-01","icon":"🧪","type":"SIT","title":"SIT"},{"date":"2026-09-16","icon":"✅","type":"UAT","title":"UAT"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Ontology based KA Support PD Guide","assignee":"Summer","milestones":[{"date":"2026-06-01","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-06-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-06-15","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"TBD","icon":"🏆","type":"MVP Finish","title":"Ontology离线验证"},{"date":"TBD","icon":"🧪","type":"SIT","title":"SIT"},{"date":"2026-09-16","icon":"✅","type":"UAT","title":"UAT"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Ontology based KA Support Resolve App","assignee":"Boyuan","milestones":[{"date":"2026-06-01","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-06-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-06-15","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"TBD","icon":"🏆","type":"MVP Finish","title":"Ontology离线验证"},{"date":"2026-09-01","icon":"🧪","type":"SIT","title":"SIT"},{"date":"2026-09-16","icon":"✅","type":"UAT","title":"UAT"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Ontology based KA Support LUPE","assignee":"Guanming/Linna","milestones":[{"date":"2026-07-01","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-07-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-08-14","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"2027-01-15","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Ontology based KA Support MBG Repair Bot","assignee":"Zhuyi","milestones":[{"date":"2026-07-01","icon":"🔑","type":"Req. lock","title":"Req. lock"},{"date":"2026-07-15","icon":"✍️","type":"Req. Spec Sign off","title":"Req. Spec Sign off"},{"date":"2026-08-14","icon":"🎯","type":"MVP Design","title":"MVP"},{"date":"2027-01-15","icon":"🚀","type":"Go live","title":"Go live"}]}
+        ]
+    },
+    {
+        "id": "e2e-knowledge-eval",
+        "name": "E2E Knowledge Eval",
+        "className": "slide-eval",
+        "projects": [
+            {"name":"KMAE Dashboard","assignee":"Team","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"Knowledge Eva","assignee":"Guanming+linna","milestones":[{"date":"2026-09-01","icon":"🧪","type":"SIT","title":"SIT"},{"date":"2026-09-16","icon":"✅","type":"UAT","title":"UAT"},{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"1st draft version go live"},{"date":"2026-10-12","icon":"🚀","type":"Go live","title":"Go live"}]},
+            {"name":"KMAE Datalake","assignee":"Mingliang","milestones":[{"date":"2026-06-30","icon":"🚀","type":"Go live","title":"Go live"}]}
+        ]
+    }
+];
+console.log('Categories:', MILESTONE_DATA.length, MILESTONE_DATA.map(function(c) { return c.name; }));
+console.log('Total projects:', MILESTONE_DATA.reduce(function(sum, c) { return sum + c.projects.length; }, 0));
+</script>
+
 </body>
 </html>
