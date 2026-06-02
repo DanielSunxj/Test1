@@ -4,25 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UKM Milestones — PPT Slides</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 /* ===========================================
-   CSS CUSTOM PROPERTIES — Neon Cyber Theme
+   CSS CUSTOM PROPERTIES — Light Corporate Theme
    =========================================== */
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-card: rgba(255,255,255,0.03);
-    --border-card: rgba(255,255,255,0.06);
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255,255,255,0.6);
-    --text-muted: rgba(255,255,255,0.3);
-    --accent: #00ff88;
-    --accent-glow: rgba(0,255,136,0.3);
-    --accent-pink: #ff00ff;
-    --accent-pink-glow: rgba(255,0,255,0.15);
+    --bg-primary: #FFFFFF;
+    --bg-card: #F8F6F8;
+    --border-card: #D9C1D8;
+    --text-primary: #000000;
+    --text-secondary: #4E444E;
+    --text-muted: #8B7F8B;
+    --accent: #4D144A;
+    --accent-glow: rgba(77,20,74,0.12);
+    --accent-pink: #E1251B;
+    --accent-pink-glow: rgba(225,37,27,0.10);
+    --accent-alt: #D9C1D8;
 
-    --font-display: 'Orbitron', sans-serif;
-    --font-body: 'Chakra Petch', sans-serif;
+    --font-display: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 
     --title-size: clamp(2.5rem, 8vw, 6rem);
     --body-size: clamp(0.65rem, 1.2vw, 0.95rem);
@@ -84,7 +84,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     top: -10%;
     left: -5%;
     z-index: 0;
-    animation: pulse 4s ease-in-out infinite;
+    animation: pulse 6s ease-in-out infinite;
 }
 
 .slide::after {
@@ -93,14 +93,14 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     width: clamp(150px, 30vw, 400px);
     height: clamp(150px, 30vw, 400px);
     border-radius: 50%;
-    background: radial-gradient(circle, var(--accent-pink-glow) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(225,37,27,0.06) 0%, transparent 70%);
     bottom: -5%;
     right: -5%;
     z-index: 0;
-    animation: pulse 4s ease-in-out 2s infinite;
+    animation: pulse 6s ease-in-out 3s infinite;
 }
 
-@keyframes pulse { 0%, 100% { opacity:0.5; } 50% { opacity:1; } }
+@keyframes pulse { 0%, 100% { opacity:0.4; } 50% { opacity:0.8; } }
 
 /* ===========================================
    SLIDE HEADER
@@ -162,8 +162,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     content: '';
     position: absolute;
     inset: -2px;
-    border: 1px solid var(--accent-pink);
-    opacity: 0.3;
+    border: 1px solid var(--accent-alt, #D9C1D8);
+    opacity: 0.5;
 }
 
 .slide.visible .cat-tag {
@@ -177,7 +177,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     font-weight: 900;
     color: var(--text-primary);
     line-height: 1.05;
-    text-shadow: 0 0 40px var(--accent-glow);
+    text-shadow: none;
     opacity: 0;
     transform: translateY(20px);
     transition: opacity var(--duration) var(--ease-out-expo), transform var(--duration) var(--ease-out-expo);
@@ -194,8 +194,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     display: inline-flex;
     align-items: baseline;
     gap: 0.35em;
-    background: rgba(0,255,136,0.05);
-    border: 1px solid rgba(0,255,136,0.15);
+    background: rgba(77,20,74,0.06);
+    border: 1px solid rgba(77,20,74,0.15);
     border-radius: 4px;
     padding: clamp(0.25rem, 0.6vw, 0.4rem) clamp(0.6rem, 1vw, 1rem);
     white-space: nowrap;
@@ -241,7 +241,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     top: 0; left: 0; right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0.3;
+    opacity: 0.15;
 }
 
 .slide.visible .gantt-card {
@@ -252,7 +252,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 /* Timeline header */
 .timeline-header {
     display: flex;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid #EDE4ED;
     padding-bottom: 4px;
     margin-bottom: 2px;
     font-size: var(--small-size);
@@ -297,7 +297,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     display: flex;
     align-items: center;
     min-height: var(--row-height);
-    border-bottom: 1px solid rgba(255,255,255,0.03);
+    border-bottom: 1px solid #EDE4ED;
     font-size: var(--body-size);
     color: var(--text-secondary);
     transition: background 0.15s;
@@ -305,7 +305,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 
 .project-row:hover {
-    background: rgba(0,255,136,0.04);
+    background: rgba(77,20,74,0.04);
 }
 
 .project-name {
@@ -327,8 +327,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     display: inline-flex;
     align-items: baseline;
     gap: 0.35em;
-    background: rgba(0,255,136,0.08);
-    border: 1px solid rgba(0,255,136,0.2);
+    background: rgba(77,20,74,0.08);
+    border: 1px solid rgba(77,20,74,0.2);
     border-radius: 4px;
     padding: clamp(0.15rem, 0.4vw, 0.3rem) clamp(0.4rem, 0.8vw, 0.7rem);
     white-space: nowrap;
@@ -353,15 +353,13 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     position: absolute;
     font-size: clamp(0.7rem, 1.3vw, 1.1rem);
     cursor: pointer;
-    transition: transform 0.15s, filter 0.2s;
+    transition: transform 0.15s;
     line-height: 1;
     z-index: 10;
-    filter: grayscale(0.2);
 }
 
 .milestone-marker:hover {
     transform: scale(1.4);
-    filter: grayscale(0);
     z-index: 20;
 }
 
@@ -382,7 +380,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     top: 0;
     bottom: 0;
     width: 1px;
-    background: rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.06);
     pointer-events: none;
     z-index: 1;
 }
@@ -408,7 +406,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .tooltip {
     position: fixed;
     display: none;
-    background: #0d0d1a;
+    background: #FFFFFF;
     color: var(--text-primary);
     border: 1px solid var(--accent);
     border-radius: 6px;
@@ -417,7 +415,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     line-height: 1.6;
     pointer-events: none;
     z-index: 1000;
-    box-shadow: 0 0 20px rgba(0,255,136,0.15);
+    box-shadow: 0 4px 16px rgba(77,20,74,0.12);
     max-width: 320px;
     font-family: var(--font-body);
 }
@@ -459,7 +457,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .nav-dot {
     width: 8px;
     height: 8px;
-    border: 1px solid rgba(0,255,136,0.3);
+    border: 1px solid rgba(77,20,74,0.3);
     cursor: pointer;
     transition: all 0.3s;
     background: transparent;
@@ -469,12 +467,12 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .nav-dot.active {
     background: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+    box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .nav-dot:hover {
     border-color: var(--accent);
-    background: rgba(0,255,136,0.2);
+    background: rgba(77,20,74,0.2);
 }
 
 /* ===========================================
@@ -487,7 +485,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     display: flex;
     gap: clamp(0.5rem, 1.5vw, 1rem);
     font-size: clamp(0.55rem, 1vw, 0.8rem);
-    color: rgba(255,255,255,0.8);
+    color: var(--text-secondary);
     z-index: 100;
     flex-wrap: wrap;
     max-width: 60vw;
@@ -521,7 +519,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     pointer-events: none;
     transition: opacity 0.3s ease;
     z-index: 10001;
-    background: rgba(0,0,0,0.8);
+    background: rgba(255,255,255,0.9);
     border: 1px solid var(--accent);
     color: var(--accent);
     padding: 6px 10px;
@@ -542,7 +540,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0,0,0,0.9);
+    background: rgba(255,255,255,0.95);
     border: 1px solid var(--accent);
     border-top: none;
     border-radius: 0 0 8px 8px;
@@ -558,7 +556,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .edit-banner.active { display: block; }
 
 body.edit-active [contenteditable] {
-    outline: 1px dashed rgba(0,255,136,0.3);
+    outline: 1px dashed rgba(77,20,74,0.3);
     cursor: text;
 }
 
