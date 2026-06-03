@@ -9,9 +9,9 @@ project-cockpit.md          ← 项目状态数据（status, risk, dependency）
         ↓
   generate_cockpit.py       → project-cockpit.html   (管理卡片 + 紧凑时间线)
 
-key milestone.md            ← 里程碑时间线数据
+key milestone.md            ← 里程碑时间线数据 + Tracking + Completion
         ↓
-  generate_html.py          → milestone.html          (独立甘特图)
+  generate_html.py          → milestone.html          (独立甘特图 + 完成状态标记)
 ```
 
 两个数据源通过**项目名称**关联（自动去除负责人后缀后匹配）。
@@ -58,9 +58,14 @@ key milestone.md            ← 里程碑时间线数据
 #### Tracking (可选)
 - [Type] status: delayed | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
   - delay#N: record_date | old_date → new_date | reason
+
+#### Completion (可选)
+- [Type] status: completed | date: YYYY-MM-DD | on_time: true | late_days: -
 ```
 
 `#### Tracking` 区域可选，用于追踪里程碑的 on-time/delay 状态。支持记录原始计划日期、当前预计日期、实际完成日期，以及每次 delay 的变更历史。
+
+`#### Completion` 区域可选，用于追踪里程碑的完成状态（`not_started` / `completed` / `overdue`），与 Tracking 独立维护。
 
 ## Skills
 
@@ -77,6 +82,7 @@ key milestone.md            ← 里程碑时间线数据
 | Skill | 触发词 | 功能 |
 |-------|--------|------|
 | `milestone-update` | "加一个里程碑"、"修改 milestone"、"record actual" | 在 key milestone.md 中增删改查里程碑，自动追踪 delay/on-time |
+| `milestone-completion` | "mark done"、"scan"、"completion report" | 管理里程碑完成状态，扫描逾期，生成完成度报告 |
 | `milestone-check` | "检查 milestone 完整性"、"哪些项目缺了关键时间点" | 批量检查里程碑类型是否完整，TBD 日期提醒 |
 | `timeline-render` | "update Gantt chart"、"刷新时间线" | 生成 milestone.html 甘特图 |
 
@@ -106,21 +112,38 @@ key milestone.md            ← 里程碑时间线数据
 刷新甘特图 → /timeline-render
 ```
 
+### 完成状态追踪
+
+```
+1. 扫描逾期
+   → /milestone-completion scan
+   → 自动检测所有到期未完成的 milestone
+
+2. 标记完成
+   → /milestone-completion mark done "Req. lock" 2026-06-14
+   → 自动判定 on_time / late
+
+3. 查看报告
+   → /milestone-completion report
+   → 输出各项目完成度和逾期列表
+```
+
 ## 页面说明
 
 ### `project-cockpit.html`（主页面）
 
 周会用的主视图，包含：
 
-1. **顶部汇总栏** — Green/Yellow/Red 项目数量 + 周会讨论数
+1. **顶部汇总栏** — Green/Yellow/Red 项目数量 + 周会讨论数 + 全局里程碑完成度
 2. **项目管理卡片** — 每个项目的完整状态摘要
 3. **紧凑时间线** — 辅助查看里程碑节奏
+4. **完成度条** — 每个分类底部的 milestone 完成进度
 
 项目按管理优先级排序：Red 优先，其次是 Yellow，最后是 Green。
 
 ### `milestone.html`（辅助页面）
 
-独立的里程碑甘特图，按分类展示所有项目的时间线。
+独立的里程碑甘特图，按分类展示所有项目的时间线。已完成的 milestone 显示绿色/橙色 ✓ badge，逾期的显示红色虚线标记。
 
 ## 本地运行
 
