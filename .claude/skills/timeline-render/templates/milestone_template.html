@@ -402,6 +402,32 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     color: var(--accent-pink);
 }
 
+/* Completion badge overlay */
+.completion-badge {
+    position: absolute;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    font-size: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    z-index: 12;
+    pointer-events: none;
+}
+.completion-badge.on-time { background: #2E7D32; }
+.completion-badge.late    { background: #E67E22; }
+
+/* Overdue marker styling */
+.milestone-marker.overdue {
+    background: transparent !important;
+    border: 2px dashed #E1251B;
+    color: #E1251B;
+    width: auto; height: auto;
+    padding: 2px;
+    border-radius: 50%;
+}
+
 /* Today line — inside gantt-rows, spans full height */
 .today-line {
     position: absolute;
