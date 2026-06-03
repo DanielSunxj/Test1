@@ -652,16 +652,16 @@ git commit -m "test: add unit tests for Tracking section parsing"
 
 ---
 
-### Task 6: Update milestone-update SKILL.md with tracking operations
+### Task 6: Update milestone-update SKILL.md — format docs and new operations
 
 **Files:**
 - Modify: `.claude/skills/milestone-update/SKILL.md`
 
-- [ ] **Step 1: Add Tracking section format to the format规范 section**
+- [ ] **Step 1: Add Tracking section format to the 格式规范 section**
 
-After the "Status 字段格式" block (after line 79), add:
+After the "Status 字段格式" block, insert:
 
-```markdown
+````markdown
 ### Tracking 字段格式
 
 在 `#### Tracking` 下，每条里程碑追踪格式为：
@@ -679,36 +679,22 @@ After the "Status 字段格式" block (after line 79), add:
 - `actual`: 实际完成日期，`-` 表示未完成
 - delay 子条目仅在 delay 时存在，记录每次日期变动的详细信息
 - 里程碑类型（`[Type]`）用于匹配 `#### Milestones` 中的条目；同类型里程碑按出现顺序匹配
-```
+````
 
 - [ ] **Step 2: Add new operation type "8. 追踪管理"**
 
-After "### 7. 更新 Status 字段" block (after line 153), add:
+After "### 7. 更新 Status 字段" block, insert:
 
-```markdown
+````markdown
 ### 8. 追踪管理（Tracking）
 
 当用户修改里程碑日期、记录实际完成时间、或补充 delay 原因时触发。
-
-#### 自动检测 delay
-
-当用户修改 Milestones 区域中的日期时，skill 自动执行：
-
-1. 比较新旧日期
-2. 如果新日期 > 旧日期（延期）：
-   a. 检查是否存在 `#### Tracking`，不存在则创建
-   b. 检查该里程碑类型是否已有 tracking 条目，没有则创建（status: delayed, original=旧日期, current=新日期）
-   c. 更新 `current` 为新日期，status 设为 `delayed`
-   d. 追加 `delay#N` 子条目记录日期变更
-   e. 询问用户是否需要补充 delay 原因（可延后）
-3. 如果新日期 ≤ 旧日期：仅更新日期，不触发 tracking
-4. 同时更新 `#### Milestones` 和 `#### Tracking` 的 `current` 保持一致
 
 #### 新增操作
 
 | 用户指令 | 行为 |
 |---------|------|
-| "record actual [type] [date]" | 设置 `actual` 字段，根据 actual vs original 自动判定 `on_time` 或 `delayed`（延期完成） |
+| "record actual [type] [date]" | 设置 `actual` 字段，根据 actual vs original 自动判定 `on_time` 或 `delayed` |
 | "explain delay [type] [delay#N] [原因]" | 更新对应 delay 子条目的原因字段 |
 | "mark on_time [type] [日期]" | 手动标记按时完成，设置 actual=日期, status=on_time |
 
@@ -718,18 +704,110 @@ After "### 7. 更新 Status 字段" block (after line 153), add:
 - 当新增里程碑时，可选择是否同时创建 pending 状态的 tracking 条目（默认不创建）
 - Tracking 条目按里程碑类型匹配，同类型按出现顺序对应
 - `#### Tracking` 区域是可选的，没有 tracking 数据的项目不影响正常使用
-```
+````
 
 - [ ] **Step 3: Commit**
 
 ```bash
 git add .claude/skills/milestone-update/SKILL.md
-git commit -m "docs: add tracking auto-detection flow and operations to milestone-update skill"
+git commit -m "docs: add tracking format and operations to milestone-update skill"
 ```
 
 ---
 
-### Task 7: Integration test — full round-trip
+### Task 7: Update milestone-update SKILL.md — modify existing execution flow for auto-detection
+
+**Files:**
+- Modify: `.claude/skills/milestone-update/SKILL.md`
+
+- [ ] **Step 1: Modify "### 3. 修改里程碑" to include tracking auto-detection**
+
+Replace the current "### 3. 修改里程碑" section:
+
+Old:
+```
+### 3. 修改里程碑
+
+用户说"修改 XX"时：
+
+1. 模糊匹配找到目标里程碑（支持按任务名、负责人、日期搜索）
+2. 确认要修改的字段
+3. 原地修改，保持格式不变
+```
+
+New:
+````markdown
+### 3. 修改里程碑
+
+用户说"修改 XX"时：
+
+1. 模糊匹配找到目标里程碑（支持按任务名、负责人、日期搜索）
+2. 确认要修改的字段
+3. **如果是修改日期，先记录旧日期**，再原地修改为新日期
+4. **日期变更后自动检测 delay**：
+   - 新日期 > 旧日期（延期）：
+     a. 检查项目下是否存在 `#### Tracking` 区域，不存在则在 `#### Status` 之后创建
+     b. 按里程碑类型 + 出现顺序匹配 tracking 条目
+     c. 已有条目：更新 `current` 为新日期，追加 `delay#N` 子条目
+     d. 无条目：新建 tracking 条目（status: delayed, original=旧日期, current=新日期, actual=-），追加 `delay#1` 子条目
+     e. 用 AskUserQuestion 询问用户是否现在补充 delay 原因（可跳过）
+   - 新日期 ≤ 旧日期（提前或不变）：
+     a. 如果有 tracking 条目，同步更新 `current` 字段
+     b. 不触发 delay 记录
+````
+
+- [ ] **Step 2: Modify "### 4. 删除里程碑" to include tracking cleanup**
+
+Replace the current "### 4. 删除里程碑" section:
+
+Old:
+```
+### 4. 删除里程碑
+
+用户说"删除 XX"时：
+
+1. 模糊匹配找到目标里程碑
+2. 确认删除（显示将要删除的完整行）
+3. 删除该行
+```
+
+New:
+````markdown
+### 4. 删除里程碑
+
+用户说"删除 XX"时：
+
+1. 模糊匹配找到目标里程碑
+2. 确认删除（显示将要删除的完整行，如存在对应的 tracking 条目也一并展示）
+3. 删除该里程碑行
+4. 如果存在对应的 tracking 条目，同步删除（含 delay 子条目）；如果删除后 Tracking 区域为空，可选择是否移除整个 `#### Tracking` 区域
+````
+
+- [ ] **Step 3: Update Step 4 (执行变更) in the execution flow to mention tracking**
+
+In the "## 执行步骤" section, find "### Step 4: 执行变更" and append tracking-related instructions.
+
+After the line "使用 Edit 工具精确修改文件", add:
+
+````markdown
+   - **如果本次修改涉及日期变更且新日期 > 旧日期**，紧跟着执行 tracking 更新：
+     1. 读取目标项目区域的 `#### Tracking` 是否存在
+     2. 不存在 → 在 `#### Status` 之后创建 `#### Tracking` 区域
+     3. 按类型+位置匹配 tracking 条目
+     4. 创建/更新 tracking 条目 + delay 子条目
+     5. 用 AskUserQuestion 询问 delay 原因（提供"跳过"选项）
+````
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add .claude/skills/milestone-update/SKILL.md
+git commit -m "feat: add tracking auto-detection to milestone-update execution flow"
+```
+
+---
+
+### Task 8: Integration test — full round-trip
 
 **Files:**
 - Create: (temporary, no new file)
@@ -824,7 +902,7 @@ No commit needed — this task is verification-only. If any issues found, fix th
 
 ---
 
-### Task 8: Update README.md with tracking feature
+### Task 9: Update README.md with tracking feature
 
 **Files:**
 - Modify: `README.md`
