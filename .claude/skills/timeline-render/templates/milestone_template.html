@@ -411,9 +411,12 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     color: #fff;
 }
 
-/* Completion badge overlay */
+/* Completion badge — centered overlay on icon */
 .completion-badge {
     position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 11px; height: 11px;
     border-radius: 50%;
     border: 1.5px solid #fff;
@@ -421,7 +424,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     display: flex; align-items: center; justify-content: center;
     font-weight: bold;
     color: #fff;
-    z-index: 12;
+    z-index: 2;
     pointer-events: none;
 }
 .completion-badge.on-time { background: #2E7D32; }
@@ -979,17 +982,13 @@ function renderAllMarkers() {
                     var badge = document.createElement('div');
                     badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
                     badge.textContent = '✓';
-                    badge.style.left = (currentPct + 1.2) + '%';
-                    badge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(badge);
+                    marker.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
                     var overdueBadge = document.createElement('div');
                     overdueBadge.className = 'completion-badge overdue';
                     overdueBadge.textContent = '!';
-                    overdueBadge.style.left = (currentPct + 1.2) + '%';
-                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(overdueBadge);
+                    marker.appendChild(overdueBadge);
                 }
                 }
             } else if (tracking && tracking.status === 'on_time') {
@@ -1014,17 +1013,13 @@ function renderAllMarkers() {
                     var badge = document.createElement('div');
                     badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
                     badge.textContent = '✓';
-                    badge.style.left = (pct + 1.2) + '%';
-                    badge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(badge);
+                    marker.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
                     var overdueBadge = document.createElement('div');
                     overdueBadge.className = 'completion-badge overdue';
                     overdueBadge.textContent = '!';
-                    overdueBadge.style.left = (pct + 1.2) + '%';
-                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(overdueBadge);
+                    marker.appendChild(overdueBadge);
                 }
                 }
             } else {
@@ -1044,17 +1039,13 @@ function renderAllMarkers() {
                     var badge = document.createElement('div');
                     badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
                     badge.textContent = '✓';
-                    badge.style.left = (pct + 1.2) + '%';
-                    badge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(badge);
+                    marker.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
                     var overdueBadge = document.createElement('div');
                     overdueBadge.className = 'completion-badge overdue';
                     overdueBadge.textContent = '!';
-                    overdueBadge.style.left = (pct + 1.2) + '%';
-                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
-                    tl.appendChild(overdueBadge);
+                    marker.appendChild(overdueBadge);
                 }
                 }
             }
