@@ -82,6 +82,10 @@ def parse_markdown(filepath):
             current_section = 'tracking'
             continue
 
+        if stripped.startswith('#### Completion'):
+            current_section = 'completion'
+            continue
+
         # Only parse milestones under #### Milestones section
         if current_section == 'milestones' and current_category and current_category['projects']:
             m = re.match(r'^-\s*\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
@@ -129,6 +133,32 @@ def parse_markdown(filepath):
                 }
                 project['tracking_entries'][-1]['delays'].append(delay)
 
+        # Parse completion entries under #### Completion section
+        if current_section == 'completion' and current_category and current_category['projects']:
+            project = current_category['projects'][-1]
+            if 'completion_entries' not in project:
+                project['completion_entries'] = []
+
+            # Main format: - [Type] status: X | date: YYYY-MM-DD | on_time: true/false | late_days: N
+            # Extended format (future): ... | condition: value
+            m = re.match(
+                r'^-\s*\[(.+?)\]\s*status:\s*(\S+)\s*\|\s*date:\s*(\S+)\s*\|\s*on_time:\s*(\S+)\s*\|\s*late_days:\s*(\S+)'
+                r'(?:\s*\|\s*condition:\s*(.*))?$',
+                stripped
+            )
+            if m:
+                entry = {
+                    'type': m.group(1),
+                    'status': m.group(2),
+                    'date': m.group(3) if m.group(3) != '-' else None,
+                    'on_time': True if m.group(4) == 'true' else (False if m.group(4) == 'false' else None),
+                    'late_days': int(m.group(5)) if m.group(5) not in ('-', '') else None,
+                }
+                condition = (m.group(6) or '').strip()
+                if condition:
+                    entry['condition'] = condition
+                project['completion_entries'].append(entry)
+
     return categories
 
 
@@ -164,6 +194,21 @@ def build_milestone_data_js(categories):
                         'actual': te['actual'],
                         'delays': te['delays']
                     }
+                # Attach completion data
+                completion_entries = proj.get('completion_entries', [])
+                c_pos = type_counts[t] - 1
+                matching_completions = [e for e in completion_entries if e['type'] == t]
+                if c_pos < len(matching_completions):
+                    ce = matching_completions[c_pos]
+                    comp = {
+                        'status': ce['status'],
+                        'date': ce.get('date'),
+                        'on_time': ce.get('on_time'),
+                        'late_days': ce.get('late_days'),
+                    }
+                    if ce.get('condition'):
+                        comp['condition'] = ce['condition']
+                    ms_copy['completion'] = comp
                 js_milestones.append(ms_copy)
             js_projects.append({
                 'name': proj['name'],
