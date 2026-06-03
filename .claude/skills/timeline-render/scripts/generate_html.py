@@ -78,6 +78,10 @@ def parse_markdown(filepath):
             current_section = 'status'
             continue
 
+        if stripped.startswith('#### Tracking'):
+            current_section = 'tracking'
+            continue
+
         # Only parse milestones under #### Milestones section
         if current_section == 'milestones' and current_category and current_category['projects']:
             m = re.match(r'^-\s*\[(.+?)\]\s*(\S+):\s*(.+)$', stripped)
@@ -93,6 +97,38 @@ def parse_markdown(filepath):
                     'icon': icon
                 })
 
+        # Parse tracking entries under #### Tracking section
+        if current_section == 'tracking' and current_category and current_category['projects']:
+            project = current_category['projects'][-1]
+            if 'tracking_entries' not in project:
+                project['tracking_entries'] = []
+
+            # Main tracking entry: - [Type] status: X | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: Z
+            m = re.match(r'^-\s*\[(.+?)\]\s*status:\s*(\S+)\s*\|\s*original:\s*(\S+)\s*\|\s*current:\s*(\S+)\s*\|\s*actual:\s*(\S+)$', stripped)
+            if m:
+                entry = {
+                    'type': m.group(1),
+                    'status': m.group(2),
+                    'original': m.group(3),
+                    'current': m.group(4),
+                    'actual': m.group(5) if m.group(5) != '-' else None,
+                    'delays': []
+                }
+                project['tracking_entries'].append(entry)
+                continue
+
+            # Delay sub-entry:   - delay#N: record_date | old_date → new_date | reason
+            m = re.match(r'^\s*-\s*delay#(\d+):\s*(\S+)\s*\|\s*(\S+)\s*→\s*(\S+)\s*\|\s*(.*)$', stripped)
+            if m and project['tracking_entries']:
+                delay = {
+                    'num': int(m.group(1)),
+                    'recordDate': m.group(2),
+                    'oldDate': m.group(3),
+                    'newDate': m.group(4),
+                    'reason': m.group(5).strip() if m.group(5).strip() else ''
+                }
+                project['tracking_entries'][-1]['delays'].append(delay)
+
     return categories
 
 
@@ -106,13 +142,29 @@ def build_milestone_data_js(categories):
         js_projects = []
         for proj in cat['projects']:
             js_milestones = []
+            type_counts = {}
             for ms in proj['milestones']:
-                js_milestones.append({
+                t = ms['type']
+                type_counts[t] = type_counts.get(t, 0) + 1
+                ms_copy = {
                     'date': ms['date'],
                     'icon': ms['icon'],
                     'type': ms['type'],
                     'title': ms['title']
-                })
+                }
+                tracking_entries = proj.get('tracking_entries', [])
+                pos = type_counts[t] - 1
+                matching_entries = [e for e in tracking_entries if e['type'] == t]
+                if pos < len(matching_entries):
+                    te = matching_entries[pos]
+                    ms_copy['tracking'] = {
+                        'status': te['status'],
+                        'original': te['original'],
+                        'current': te['current'],
+                        'actual': te['actual'],
+                        'delays': te['delays']
+                    }
+                js_milestones.append(ms_copy)
             js_projects.append({
                 'name': proj['name'],
                 'assignee': proj['assignee'],

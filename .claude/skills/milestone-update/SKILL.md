@@ -78,6 +78,24 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 
 可编辑的字段：status, summary, this_week, next_week, current_phase, next_milestone, top_risk, dependency, support_needed, confidence, weekly_review
 
+### Tracking 字段格式
+
+在 `#### Tracking` 下，每条里程碑追踪格式为：
+
+```
+#### Tracking
+- [Type] status: pending | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
+- [Type] status: delayed | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
+  - delay#N: record_date | old_date → new_date | reason
+```
+
+- `status`: `pending`（未到截止日）/ `on_time`（按时完成）/ `delayed`（已延期）
+- `original`: 最初计划日期
+- `current`: 当前预计日期
+- `actual`: 实际完成日期，`-` 表示未完成
+- delay 子条目仅在 delay 时存在，记录每次日期变动的详细信息
+- 里程碑类型（`[Type]`）用于匹配 `#### Milestones` 中的条目；同类型里程碑按出现顺序匹配
+
 ## 操作类型
 
 ### 1. 新增项目
@@ -118,15 +136,26 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 
 1. 模糊匹配找到目标里程碑（支持按任务名、负责人、日期搜索）
 2. 确认要修改的字段
-3. 原地修改，保持格式不变
+3. **如果是修改日期，先记录旧日期**，再原地修改为新日期
+4. **日期变更后自动检测 delay**：
+   - 新日期 > 旧日期（延期）：
+     a. 检查项目下是否存在 `#### Tracking` 区域，不存在则在 `#### Status` 之后创建
+     b. 按里程碑类型 + 出现顺序匹配 tracking 条目
+     c. 已有条目：更新 `current` 为新日期，追加 `delay#N` 子条目
+     d. 无条目：新建 tracking 条目（status: delayed, original=旧日期, current=新日期, actual=-），追加 `delay#1` 子条目
+     e. 用 AskUserQuestion 询问用户是否现在补充 delay 原因（可跳过）
+   - 新日期 ≤ 旧日期（提前或不变）：
+     a. 如果有 tracking 条目，同步更新 `current` 字段
+     b. 不触发 delay 记录
 
 ### 4. 删除里程碑
 
 用户说"删除 XX"时：
 
 1. 模糊匹配找到目标里程碑
-2. 确认删除（显示将要删除的完整行）
-3. 删除该行
+2. 确认删除（显示将要删除的完整行，如存在对应的 tracking 条目也一并展示）
+3. 删除该里程碑行
+4. 如果存在对应的 tracking 条目，同步删除（含 delay 子条目）；如果删除后 Tracking 区域为空，可选择是否移除整个 `#### Tracking` 区域
 
 ### 5. 删除项目
 
@@ -152,6 +181,25 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 2. 确认要修改的字段和新值
 3. 原地修改 `- key: value` 行
 4. 自动更新 `last_updated` 为今天日期
+
+### 8. 追踪管理（Tracking）
+
+当用户修改里程碑日期、记录实际完成时间、或补充 delay 原因时触发。
+
+#### 新增操作
+
+| 用户指令 | 行为 |
+|---------|------|
+| "record actual [type] [date]" | 设置 `actual` 字段，根据 actual vs original 自动判定 `on_time` 或 `delayed` |
+| "explain delay [type] [delay#N] [原因]" | 更新对应 delay 子条目的原因字段 |
+| "mark on_time [type] [日期]" | 手动标记按时完成，设置 actual=日期, status=on_time |
+
+#### 注意事项
+
+- 当删除里程碑时，同时删除对应的 tracking 条目
+- 当新增里程碑时，可选择是否同时创建 pending 状态的 tracking 条目（默认不创建）
+- Tracking 条目按里程碑类型匹配，同类型按出现顺序对应
+- `#### Tracking` 区域是可选的，没有 tracking 数据的项目不影响正常使用
 
 ## 执行步骤
 
@@ -206,6 +254,12 @@ TodoWrite([
 ### Step 4: 执行变更
 
 - 使用 Edit 工具精确修改文件
+   - **如果本次修改涉及日期变更且新日期 > 旧日期**，紧跟着执行 tracking 更新：
+     1. 读取目标项目区域的 `#### Tracking` 是否存在
+     2. 不存在 → 在 `#### Status` 之后创建 `#### Tracking` 区域
+     3. 按类型+位置匹配 tracking 条目
+     4. 创建/更新 tracking 条目 + delay 子条目
+     5. 用 AskUserQuestion 询问 delay 原因（提供"跳过"选项）
 - 每次修改后更新 TodoWrite 状态
 
 ### Step 5: 验证结果
