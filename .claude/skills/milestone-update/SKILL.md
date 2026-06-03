@@ -1,7 +1,7 @@
 ---
 name: milestone-update
 description: >
-  更新 key milestone.md 中的里程碑条目。支持新增、修改、删除、移动操作。
+  更新 key milestone.md 中的里程碑条目。支持新增、修改、删除、移动操作，以及变更日志自动记录。
   当用户提到以下场景时触发此 skill：
   - "加一个里程碑"、"添加一个 milestone"、"新增一个任务"
   - "修改里程碑"、"改一下日期"、"更新任务名称"
@@ -9,6 +9,7 @@ description: >
   - "移动条目"、"把这个移到 XX 分类下"
   - "帮我在 milestone 里加一条"、"更新一下 key milestone"
   - "更新项目状态"、"更新 status"、"this week update"
+  - "delay"、"延期"、"推迟"、"延后"、"改期"、"delay 到"
   即使用户没有明确说"更新 markdown"，只要意图是修改 key milestone.md 的内容，都应触发此 skill。
 ---
 
