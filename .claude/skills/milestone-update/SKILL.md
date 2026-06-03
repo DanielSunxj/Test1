@@ -136,15 +136,26 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 
 1. 模糊匹配找到目标里程碑（支持按任务名、负责人、日期搜索）
 2. 确认要修改的字段
-3. 原地修改，保持格式不变
+3. **如果是修改日期，先记录旧日期**，再原地修改为新日期
+4. **日期变更后自动检测 delay**：
+   - 新日期 > 旧日期（延期）：
+     a. 检查项目下是否存在 `#### Tracking` 区域，不存在则在 `#### Status` 之后创建
+     b. 按里程碑类型 + 出现顺序匹配 tracking 条目
+     c. 已有条目：更新 `current` 为新日期，追加 `delay#N` 子条目
+     d. 无条目：新建 tracking 条目（status: delayed, original=旧日期, current=新日期, actual=-），追加 `delay#1` 子条目
+     e. 用 AskUserQuestion 询问用户是否现在补充 delay 原因（可跳过）
+   - 新日期 ≤ 旧日期（提前或不变）：
+     a. 如果有 tracking 条目，同步更新 `current` 字段
+     b. 不触发 delay 记录
 
 ### 4. 删除里程碑
 
 用户说"删除 XX"时：
 
 1. 模糊匹配找到目标里程碑
-2. 确认删除（显示将要删除的完整行）
-3. 删除该行
+2. 确认删除（显示将要删除的完整行，如存在对应的 tracking 条目也一并展示）
+3. 删除该里程碑行
+4. 如果存在对应的 tracking 条目，同步删除（含 delay 子条目）；如果删除后 Tracking 区域为空，可选择是否移除整个 `#### Tracking` 区域
 
 ### 5. 删除项目
 
@@ -243,6 +254,12 @@ TodoWrite([
 ### Step 4: 执行变更
 
 - 使用 Edit 工具精确修改文件
+   - **如果本次修改涉及日期变更且新日期 > 旧日期**，紧跟着执行 tracking 更新：
+     1. 读取目标项目区域的 `#### Tracking` 是否存在
+     2. 不存在 → 在 `#### Status` 之后创建 `#### Tracking` 区域
+     3. 按类型+位置匹配 tracking 条目
+     4. 创建/更新 tracking 条目 + delay 子条目
+     5. 用 AskUserQuestion 询问 delay 原因（提供"跳过"选项）
 - 每次修改后更新 TodoWrite 状态
 
 ### Step 5: 验证结果
