@@ -23,11 +23,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [SIT] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### 90% of MBG Onboarding (Theo+Jiayuan)
 
 #### Milestones
@@ -47,9 +42,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### ukm chatbot (Jiayuan)
 
 #### Milestones
@@ -68,9 +60,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### KMP Migration: Feature & Knowledge (David)
 
@@ -93,11 +82,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### KMP Migration - Ops Feature（Alex）
 
 #### Milestones
@@ -118,11 +102,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### ISG Onboarding (Cary)
 
@@ -145,11 +124,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### ISG Knowledge Governence (Cary)
 
 #### Milestones
@@ -170,11 +144,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### ESS sunset (Alex,GL)
 
@@ -197,11 +166,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### AI Editor (Jiayuan)
 
 #### Milestones
@@ -222,11 +186,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ## Ontology
 
@@ -249,9 +208,6 @@
 - weekly_review: No
 - last_updated: 2026-06-01
 
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Ontology Platform (Jiayuan)
 
 #### Milestones
@@ -270,9 +226,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-06-01
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ## Knowledge Agent
 
@@ -295,9 +248,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Knowledge Quality: hotips;PD (Jinrui)
 
 #### Milestones
@@ -317,9 +267,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Knowledge Quality: How to (Huanan)
 
 #### Milestones
@@ -338,9 +285,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### HCS Upgrade by Q (Summer)
 
@@ -364,12 +308,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Knowledge Intent Taxonomy Build up (Guanglun & Haodong)
 
 #### Milestones
@@ -388,9 +326,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### Ontology based KA Support Super Agent (GL)
 
@@ -414,13 +349,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [MVP Design] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Finish] status: not_started | date: - | on_time: - | late_days: -
-- [SIT] status: not_started | date: - | on_time: - | late_days: -
-- [UAT] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### Ontology based KA Support PD Guide (Summer)
 
@@ -447,15 +375,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: overdue | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Design] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Finish] status: not_started | date: - | on_time: - | late_days: -
-- [SIT] status: not_started | date: - | on_time: - | late_days: -
-- [UAT] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Ontology based KA Support Resolve App (Boyuan)
 
 #### Milestones
@@ -481,15 +400,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: overdue | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Design] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Finish] status: not_started | date: - | on_time: - | late_days: -
-- [SIT] status: not_started | date: - | on_time: - | late_days: -
-- [UAT] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### Ontology based KA Support LUPE (Guanming/Linna)
 
 #### Milestones
@@ -511,12 +421,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Design] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### Ontology based KA Support MBG Repair Bot (Zhuyi)
 
@@ -540,12 +444,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [Req. lock] status: not_started | date: - | on_time: - | late_days: -
-- [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
-- [MVP Design] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ## E2E Knowledge Eval
 
 ### KMAE Dashboard (Team)
@@ -566,9 +464,6 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
 
 ### Knowledge Eva (Guanming+linna)
 
@@ -592,12 +487,6 @@
 - weekly_review: No
 - last_updated: 2026-05-31
 
-#### Completion
-- [SIT] status: not_started | date: - | on_time: - | late_days: -
-- [UAT] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
-
 ### KMAE Datalake (Mingliang)
 
 #### Milestones
@@ -616,7 +505,3 @@
 - confidence: High
 - weekly_review: No
 - last_updated: 2026-05-31
-
-
-#### Completion
-- [Go live] status: not_started | date: - | on_time: - | late_days: -
