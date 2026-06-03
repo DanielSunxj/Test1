@@ -417,6 +417,7 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 }
 .completion-badge.on-time { background: #2E7D32; }
 .completion-badge.late    { background: #E67E22; }
+.completion-badge.overdue { background: #E1251B; }
 
 /* Overdue marker styling */
 .milestone-marker.overdue {
@@ -976,7 +977,12 @@ function renderAllMarkers() {
                     tl.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
-                    marker.textContent = '!';
+                    var overdueBadge = document.createElement('div');
+                    overdueBadge.className = 'completion-badge overdue';
+                    overdueBadge.textContent = '!';
+                    overdueBadge.style.left = (currentPct + 1.2) + '%';
+                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(overdueBadge);
                 }
                 }
             } else if (tracking && tracking.status === 'on_time') {
@@ -1008,7 +1014,12 @@ function renderAllMarkers() {
                     tl.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
-                    marker.textContent = '!';
+                    var overdueBadge = document.createElement('div');
+                    overdueBadge.className = 'completion-badge overdue';
+                    overdueBadge.textContent = '!';
+                    overdueBadge.style.left = (pct + 1.2) + '%';
+                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(overdueBadge);
                 }
                 }
             } else {
@@ -1033,7 +1044,12 @@ function renderAllMarkers() {
                     tl.appendChild(badge);
                 } else if (m.completion && m.completion.status === 'overdue') {
                     marker.classList.add('overdue');
-                    marker.textContent = '!';
+                    var overdueBadge = document.createElement('div');
+                    overdueBadge.className = 'completion-badge overdue';
+                    overdueBadge.textContent = '!';
+                    overdueBadge.style.left = (pct + 1.2) + '%';
+                    overdueBadge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(overdueBadge);
                 }
                 }
             }
@@ -1115,7 +1131,7 @@ function renderLegend() {
     var completionItems = [
         { cls: 'completion-badge on-time', symbol: '✓', label: 'completed on time' },
         { cls: 'completion-badge late', symbol: '✓', label: 'completed late' },
-        { cls: 'milestone-marker overdue', symbol: '!', label: 'overdue' }
+        { cls: 'completion-badge overdue', symbol: '!', label: 'overdue' }
     ];
     var html = '';
     milestoneItems.forEach(function(i) {
@@ -1123,11 +1139,7 @@ function renderLegend() {
     });
     html += '<span class="legend-item" style="margin:0 4px;">|</span>';
     completionItems.forEach(function(i) {
-        if (i.cls.indexOf('completion-badge') >= 0) {
-            html += '<span class="legend-item"><span class="' + i.cls + '" style="display:inline-flex;align-items:center;justify-content:center;position:static;">' + i.symbol + '</span> ' + i.label + '</span>';
-        } else {
-            html += '<span class="legend-item"><span class="' + i.cls + '" style="display:inline-block;width:11px;height:11px;border:2px dashed #E1251B;border-radius:50%;text-align:center;line-height:8px;font-size:6px;color:#E1251B;font-weight:bold;position:static;">' + i.symbol + '</span> ' + i.label + '</span>';
-        }
+        html += '<span class="legend-item"><span class="' + i.cls + '" style="display:inline-flex;align-items:center;justify-content:center;position:static;">' + i.symbol + '</span> ' + i.label + '</span>';
     });
     legend.innerHTML = html;
 }
