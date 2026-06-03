@@ -47,8 +47,20 @@ key milestone.md            ← 里程碑时间线数据
 ## Category
 
 ### Project Name (Owner)
-- [里程碑][Type] YYYY-MM-DD: Title
+
+#### Milestones
+- [Type] YYYY-MM-DD: Title
+
+#### Status
+- status: Green
+- ...
+
+#### Tracking (可选)
+- [Type] status: delayed | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
+  - delay#N: record_date | old_date → new_date | reason
 ```
+
+`#### Tracking` 区域可选，用于追踪里程碑的 on-time/delay 状态。支持记录原始计划日期、当前预计日期、实际完成日期，以及每次 delay 的变更历史。
 
 ## Skills
 
@@ -64,7 +76,7 @@ key milestone.md            ← 里程碑时间线数据
 
 | Skill | 触发词 | 功能 |
 |-------|--------|------|
-| `milestone-update` | "加一个里程碑"、"修改 milestone" | 在 key milestone.md 中增删改查里程碑 |
+| `milestone-update` | "加一个里程碑"、"修改 milestone"、"record actual" | 在 key milestone.md 中增删改查里程碑，自动追踪 delay/on-time |
 | `milestone-check` | "检查 milestone 完整性"、"哪些项目缺了关键时间点" | 批量检查里程碑类型是否完整，TBD 日期提醒 |
 | `timeline-render` | "update Gantt chart"、"刷新时间线" | 生成 milestone.html 甘特图 |
 
