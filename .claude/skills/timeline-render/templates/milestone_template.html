@@ -402,6 +402,32 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     color: var(--accent-pink);
 }
 
+/* Completion badge overlay */
+.completion-badge {
+    position: absolute;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    font-size: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    z-index: 12;
+    pointer-events: none;
+}
+.completion-badge.on-time { background: #2E7D32; }
+.completion-badge.late    { background: #E67E22; }
+
+/* Overdue marker styling */
+.milestone-marker.overdue {
+    background: transparent !important;
+    border: 2px dashed #E1251B;
+    color: #E1251B;
+    width: auto; height: auto;
+    padding: 2px;
+    border-radius: 50%;
+}
+
 /* Today line — inside gantt-rows, spans full height */
 .today-line {
     position: absolute;
@@ -781,6 +807,21 @@ function showTooltip(marker, m, project) {
         html += '</div>';
     }
 
+    var completion = m.completion;
+    if (completion) {
+        html += '<div style="margin-top:6px;padding-top:6px;border-top:1px solid #E0D8E0;font-size:10px;line-height:1.5;">';
+        html += '<div>completion: <span style="font-weight:600;">' + completion.status + '</span></div>';
+        if (completion.date) {
+            html += '<div>completed: ' + completion.date + '</div>';
+        }
+        if (completion.on_time === true) {
+            html += '<div style="color:#2E7D32;">on time</div>';
+        } else if (completion.on_time === false) {
+            html += '<div style="color:#E67E22;">late by ' + (completion.late_days || '?') + ' days</div>';
+        }
+        html += '</div>';
+    }
+
     tooltip.innerHTML = html;
     tooltip.style.display = 'block';
 
@@ -924,6 +965,19 @@ function renderAllMarkers() {
                     label.style.left = currentPct + '%';
                     label.style.top = (24 + m._row * 20) + 'px';
                     tl.appendChild(label);
+
+                // Completion badge overlay
+                if (m.completion && m.completion.status === 'completed') {
+                    var badge = document.createElement('div');
+                    badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
+                    badge.textContent = '✓';
+                    badge.style.left = (currentPct + 1.2) + '%';
+                    badge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(badge);
+                } else if (m.completion && m.completion.status === 'overdue') {
+                    marker.classList.add('overdue');
+                    marker.textContent = '!';
+                }
                 }
             } else if (tracking && tracking.status === 'on_time') {
                 var pct = dateToPercent(tracking.actual || m.date);
@@ -943,6 +997,19 @@ function renderAllMarkers() {
                     label.style.left = pct + '%';
                     label.style.top = (24 + m._row * 20) + 'px';
                     tl.appendChild(label);
+
+                // Completion badge overlay
+                if (m.completion && m.completion.status === 'completed') {
+                    var badge = document.createElement('div');
+                    badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
+                    badge.textContent = '✓';
+                    badge.style.left = (pct + 1.2) + '%';
+                    badge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(badge);
+                } else if (m.completion && m.completion.status === 'overdue') {
+                    marker.classList.add('overdue');
+                    marker.textContent = '!';
+                }
                 }
             } else {
                 var pct = dateToPercent(m.date);
@@ -955,6 +1022,19 @@ function renderAllMarkers() {
                     marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
                     marker.addEventListener('mouseleave', hideTooltip);
                     tl.appendChild(marker);
+
+                // Completion badge overlay
+                if (m.completion && m.completion.status === 'completed') {
+                    var badge = document.createElement('div');
+                    badge.className = 'completion-badge ' + (m.completion.on_time ? 'on-time' : 'late');
+                    badge.textContent = '✓';
+                    badge.style.left = (pct + 1.2) + '%';
+                    badge.style.top = (2 + m._row * 20) + 'px';
+                    tl.appendChild(badge);
+                } else if (m.completion && m.completion.status === 'overdue') {
+                    marker.classList.add('overdue');
+                    marker.textContent = '!';
+                }
                 }
             }
         });
@@ -1023,7 +1103,7 @@ function renderMonthTicks() {
    =========================================== */
 function renderLegend() {
     var legend = document.getElementById('legendOverlay');
-    var items = [
+    var milestoneItems = [
         { icon: '🔑', label: 'Req. lock' },
         { icon: '✍️', label: 'Spec Sign off' },
         { icon: '🎯', label: 'MVP Design' },
@@ -1032,9 +1112,24 @@ function renderLegend() {
         { icon: '✅', label: 'UAT' },
         { icon: '🚀', label: 'Go live' }
     ];
-    legend.innerHTML = items.map(function(i) {
-        return '<span class="legend-item">' + i.icon + ' ' + i.label + '</span>';
-    }).join('');
+    var completionItems = [
+        { cls: 'completion-badge on-time', symbol: '✓', label: 'completed on time' },
+        { cls: 'completion-badge late', symbol: '✓', label: 'completed late' },
+        { cls: 'milestone-marker overdue', symbol: '!', label: 'overdue' }
+    ];
+    var html = '';
+    milestoneItems.forEach(function(i) {
+        html += '<span class="legend-item">' + i.icon + ' ' + i.label + '</span>';
+    });
+    html += '<span class="legend-item" style="margin:0 4px;">|</span>';
+    completionItems.forEach(function(i) {
+        if (i.cls.indexOf('completion-badge') >= 0) {
+            html += '<span class="legend-item"><span class="' + i.cls + '" style="display:inline-flex;align-items:center;justify-content:center;position:static;">' + i.symbol + '</span> ' + i.label + '</span>';
+        } else {
+            html += '<span class="legend-item"><span class="' + i.cls + '" style="display:inline-block;width:11px;height:11px;border:2px dashed #E1251B;border-radius:50%;text-align:center;line-height:8px;font-size:6px;color:#E1251B;font-weight:bold;position:static;">' + i.symbol + '</span> ' + i.label + '</span>';
+        }
+    });
+    legend.innerHTML = html;
 }
 
 /* ===========================================

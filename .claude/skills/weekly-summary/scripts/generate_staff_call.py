@@ -46,6 +46,7 @@ def parse_milestone_md(path):
     current_proj = None
     in_milestones = False
     in_status = False
+    in_completion = False
 
     for line in lines:
         stripped = line.strip()
@@ -63,6 +64,7 @@ def parse_milestone_md(path):
             current_proj = None
             in_milestones = False
             in_status = False
+            in_completion = False
 
         # Project header
         elif stripped.startswith("### "):
@@ -86,16 +88,25 @@ def parse_milestone_md(path):
                 current_cat["projects"].append(current_proj)
             in_milestones = False
             in_status = False
+            in_completion = False
 
         # Milestones section
         elif stripped == "#### Milestones":
             in_milestones = True
             in_status = False
+            in_completion = False
 
         # Status section
         elif stripped == "#### Status":
             in_milestones = False
             in_status = True
+            in_completion = False
+
+        # Completion section
+        elif stripped == "#### Completion":
+            in_milestones = False
+            in_status = False
+            in_completion = True
 
         # Milestone item
         elif in_milestones and stripped.startswith("- ["):
@@ -119,6 +130,24 @@ def parse_milestone_md(path):
                 value = m.group(2).strip()
                 if key == "status":
                     current_proj["status"] = value
+
+        # Completion entry
+        elif in_completion and stripped.startswith("- [") and current_proj:
+            m = re.match(
+                r"^-\s*\[(.+?)\]\s*status:\s*(\S+)\s*\|\s*date:\s*(\S+)\s*\|\s*on_time:\s*(\S+)\s*\|\s*late_days:\s*(\S+)"
+                r"(?:\s*\|\s*condition:\s*(.*))?$",
+                stripped
+            )
+            if m:
+                if "completion_entries" not in current_proj:
+                    current_proj["completion_entries"] = []
+                current_proj["completion_entries"].append({
+                    "type": m.group(1).strip(),
+                    "status": m.group(2).strip(),
+                    "date": m.group(3).strip() if m.group(3).strip() != "-" else None,
+                    "on_time": True if m.group(4).strip() == "true" else (False if m.group(4).strip() == "false" else None),
+                    "late_days": int(m.group(5).strip()) if m.group(5).strip() not in ("-", "") else None,
+                })
 
     if current_cat:
         categories.append(current_cat)
@@ -156,6 +185,21 @@ def main():
         sys.exit(1)
 
     categories = parse_milestone_md(source)
+
+    # Compute completion stats per project
+    for cat in categories:
+        for proj in cat["projects"]:
+            entries = proj.get("completion_entries", [])
+            total = len(proj.get("milestones", []))
+            completed = sum(1 for e in entries if e["status"] == "completed")
+            overdue = sum(1 for e in entries if e["status"] == "overdue")
+            proj["completion_stats"] = {
+                "total": total,
+                "completed": completed,
+                "overdue": overdue,
+                "completion_pct": round(completed / total * 100) if total > 0 else 0,
+            }
+
     generate(categories, TEMPLATE_PATH, output)
 
     # Count stats

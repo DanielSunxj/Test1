@@ -211,6 +211,48 @@
     justify-content: space-between;
     margin-top: 1px;
   }
+
+  /* === COMPLETION BAR === */
+  .completion-bar-wrap {
+    padding: 0 10px 6px;
+    flex-shrink: 0;
+  }
+  .completion-bar-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8px; color: var(--text-muted); margin-bottom: 2px;
+  }
+  .completion-bar-track {
+    height: 4px; background: var(--timeline-track); border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .completion-bar-segment {
+    height: 100%; position: absolute; top: 0;
+  }
+  .completion-bar-segment.completed { background: var(--status-green); }
+  .completion-bar-segment.overdue  { background: var(--status-red); }
+  .completion-stats {
+    display: flex; justify-content: space-between; font-size: 8px; margin-top: 2px;
+  }
+  .completion-stats .done { color: var(--status-green); }
+  .completion-stats .late { color: var(--status-red); }
+
+  /* === HEADER SUMMARY BAR === */
+  .header-summary {
+    padding: 8px 36px 0; flex-shrink: 0;
+    display: flex; align-items: center; gap: 16px; font-size: 10px;
+  }
+  .header-summary .stat { display: flex; align-items: center; gap: 4px; }
+  .header-summary .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .header-summary .dot.done { background: var(--status-green); }
+  .header-summary .dot.overdue { border: 2px dashed var(--status-red); background: transparent; }
+  .header-summary .dot.pending { background: var(--accent); }
+  .header-summary .pct-bar {
+    flex: 1; max-width: 160px; height: 5px; background: var(--timeline-track);
+    border-radius: 3px; overflow: hidden;
+  }
+  .header-summary .pct-fill { height: 100%; background: var(--status-green); border-radius: 3px; }
 </style>
 </head>
 <body>
@@ -315,6 +357,37 @@ function statusClass(status) {
 // === RENDER ===
 document.getElementById('weekLabel').textContent = WEEK_LABEL;
 document.getElementById('updateLabel').textContent = fmtDate(TODAY);
+
+// === RENDER HEADER SUMMARY ===
+(function() {
+  var totalMs = 0, totalCompleted = 0, totalOverdue = 0;
+  CATEGORIES.forEach(function(cat) {
+    cat.projects.forEach(function(proj) {
+      var stats = proj.completion_stats;
+      if (stats) {
+        totalMs += stats.total;
+        totalCompleted += stats.completed;
+        totalOverdue += stats.overdue;
+      }
+    });
+  });
+  var pct = totalMs > 0 ? Math.round(totalCompleted / totalMs * 100) : 0;
+
+  var summary = document.createElement('div');
+  summary.className = 'header-summary';
+  summary.innerHTML =
+    '<span style="font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;">Milestone Completion</span>' +
+    '<span class="stat"><span class="dot done"></span> ' + totalCompleted + ' Done</span>' +
+    '<span class="stat"><span class="dot overdue"></span> ' + totalOverdue + ' Overdue</span>' +
+    '<span class="stat"><span class="dot pending"></span> ' + (totalMs - totalCompleted) + ' Pending</span>' +
+    '<span class="stat" style="margin-left:auto;">' +
+      '<span class="pct-bar"><span class="pct-fill" style="width:' + pct + '%"></span></span>' +
+      '<span style="font-size:11px;font-weight:600;">' + pct + '%</span>' +
+    '</span>';
+
+  var header = document.querySelector('.slide-header');
+  header.parentNode.insertBefore(summary, header.nextSibling);
+})();
 
 var root = document.getElementById('columnsRoot');
 
@@ -448,6 +521,41 @@ CATEGORIES.forEach(function(cat) {
 
   tlw.appendChild(scroll);
   col.appendChild(tlw);
+
+  // === COMPLETION BAR ===
+  (function() {
+    var totalMs = 0, totalCompleted = 0, totalOverdue = 0;
+    cat.projects.forEach(function(proj) {
+      var stats = proj.completion_stats;
+      if (stats) {
+        totalMs += stats.total;
+        totalCompleted += stats.completed;
+        totalOverdue += stats.overdue;
+      }
+    });
+
+    if (totalMs > 0) {
+      var pct = Math.round(totalCompleted / totalMs * 100);
+      var overduePct = Math.round(totalOverdue / totalMs * 100);
+
+      var bar = document.createElement('div');
+      bar.className = 'completion-bar-wrap';
+      bar.innerHTML =
+        '<div class="completion-bar-header">' +
+          '<span>Milestones: ' + totalCompleted + '/' + totalMs + ' done</span>' +
+        '</div>' +
+        '<div class="completion-bar-track">' +
+          '<div class="completion-bar-segment completed" style="width:' + pct + '%;left:0;"></div>' +
+          '<div class="completion-bar-segment overdue" style="width:' + overduePct + '%;left:' + pct + '%;"></div>' +
+        '</div>' +
+        '<div class="completion-stats">' +
+          '<span class="done">✓ ' + totalCompleted + ' completed</span>' +
+          '<span class="late">⚠ ' + totalOverdue + ' overdue</span>' +
+        '</div>';
+      col.appendChild(bar);
+    }
+  })();
+
   root.appendChild(col);
 });
 

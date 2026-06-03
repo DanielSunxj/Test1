@@ -125,6 +125,8 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 1. 确认目标项目（如果用户未指定，问用户加到哪个项目）
 2. 确认里程碑信息（类型、日期、名称）
 3. 插入到项目 H3 下，按日期排序
+4. 如果项目已有 `#### Completion` 区域，询问用户是否同步创建 `not_started` Completion 条目
+   - 默认创建，用户可选择跳过
 
 **示例：**
 - 用户：给 Super Agent 加个 UAT milestone，9月16号
@@ -148,6 +150,9 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
    - 新日期 ≤ 旧日期（提前或不变）：
      a. 如果有 tracking 条目，同步更新 `current` 字段
      b. 不触发 delay 记录
+5. **日期变更后检查 Completion**：
+   - 如果 Completion 条目存在且 status: not_started，且新日期 < today → 提示用户是否标记 overdue
+   - 如果 Completion 条目存在且 status: completed，且新日期改变 → 提示 on_time 可能需要重新计算
 
 ### 4. 删除里程碑
 
@@ -156,7 +161,7 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 1. 模糊匹配找到目标里程碑
 2. 确认删除（显示将要删除的完整行，如存在对应的 tracking 条目也一并展示）
 3. 删除该里程碑行
-4. 如果存在对应的 tracking 条目，同步删除（含 delay 子条目）；如果删除后 Tracking 区域为空，可选择是否移除整个 `#### Tracking` 区域
+4. 如果存在对应的 tracking 条目，同步删除（含 delay 子条目）；如果删除后 Tracking 区域为空，可选择是否移除整个 `#### Tracking` 区域；如果存在对应的 Completion 条目，同步删除
 
 ### 5. 删除项目
 
@@ -293,3 +298,4 @@ EOF
 - 如果用户输入模糊（如同名多条），列出匹配项让用户选择
 - 日期必须是合法日期，不合法时提示用户
 - 保持 TodoWrite 实时更新，让用户随时了解进度
+- **与 milestone-completion 协作**：新增/删除/修改 milestone 时，注意同步 Completion 区域。使用 milestone-completion skill 的格式规范
