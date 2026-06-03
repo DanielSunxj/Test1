@@ -385,11 +385,11 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 2;
 }
 
-/* Tracking badge pinned to marker's top-right corner (child of marker) */
+/* Tracking badge pinned inside marker's top-right corner */
 .tracking-badge {
     position: absolute;
-    top: -6px;
-    right: -8px;
+    top: 0;
+    right: 0;
     font-size: 7px;
     font-weight: 700;
     white-space: nowrap;
@@ -397,8 +397,8 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 1;
     font-family: var(--font-body);
     line-height: 1;
-    padding: 1px 3px;
-    border-radius: 3px;
+    padding: 0 2px;
+    border-radius: 2px;
 }
 .tracking-badge.on-time {
     background: #2E7D32;
