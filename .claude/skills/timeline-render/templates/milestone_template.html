@@ -364,6 +364,44 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 20;
 }
 
+/* Tracking marker states */
+.milestone-marker.ghost {
+    opacity: 0.3;
+    pointer-events: none;
+}
+.milestone-marker.on-time {
+    color: #2E7D32;
+}
+.milestone-marker.delayed {
+    color: var(--accent-pink);
+}
+
+/* Delay connector line */
+.delay-connector {
+    position: absolute;
+    height: 0;
+    border-top: 1.5px dashed var(--accent-pink);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Tracking label below marker */
+.tracking-label {
+    position: absolute;
+    font-size: 6px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 3;
+    font-family: var(--font-body);
+}
+.tracking-label.on-time {
+    color: #2E7D32;
+}
+.tracking-label.delayed {
+    color: var(--accent-pink);
+}
+
 /* Today line — inside gantt-rows, spans full height */
 .today-line {
     position: absolute;
@@ -722,9 +760,27 @@ function buildMonthHeaders() {
 var tooltip = document.getElementById('tooltip');
 
 function showTooltip(marker, m, project) {
+    var tracking = m.tracking;
     var html = '<span class="tt-icon">' + m.icon + '</span> <span class="tt-type">' + escapeHtml(m.type) + '</span>';
     html += '<div class="tt-date">' + m.date + '</div>';
     html += '<div class="tt-title">' + escapeHtml(m.title) + '</div>';
+
+    if (tracking) {
+        html += '<div style="margin-top:6px;padding-top:6px;border-top:1px solid #E0D8E0;font-size:10px;line-height:1.5;">';
+        html += '<div>original: ' + tracking.original + '</div>';
+        html += '<div>current: ' + tracking.current + '</div>';
+        html += '<div>actual: ' + (tracking.actual || '-') + '</div>';
+        var statusColor = tracking.status === 'on_time' ? '#2E7D32' : (tracking.status === 'delayed' ? '#E1251B' : '#666');
+        html += '<div>status: <span style="color:' + statusColor + ';font-weight:600;">' + tracking.status + '</span></div>';
+        if (tracking.delays && tracking.delays.length > 0) {
+            html += '<div style="margin-top:4px;color:var(--accent-pink);">Delays:</div>';
+            tracking.delays.forEach(function(d) {
+                html += '<div style="font-size:9px;color:var(--text-muted);">  #' + d.num + ': ' + d.oldDate + ' → ' + d.newDate + (d.reason ? ' (' + escapeHtml(d.reason) + ')' : '') + '</div>';
+            });
+        }
+        html += '</div>';
+    }
+
     tooltip.innerHTML = html;
     tooltip.style.display = 'block';
 
@@ -733,7 +789,7 @@ function showTooltip(marker, m, project) {
     var top = rect.bottom + 8;
 
     if (left + 300 > window.innerWidth - 12) left = rect.right - 300;
-    if (top + 90 > window.innerHeight - 12) top = rect.top - 96;
+    if (top + 160 > window.innerHeight - 12) top = rect.top - 166;
     if (left < 12) left = 12;
 
     tooltip.style.left = left + 'px';
@@ -807,14 +863,15 @@ function renderAllMarkers() {
         var validMarkers = milestones.filter(function(m) { return isValidMilestoneDate(m.date); });
         var projectName = tl.getAttribute('data-project-name') || '';
         var assignee = tl.getAttribute('data-assignee') || '';
-
         var project = { name: projectName, assignee: assignee };
 
+        // Row stacking for same-date markers (only for primary markers, not ghosts)
         var dateSlots = {};
         validMarkers.forEach(function(m) {
-            if (!dateSlots[m.date]) dateSlots[m.date] = 0;
-            m._row = dateSlots[m.date];
-            dateSlots[m.date]++;
+            var displayDate = (m.tracking && m.tracking.status === 'delayed') ? m.tracking.current : m.date;
+            if (!dateSlots[displayDate]) dateSlots[displayDate] = 0;
+            m._row = dateSlots[displayDate];
+            dateSlots[displayDate]++;
         });
 
         var maxRows = 1;
@@ -824,19 +881,82 @@ function renderAllMarkers() {
         tl.parentElement.style.minHeight = neededHeight + 'px';
 
         validMarkers.forEach(function(m) {
-            var pct = dateToPercent(m.date);
-            if (pct === null) return;
+            var tracking = m.tracking;
 
-            var marker = document.createElement('div');
-            marker.className = 'milestone-marker';
-            marker.textContent = m.icon;
-            marker.style.left = pct + '%';
-            marker.style.top = (4 + m._row * 20) + 'px';
+            if (tracking && tracking.status === 'delayed') {
+                // Ghost at original + solid at current + connector
+                var ghostPct = dateToPercent(tracking.original);
+                var currentPct = dateToPercent(tracking.current);
 
-            marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
-            marker.addEventListener('mouseleave', hideTooltip);
+                if (ghostPct !== null) {
+                    var ghost = document.createElement('div');
+                    ghost.className = 'milestone-marker ghost';
+                    ghost.textContent = m.icon;
+                    ghost.style.left = ghostPct + '%';
+                    ghost.style.top = (4 + m._row * 20) + 'px';
+                    tl.appendChild(ghost);
 
-            tl.appendChild(marker);
+                    if (currentPct !== null && currentPct !== ghostPct) {
+                        var connector = document.createElement('div');
+                        connector.className = 'delay-connector';
+                        var connLeft = Math.min(ghostPct, currentPct);
+                        var connWidth = Math.abs(currentPct - ghostPct);
+                        connector.style.left = connLeft + '%';
+                        connector.style.width = connWidth + '%';
+                        connector.style.top = (13 + m._row * 20) + 'px';
+                        tl.appendChild(connector);
+                    }
+                }
+
+                if (currentPct !== null) {
+                    var marker = document.createElement('div');
+                    marker.className = 'milestone-marker delayed';
+                    marker.textContent = m.icon;
+                    marker.style.left = currentPct + '%';
+                    marker.style.top = (4 + m._row * 20) + 'px';
+                    marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
+                    marker.addEventListener('mouseleave', hideTooltip);
+                    tl.appendChild(marker);
+
+                    var label = document.createElement('div');
+                    label.className = 'tracking-label delayed';
+                    label.textContent = 'delayed';
+                    label.style.left = currentPct + '%';
+                    label.style.top = (24 + m._row * 20) + 'px';
+                    tl.appendChild(label);
+                }
+            } else if (tracking && tracking.status === 'on_time') {
+                var pct = dateToPercent(tracking.actual || m.date);
+                if (pct !== null) {
+                    var marker = document.createElement('div');
+                    marker.className = 'milestone-marker on-time';
+                    marker.textContent = m.icon;
+                    marker.style.left = pct + '%';
+                    marker.style.top = (4 + m._row * 20) + 'px';
+                    marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
+                    marker.addEventListener('mouseleave', hideTooltip);
+                    tl.appendChild(marker);
+
+                    var label = document.createElement('div');
+                    label.className = 'tracking-label on-time';
+                    label.textContent = 'on time';
+                    label.style.left = pct + '%';
+                    label.style.top = (24 + m._row * 20) + 'px';
+                    tl.appendChild(label);
+                }
+            } else {
+                var pct = dateToPercent(m.date);
+                if (pct !== null) {
+                    var marker = document.createElement('div');
+                    marker.className = 'milestone-marker';
+                    marker.textContent = m.icon;
+                    marker.style.left = pct + '%';
+                    marker.style.top = (4 + m._row * 20) + 'px';
+                    marker.addEventListener('mouseenter', function() { showTooltip(marker, m, project); });
+                    marker.addEventListener('mouseleave', hideTooltip);
+                    tl.appendChild(marker);
+                }
+            }
         });
     });
 }
