@@ -385,21 +385,26 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 2;
 }
 
-/* Tracking label below marker */
+/* Tracking badge overlay at top-right of marker */
 .tracking-label {
     position: absolute;
-    font-size: 6px;
+    font-size: 7px;
+    font-weight: 700;
     white-space: nowrap;
-    transform: translateX(-50%);
     pointer-events: none;
-    z-index: 3;
+    z-index: 15;
     font-family: var(--font-body);
+    line-height: 1;
+    padding: 1px 3px;
+    border-radius: 3px;
 }
 .tracking-label.on-time {
-    color: #2E7D32;
+    background: #2E7D32;
+    color: #fff;
 }
 .tracking-label.delayed {
-    color: var(--accent-pink);
+    background: var(--accent-pink);
+    color: #fff;
 }
 
 /* Completion badge overlay */
@@ -918,8 +923,7 @@ function renderAllMarkers() {
 
         var maxRows = 1;
         Object.keys(dateSlots).forEach(function(k) { if (dateSlots[k] > maxRows) maxRows = dateSlots[k]; });
-        var hasTracking = validMarkers.some(function(m) { return m.tracking; });
-        var neededHeight = (6 + maxRows * 20 + (hasTracking ? 6 : 0));
+        var neededHeight = (6 + maxRows * 20);
         tl.style.minHeight = neededHeight + 'px';
         tl.parentElement.style.minHeight = neededHeight + 'px';
 
@@ -963,9 +967,9 @@ function renderAllMarkers() {
 
                     var label = document.createElement('div');
                     label.className = 'tracking-label delayed';
-                    label.textContent = 'delayed';
-                    label.style.left = currentPct + '%';
-                    label.style.top = (20 + m._row * 20) + 'px';
+                    label.textContent = '!';
+                    label.style.left = (currentPct + 0.8) + '%';
+                    label.style.top = (-2 + m._row * 20) + 'px';
                     tl.appendChild(label);
 
                 // Completion badge overlay
@@ -1000,9 +1004,9 @@ function renderAllMarkers() {
 
                     var label = document.createElement('div');
                     label.className = 'tracking-label on-time';
-                    label.textContent = 'on time';
-                    label.style.left = pct + '%';
-                    label.style.top = (20 + m._row * 20) + 'px';
+                    label.textContent = '✓';
+                    label.style.left = (pct + 0.8) + '%';
+                    label.style.top = (-2 + m._row * 20) + 'px';
                     tl.appendChild(label);
 
                 // Completion badge overlay
