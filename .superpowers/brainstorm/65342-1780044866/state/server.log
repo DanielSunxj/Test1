@@ -1,5 +1,0 @@
-{"type":"server-started","port":63893,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:63893","screen_dir":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/65342-1780044866/content","state_dir":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/65342-1780044866/state"}
-{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/65342-1780044866/content/layout-comparison.html"}
-{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/65342-1780044866/content/waiting.html"}
-{"type":"screen-added","file":"/home/gaoby3/project/ukm-tracking/.superpowers/brainstorm/65342-1780044866/content/waiting-2.html"}
-{"type":"server-stopped","reason":"idle timeout"}

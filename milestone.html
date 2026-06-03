@@ -356,10 +356,11 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     transition: transform 0.15s, filter 0.2s;
     line-height: 1;
     z-index: 10;
+    transform: translateX(-50%);
 }
 
 .milestone-marker:hover {
-    transform: scale(1.4);
+    transform: translateX(-50%) scale(1.4);
     z-index: 20;
 }
 
@@ -1418,18 +1419,20 @@ function renderAllTodayLines() {
     var position = Math.min(Math.max(days / TOTAL_DAYS, 0), 1);
 
     document.querySelectorAll('.gantt-card').forEach(function(card) {
-        var monthsCol = card.querySelector('.months-col');
         var ganttRows = card.querySelector('.gantt-rows');
-        if (!monthsCol || !ganttRows) return;
+        if (!ganttRows) return;
+        var firstTimeline = ganttRows.querySelector('.project-timeline');
+        if (!firstTimeline) return;
 
+        // Use cardRect (line's containing block) for offset, timeline width for position
         var cardRect = card.getBoundingClientRect();
-        var monthsRect = monthsCol.getBoundingClientRect();
-        var offsetLeft = monthsRect.left - cardRect.left;
-        var monthsWidth = monthsRect.width;
+        var timelineRect = firstTimeline.getBoundingClientRect();
+        var offsetLeft = timelineRect.left - cardRect.left;
+        var timelineWidth = timelineRect.width;
 
         var line = document.createElement('div');
         line.className = 'today-line';
-        line.style.left = (offsetLeft + position * monthsWidth) + 'px';
+        line.style.left = (offsetLeft + position * timelineWidth) + 'px';
         ganttRows.appendChild(line);
 
         var label = document.createElement('div');
@@ -1443,20 +1446,22 @@ function renderAllTodayLines() {
 function renderMonthTicks() {
     var months = buildMonthHeaders();
     document.querySelectorAll('.gantt-card').forEach(function(card) {
-        var monthsCol = card.querySelector('.months-col');
         var ganttRows = card.querySelector('.gantt-rows');
-        if (!monthsCol || !ganttRows) return;
+        if (!ganttRows) return;
+        var firstTimeline = ganttRows.querySelector('.project-timeline');
+        if (!firstTimeline) return;
 
+        // Use cardRect (tick's containing block) for offset, timeline width for position
         var cardRect = card.getBoundingClientRect();
-        var monthsRect = monthsCol.getBoundingClientRect();
-        var offsetLeft = monthsRect.left - cardRect.left;
-        var monthsWidth = monthsRect.width;
+        var timelineRect = firstTimeline.getBoundingClientRect();
+        var offsetLeft = timelineRect.left - cardRect.left;
+        var timelineWidth = timelineRect.width;
         var monthCount = months.length;
 
         for (var i = 1; i < monthCount; i++) {
             var tick = document.createElement('div');
             tick.className = 'month-tick';
-            tick.style.left = (offsetLeft + (i / monthCount) * monthsWidth) + 'px';
+            tick.style.left = (offsetLeft + (i / monthCount) * timelineWidth) + 'px';
             ganttRows.appendChild(tick);
         }
     });
