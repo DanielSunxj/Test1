@@ -448,7 +448,7 @@
 - last_updated: 2026-05-31
 
 #### Completion
-- [Req. lock] status: overdue | date: - | on_time: - | late_days: -
+- [Req. lock] status: completed | date: 2026-06-01 | on_time: true | late_days: -
 - [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
 - [MVP Design] status: not_started | date: - | on_time: - | late_days: -
 - [MVP Finish] status: not_started | date: - | on_time: - | late_days: -
@@ -482,7 +482,7 @@
 - last_updated: 2026-05-31
 
 #### Completion
-- [Req. lock] status: overdue | date: - | on_time: - | late_days: -
+- [Req. lock] status: completed | date: 2026-06-01 | on_time: true | late_days: -
 - [Req. Spec Sign off] status: not_started | date: - | on_time: - | late_days: -
 - [MVP Design] status: not_started | date: - | on_time: - | late_days: -
 - [MVP Finish] status: not_started | date: - | on_time: - | late_days: -
