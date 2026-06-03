@@ -78,6 +78,24 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 
 可编辑的字段：status, summary, this_week, next_week, current_phase, next_milestone, top_risk, dependency, support_needed, confidence, weekly_review
 
+### Tracking 字段格式
+
+在 `#### Tracking` 下，每条里程碑追踪格式为：
+
+```
+#### Tracking
+- [Type] status: pending | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
+- [Type] status: delayed | original: YYYY-MM-DD | current: YYYY-MM-DD | actual: -
+  - delay#N: record_date | old_date → new_date | reason
+```
+
+- `status`: `pending`（未到截止日）/ `on_time`（按时完成）/ `delayed`（已延期）
+- `original`: 最初计划日期
+- `current`: 当前预计日期
+- `actual`: 实际完成日期，`-` 表示未完成
+- delay 子条目仅在 delay 时存在，记录每次日期变动的详细信息
+- 里程碑类型（`[Type]`）用于匹配 `#### Milestones` 中的条目；同类型里程碑按出现顺序匹配
+
 ## 操作类型
 
 ### 1. 新增项目
@@ -152,6 +170,25 @@ Type 可选值：Go live, MVP Design, MVP Finish, Req. lock, Req. Spec Sign off,
 2. 确认要修改的字段和新值
 3. 原地修改 `- key: value` 行
 4. 自动更新 `last_updated` 为今天日期
+
+### 8. 追踪管理（Tracking）
+
+当用户修改里程碑日期、记录实际完成时间、或补充 delay 原因时触发。
+
+#### 新增操作
+
+| 用户指令 | 行为 |
+|---------|------|
+| "record actual [type] [date]" | 设置 `actual` 字段，根据 actual vs original 自动判定 `on_time` 或 `delayed` |
+| "explain delay [type] [delay#N] [原因]" | 更新对应 delay 子条目的原因字段 |
+| "mark on_time [type] [日期]" | 手动标记按时完成，设置 actual=日期, status=on_time |
+
+#### 注意事项
+
+- 当删除里程碑时，同时删除对应的 tracking 条目
+- 当新增里程碑时，可选择是否同时创建 pending 状态的 tracking 条目（默认不创建）
+- Tracking 条目按里程碑类型匹配，同类型按出现顺序对应
+- `#### Tracking` 区域是可选的，没有 tracking 数据的项目不影响正常使用
 
 ## 执行步骤
 
