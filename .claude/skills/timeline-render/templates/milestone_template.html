@@ -385,27 +385,29 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 2;
 }
 
-/* Tracking badge pinned to emoji's top-right corner */
+/* Tracking badge — centered overlay on icon */
 .tracking-badge {
     position: absolute;
-    top: 2px;
-    right: 4px;
-    font-size: 7px;
-    font-weight: 700;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    font-weight: 900;
     white-space: nowrap;
     pointer-events: none;
     z-index: 1;
     font-family: var(--font-body);
     line-height: 1;
-    padding: 0 2px;
-    border-radius: 2px;
+    padding: 1px 3px;
+    border-radius: 3px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 .tracking-badge.on-time {
-    background: #2E7D32;
+    background: rgba(46,125,50,0.9);
     color: #fff;
 }
 .tracking-badge.delayed {
-    background: var(--accent-pink);
+    background: rgba(225,37,27,0.9);
     color: #fff;
 }
 
