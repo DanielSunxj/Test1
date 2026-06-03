@@ -29,6 +29,14 @@ CATEGORY_CSS_MAP = {
 }
 DEFAULT_CSS_CLASS = 'cat-default'
 
+
+def safe_int(val):
+    try:
+        return int(val)
+    except (ValueError, TypeError):
+        return None
+
+
 # 类名 slug 化：用于生成 category id
 def slugify(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
@@ -152,7 +160,7 @@ def parse_markdown(filepath):
                     'status': m.group(2),
                     'date': m.group(3) if m.group(3) != '-' else None,
                     'on_time': True if m.group(4) == 'true' else (False if m.group(4) == 'false' else None),
-                    'late_days': int(m.group(5)) if m.group(5) not in ('-', '') else None,
+                    'late_days': safe_int(m.group(5)) if m.group(5) not in ('-', '') else None,
                 }
                 condition = (m.group(6) or '').strip()
                 if condition:
