@@ -478,6 +478,41 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     font-family: var(--font-body);
 }
 
+/* Date ruler — axis tick labels between header and rows */
+.date-ruler {
+    min-height: 16px;
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+}
+
+.date-ruler-spacer {
+    width: min(260px, 38%);
+    flex-shrink: 0;
+}
+
+.date-ruler-track {
+    flex: 1;
+    position: relative;
+}
+
+.date-ruler-label {
+    position: absolute;
+    font-size: 7px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent);
+    font-family: var(--font-display);
+    pointer-events: none;
+    white-space: nowrap;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transform: translateX(-50%);
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
 /* ===========================================
    TOOLTIP
    =========================================== */
@@ -887,6 +922,7 @@ function renderSlides() {
         months.forEach(function(m) { html += '<span>' + m + '</span>'; });
         html += '</div>';
         html += '</div>';
+        html += '<div class="date-ruler" id="date-ruler-' + cat.id + '"><div class="date-ruler-spacer"></div><div class="date-ruler-track"></div></div>';
         html += '<div class="gantt-rows">';
         projects.forEach(function(proj) {
             var msJson = JSON.stringify(proj.milestones || [])
@@ -1306,10 +1342,76 @@ function InlineEditor() {
 }
 
 /* ===========================================
+   DATE RULER RENDERING
+   =========================================== */
+function renderDateRulers() {
+    var rowHeight = 12;
+    var MIN_GAP = 1.6;
+
+    MILESTONE_DATA.forEach(function(cat) {
+        var dateEntries = [];
+        var seen = {};
+
+        (cat.projects || []).forEach(function(proj) {
+            (proj.milestones || []).forEach(function(ms) {
+                if (!isValidMilestoneDate(ms.date) || seen[ms.date]) return;
+                seen[ms.date] = true;
+                var pct = dateToPercent(ms.date);
+                if (pct === null) return;
+                dateEntries.push({
+                    date: ms.date,
+                    day: parseMilestoneDate(ms.date).getDate(),
+                    pct: pct
+                });
+            });
+        });
+
+        dateEntries.sort(function(a, b) { return a.pct - b.pct; });
+
+        var rows = [];
+        dateEntries.forEach(function(entry) {
+            var placed = false;
+            for (var r = 0; r < rows.length; r++) {
+                var last = rows[r][rows[r].length - 1];
+                if (entry.pct - last.pct >= MIN_GAP) {
+                    rows[r].push(entry);
+                    entry._row = r;
+                    placed = true;
+                    break;
+                }
+            }
+            if (!placed) {
+                rows.push([entry]);
+                entry._row = rows.length - 1;
+            }
+        });
+
+        var rulerHeight = 6 + rows.length * rowHeight;
+
+        var ruler = document.getElementById('date-ruler-' + cat.id);
+        if (!ruler) return;
+        var track = ruler.querySelector('.date-ruler-track');
+        if (!track) return;
+
+        ruler.style.height = rulerHeight + 'px';
+
+        dateEntries.forEach(function(entry) {
+            var label = document.createElement('span');
+            label.className = 'date-ruler-label';
+            label.textContent = entry.day;
+            label.style.left = entry.pct + '%';
+            label.style.top = (3 + entry._row * rowHeight) + 'px';
+            track.appendChild(label);
+        });
+    });
+}
+
+/* ===========================================
    INIT
    =========================================== */
 renderLegend();
 renderSlides();
+renderDateRulers();
 new SlidePresentation().init();
 new InlineEditor().init();
 </script>
