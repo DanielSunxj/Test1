@@ -918,7 +918,8 @@ function renderAllMarkers() {
 
         var maxRows = 1;
         Object.keys(dateSlots).forEach(function(k) { if (dateSlots[k] > maxRows) maxRows = dateSlots[k]; });
-        var neededHeight = (6 + maxRows * 20);
+        var hasTracking = validMarkers.some(function(m) { return m.tracking; });
+        var neededHeight = (6 + maxRows * 20 + (hasTracking ? 6 : 0));
         tl.style.minHeight = neededHeight + 'px';
         tl.parentElement.style.minHeight = neededHeight + 'px';
 
