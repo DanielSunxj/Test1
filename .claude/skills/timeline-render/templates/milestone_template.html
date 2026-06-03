@@ -385,24 +385,26 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     z-index: 2;
 }
 
-/* Tracking badge overlay at top-right of marker */
-.tracking-label {
+/* Tracking badge pinned to marker's top-right corner (child of marker) */
+.tracking-badge {
     position: absolute;
+    top: -6px;
+    right: -8px;
     font-size: 7px;
     font-weight: 700;
     white-space: nowrap;
     pointer-events: none;
-    z-index: 15;
+    z-index: 1;
     font-family: var(--font-body);
     line-height: 1;
     padding: 1px 3px;
     border-radius: 3px;
 }
-.tracking-label.on-time {
+.tracking-badge.on-time {
     background: #2E7D32;
     color: #fff;
 }
-.tracking-label.delayed {
+.tracking-badge.delayed {
     background: var(--accent-pink);
     color: #fff;
 }
@@ -965,12 +967,10 @@ function renderAllMarkers() {
                     marker.addEventListener('mouseleave', hideTooltip);
                     tl.appendChild(marker);
 
-                    var label = document.createElement('div');
-                    label.className = 'tracking-label delayed';
-                    label.textContent = '!';
-                    label.style.left = (currentPct + 0.8) + '%';
-                    label.style.top = (-2 + m._row * 20) + 'px';
-                    tl.appendChild(label);
+                    var trackingBadge = document.createElement('span');
+                    trackingBadge.className = 'tracking-badge delayed';
+                    trackingBadge.textContent = '!';
+                    marker.appendChild(trackingBadge);
 
                 // Completion badge overlay
                 if (m.completion && m.completion.status === 'completed') {
@@ -1002,12 +1002,10 @@ function renderAllMarkers() {
                     marker.addEventListener('mouseleave', hideTooltip);
                     tl.appendChild(marker);
 
-                    var label = document.createElement('div');
-                    label.className = 'tracking-label on-time';
-                    label.textContent = '✓';
-                    label.style.left = (pct + 0.8) + '%';
-                    label.style.top = (-2 + m._row * 20) + 'px';
-                    tl.appendChild(label);
+                    var trackingBadge = document.createElement('span');
+                    trackingBadge.className = 'tracking-badge on-time';
+                    trackingBadge.textContent = '✓';
+                    marker.appendChild(trackingBadge);
 
                 // Completion badge overlay
                 if (m.completion && m.completion.status === 'completed') {
