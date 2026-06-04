@@ -84,6 +84,16 @@ def parse_markdown(filepath):
 
         if stripped.startswith('#### Status'):
             current_section = 'status'
+            # Initialize status for current project
+            if current_category and current_category['projects']:
+                current_category['projects'][-1].setdefault('status', '')
+            continue
+
+        # Parse status line: - status: Green/Yellow/Red
+        if current_section == 'status' and current_category and current_category['projects']:
+            m = re.match(r'^-\s*status\s*:\s*(.+)$', stripped, re.IGNORECASE)
+            if m:
+                current_category['projects'][-1]['status'] = m.group(1).strip()
             continue
 
         if stripped.startswith('#### Tracking'):
@@ -221,6 +231,7 @@ def build_milestone_data_js(categories):
             js_projects.append({
                 'name': proj['name'],
                 'assignee': proj['assignee'],
+                'status': proj.get('status', ''),
                 'milestones': js_milestones
             })
 

@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UKM Milestone Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES — Business Theme
+   =========================================== */
+:root {
+    --bg-page: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-header: #1e293b;
+    --bg-row-hover: #f8fafc;
+    --bg-today-line: #ef4444;
+
+    --border-card: #e2e8f0;
+    --border-light: #f1f5f9;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --text-header: #f8fafc;
+
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    --body-size: clamp(0.7rem, 0.9vw, 0.85rem);
+    --small-size: clamp(0.55rem, 0.75vw, 0.7rem);
+    --title-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    --row-height: 32px;
+
+    --card-radius: 8px;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --duration: 0.2s;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+    height: 100%;
+    background: var(--bg-page);
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    font-size: var(--body-size);
+    line-height: 1.5;
+}
+
+/* ===========================================
+   PAGE HEADER
+   =========================================== */
+.page-header {
+    background: var(--bg-header);
+    color: var(--text-header);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.page-header h1 {
+    font-size: var(--title-size);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.page-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: var(--small-size);
+    color: var(--text-muted);
+}
+
+.page-header-right .stat {
+    color: var(--text-header);
+    font-weight: 600;
+}
+
+.btn-save {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.35rem 0.9rem;
+    font-size: var(--small-size);
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: background var(--duration) var(--ease);
+}
+
+.btn-save:hover { background: #1d4ed8; }
+.btn-clear {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 0.35rem 0.7rem;
+    font-size: var(--small-size);
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: all var(--duration) var(--ease);
+}
+.btn-clear:hover { color: #fca5a5; border-color: #fca5a5; background: rgba(252,165,165,0.1); }
+
+/* ===========================================
+   MAIN CONTENT
+   =========================================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+}
+
+/* ===========================================
+   CATEGORY SECTION
+   =========================================== */
+.category-section {
+    margin-bottom: 2rem;
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--card-radius) var(--card-radius) 0 0;
+    font-weight: 600;
+    font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+    letter-spacing: 0.02em;
+}
+
+/* Category colors */
+.cat-ssot .category-header { background: #eef2ff; color: #4338ca; border-left: 4px solid #6366f1; }
+.cat-ontology .category-header { background: #ecfdf5; color: #047857; border-left: 4px solid #10b981; }
+.cat-ka .category-header { background: #fefce8; color: #a16207; border-left: 4px solid #eab308; }
+.cat-eval .category-header { background: #fef2f2; color: #b91c1c; border-left: 4px solid #ef4444; }
+.cat-default .category-header { background: #f8fafc; color: var(--text-secondary); border-left: 4px solid var(--border-card); }
+
+.category-header .count {
+    margin-left: auto;
+    font-weight: 500;
+    font-size: var(--small-size);
+    opacity: 0.7;
+}
+
+/* ===========================================
+   GANTT CARD
+   =========================================== */
+.gantt-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-top: none;
+    border-radius: 0 0 var(--card-radius) var(--card-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+/* Timeline month header */
+.timeline-months {
+    display: flex;
+    border-bottom: 1px solid var(--border-light);
+    padding: 0;
+    position: sticky;
+    top: 56px;
+    z-index: 50;
+    background: var(--bg-card);
+}
+
+.timeline-months .project-col {
+    width: min(280px, 32%);
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    font-size: var(--small-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-right: 1px solid var(--border-light);
+}
+
+.timeline-months .months-row {
+    flex: 1;
+    display: flex;
+}
+
+.timeline-months .months-row span {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 0;
+    font-size: var(--small-size);
+    font-weight: 500;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border-light);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.timeline-months .status-col {
+    width: 130px;
+    flex-shrink: 0;
+    padding: 0.5rem 0.6rem;
+    font-size: var(--small-size);
+    font-weight: 700;
+    color: #1e40af;
+    background: #f0f5ff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    border-right: 1px solid var(--border-light);
+}
+
+.timeline-months .owner-col {
+    width: 80px;
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--small-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* ===========================================
+   PROJECT ROWS
+   =========================================== */
+.gantt-rows {
+    position: relative;
+}
+
+.project-row {
+    display: flex;
+    align-items: center;
+    min-height: var(--row-height);
+    border-bottom: 1px solid var(--border-light);
+    transition: background var(--duration) var(--ease);
+    position: relative;
+}
+
+.project-row:last-child {
+    border-bottom: none;
+}
+
+.project-row:hover {
+    background: var(--bg-row-hover);
+}
+
+.project-name {
+    width: min(280px, 32%);
+    flex-shrink: 0;
+    padding: 0.35rem 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: var(--body-size);
+    border-right: 1px solid var(--border-light);
+    min-height: var(--row-height);
+    display: flex;
+    align-items: center;
+}
+
+.project-timeline {
+    flex: 1;
+    position: relative;
+    height: var(--row-height);
+    min-height: 28px;
+}
+
+.project-status {
+    width: 130px;
+    flex-shrink: 0;
+    padding: 0.2rem 0.6rem;
+    text-align: left;
+    font-size: var(--body-size);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-right: 1px solid var(--border-light);
+    white-space: nowrap;
+    cursor: text;
+    transition: background var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+    min-height: var(--row-height);
+    outline: none;
+    border-radius: 2px;
+    background: #f0f5ff;
+    border-left: 3px solid #93c5fd;
+    color: #1e40af;
+}
+
+.project-status:focus {
+    background: #dbeafe;
+    box-shadow: inset 0 0 0 2px #60a5fa;
+    color: #1e3a8a;
+}
+
+.project-status:hover {
+    background: #dbeafe;
+}
+
+.project-status:empty::before {
+    content: 'Click to input status';
+    color: #64748b;
+    font-weight: 400;
+    opacity: 0.5;
+    font-style: italic;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.status-Green { color: #059669; }
+.status-Green .status-dot { background: #059669; }
+.status-Yellow { color: #d97706; }
+.status-Yellow .status-dot { background: #d97706; }
+.status-Red { color: #dc2626; }
+.status-Red .status-dot { background: #dc2626; }
+.status-Grey { color: #94a3b8; }
+.status-Grey .status-dot { background: #94a3b8; }
+.status-default { color: var(--text-muted); }
+.status-default .status-dot { background: var(--text-muted); }
+
+.project-owner {
+    width: 80px;
+    flex-shrink: 0;
+    padding: 0.35rem 0.5rem;
+    text-align: center;
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===========================================
+   MILESTONE MARKERS
+   =========================================== */
+.milestone-marker {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+    z-index: 10;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px white, 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.milestone-marker:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    z-index: 20;
+    box-shadow: 0 0 0 3px white, 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Milestone type colors */
+.ms-type-Req { background: #6366f1; }
+.ms-type-Design { background: #8b5cf6; }
+.ms-type-Spec { background: #a855f7; }
+.ms-type-Finish { background: #ec4899; }
+.ms-type-SIT { background: #f59e0b; }
+.ms-type-UAT { background: #10b981; }
+.ms-type-Go-live { background: #059669; }
+.ms-type-live { background: #059669; }
+.ms-type-default { background: #94a3b8; }
+
+/* Milestone connector line */
+.ms-connector {
+    position: absolute;
+    top: 50%;
+    height: 2px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ms-connector.active {
+    background: #cbd5e1;
+}
+
+/* ===========================================
+   TODAY LINE
+   =========================================== */
+.today-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--bg-today-line);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.today-dot {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    background: var(--bg-today-line);
+    border-radius: 50%;
+    z-index: 6;
+}
+
+.today-label {
+    position: absolute;
+    top: -20px;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--bg-today-line);
+    white-space: nowrap;
+    z-index: 6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ===========================================
+   TOOLTIP
+   =========================================== */
+.tooltip {
+    position: fixed;
+    display: none;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    max-width: 260px;
+    font-family: var(--font-family);
+}
+
+.tooltip .tt-type {
+    font-weight: 600;
+    color: #60a5fa;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tooltip .tt-date {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+.tooltip .tt-title {
+    color: #e2e8f0;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+/* ===========================================
+   LEGEND
+   =========================================== */
+.legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+.legend-title {
+    font-size: var(--small-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--small-size);
+    color: var(--text-secondary);
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+@media (max-width: 768px) {
+    .main-content { padding: 1rem; }
+    .project-name { width: min(160px, 40%); }
+    .timeline-months .project-col { width: min(160px, 40%); }
+    .project-owner { width: 60px; }
+    .project-status { width: 90px; font-size: 10px; }
+    .timeline-months .owner-col { width: 60px; }
+    .timeline-months .status-col { width: 90px; }
+    .timeline-months .owner-col { width: 60px; }
+    .page-header { padding: 0.75rem 1rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .btn-save, .btn-clear { font-size: 10px; padding: 0.2rem 0.5rem; }
+}
+
+@media print {
+    .page-header { position: static; }
+    .timeline-months { position: static; }
+    .milestone-marker:hover { transform: translate(-50%, -50%); }
+}
+
+/* ===========================================
+   SUMMARY STATS ROW
+   =========================================== */
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--card-radius);
+    padding: 1rem;
+    box-shadow: var(--card-shadow);
+}
+
+.stat-card .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.stat-card .stat-label {
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="page-header">
+    <h1>UKM Milestone Tracker</h1>
+    <div class="page-header-right">
+        <span>Updated <span id="updateDate"></span></span>
+        <span><span class="stat" id="totalProjects">0</span> Projects</span>
+        <button class="btn-clear" onclick="clearAllStatus()">✕ Clear</button>
+        <button class="btn-save" onclick="exportHTML()">💾 Save</button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Summary Stats -->
+    <div class="summary-stats" id="statsContainer"></div>
+
+    <!-- Legend -->
+    <div class="legend-bar" id="legendBar"></div>
+
+    <!-- Category Sections -->
+    <div id="categoryContainer"></div>
+
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+/* ===========================================
+   DATA
+   =========================================== */
+var MILESTONE_DATA = [
+    {
+        "id": "ssot",
+        "name": "SSOT",
+        "className": "cat-ssot",
+        "projects": [
+            {
+                "name": "modular PD support downstream",
+                "assignee": "Jinrui",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT with Super Agent"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live with KA"
+                    }
+                ]
+            },
+            {
+                "name": "90% of MBG Onboarding",
+                "assignee": "Theo+Jiayuan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-07-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ukm chatbot",
+                "assignee": "Jiayuan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-07-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "KMP Migration: Feature & Knowledge",
+                "assignee": "David",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "KMP Migration - Ops Feature",
+                "assignee": "Alex",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ISG Onboarding",
+                "assignee": "Cary",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-08-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ISG Knowledge Governence",
+                "assignee": "Cary",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-08-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "ESS sunset",
+                "assignee": "Alex,GL",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-07-15",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "AI Editor",
+                "assignee": "Jiayuan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-09-30",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-10-30",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2027-03-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ontology",
+        "name": "Ontology",
+        "className": "cat-ontology",
+        "projects": [
+            {
+                "name": "PC First Ontology",
+                "assignee": "Alex",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology Platform",
+                "assignee": "Jiayuan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "knowledge-agent",
+        "name": "Knowledge Agent",
+        "className": "cat-ka",
+        "projects": [
+            {
+                "name": "Lite Knowledge Agent Support superagent",
+                "assignee": "GL",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Quality: hotips;PD",
+                "assignee": "Jinrui",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Quality: How to",
+                "assignee": "Huanan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "HCS Upgrade by Q",
+                "assignee": "Summer",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2026-09-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2026-12-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    },
+                    {
+                        "date": "2027-03-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Intent Taxonomy Build up",
+                "assignee": "Guanglun & Haodong",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support Super Agent",
+                "assignee": "GL",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support PD Guide",
+                "assignee": "Summer",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support Resolve App",
+                "assignee": "Boyuan",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "TBD",
+                        "icon": "🏆",
+                        "type": "MVP Finish",
+                        "title": "Ontology离线验证"
+                    },
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support LUPE",
+                "assignee": "Guanming/Linna",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-07-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-08-14",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Ontology based KA Support MBG Repair Bot",
+                "assignee": "Zhuyi",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-07-01",
+                        "icon": "🔑",
+                        "type": "Req. lock",
+                        "title": "Req. lock"
+                    },
+                    {
+                        "date": "2026-07-15",
+                        "icon": "✍️",
+                        "type": "Req. Spec Sign off",
+                        "title": "Req. Spec Sign off"
+                    },
+                    {
+                        "date": "2026-08-14",
+                        "icon": "🎯",
+                        "type": "MVP Design",
+                        "title": "MVP"
+                    },
+                    {
+                        "date": "2027-01-15",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "e2e-knowledge-eval",
+        "name": "E2E Knowledge Eval",
+        "className": "cat-eval",
+        "projects": [
+            {
+                "name": "KMAE Dashboard",
+                "assignee": "Team",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "Knowledge Eva",
+                "assignee": "Guanming+linna",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-09-01",
+                        "icon": "🧪",
+                        "type": "SIT",
+                        "title": "SIT"
+                    },
+                    {
+                        "date": "2026-09-16",
+                        "icon": "✅",
+                        "type": "UAT",
+                        "title": "UAT"
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "1st draft version go live"
+                    },
+                    {
+                        "date": "2026-10-12",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            },
+            {
+                "name": "KMAE Datalake",
+                "assignee": "Mingliang",
+                "status": "Green",
+                "milestones": [
+                    {
+                        "date": "2026-06-30",
+                        "icon": "🚀",
+                        "type": "Go live",
+                        "title": "Go live"
+                    }
+                ]
+            }
+        ]
+    }
+];
+
+/* ===========================================
+   DATE UTILITIES
+   =========================================== */
+function parseDate(dateStr) {
+    if (!dateStr) return null;
+    var v = String(dateStr).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    var p = v.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (d.getFullYear() !== +p[0] || d.getMonth() !== +p[1] - 1 || d.getDate() !== +p[2]) return null;
+    return d;
+}
+
+function validDate(dateStr) { return parseDate(dateStr) !== null; }
+
+function fmtYearMonth(date) {
+    return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+}
+
+function fmtDisplay(date) {
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear();
+}
+
+function collectAllMilestones(categories) {
+    var ms = [];
+    categories.forEach(function(cat) {
+        (cat.projects || []).forEach(function(proj) {
+            (proj.milestones || []).forEach(function(m) {
+                if (!validDate(m.date)) return;
+                ms.push({ date: m.date, dateObj: parseDate(m.date), icon: m.icon, type: m.type, title: m.title, projectName: proj.name, assignee: proj.assignee, categoryId: cat.id });
+            });
+        });
+    });
+    ms.sort(function(a, b) { return a.dateObj - b.dateObj; });
+    return ms;
+}
+
+function computeRange(ms) {
+    if (!ms.length) {
+        var t = new Date();
+        return { start: new Date(t.getFullYear(), t.getMonth() - 1, 1), end: new Date(t.getFullYear(), t.getMonth() + 3, 0) };
+    }
+    return { start: new Date(ms[0].dateObj.getFullYear(), ms[0].dateObj.getMonth() - 1, 1), end: new Date(ms[ms.length - 1].dateObj.getFullYear(), ms[ms.length - 1].dateObj.getMonth() + 2, 0) };
+}
+
+function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function slugify(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/* ===========================================
+   GLOBALS
+   =========================================== */
+var ALL_MS = collectAllMilestones(MILESTONE_DATA);
+var RANGE = computeRange(ALL_MS);
+var START = RANGE.start;
+var END = RANGE.end;
+var TOTAL_DAYS = (END - START) / (1000 * 60 * 60 * 24);
+
+function pct(dateStr) {
+    var d = parseDate(dateStr);
+    if (!d) return null;
+    return ((d - START) / (1000 * 60 * 60 * 24)) / TOTAL_DAYS * 100;
+}
+
+function buildMonths() {
+    var months = [];
+    var cur = new Date(START.getFullYear(), START.getMonth(), 1);
+    var end = new Date(END.getFullYear(), END.getMonth(), 1);
+    while (cur <= end) {
+        months.push(fmtYearMonth(cur));
+        cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+    }
+    return months;
+}
+
+/* ===========================================
+   MILESTONE TYPE HELPERS
+   =========================================== */
+function typeClass(type) {
+    var t = String(type).replace(/[\s.-]/g, '-');
+    if (t.indexOf('Req') >= 0) return 'ms-type-Req';
+    if (t.indexOf('Design') >= 0 || t.indexOf('MVP') >= 0) return 'ms-type-Design';
+    if (t.indexOf('Spec') >= 0 || t.indexOf('Sign') >= 0) return 'ms-type-Spec';
+    if (t.indexOf('Finish') >= 0 || t.indexOf('lock') >= 0) return 'ms-type-Finish';
+    if (t === 'SIT') return 'ms-type-SIT';
+    if (t === 'UAT') return 'ms-type-UAT';
+    if (t.indexOf('Go-live') >= 0 || t.indexOf('live') >= 0 || t === 'Go live') return 'ms-type-Go-live';
+    return 'ms-type-default';
+}
+
+function milestoneColor(type) {
+    var colors = {
+        'ms-type-Req': '#6366f1',
+        'ms-type-Design': '#8b5cf6',
+        'ms-type-Spec': '#a855f7',
+        'ms-type-Finish': '#ec4899',
+        'ms-type-SIT': '#f59e0b',
+        'ms-type-UAT': '#10b981',
+        'ms-type-Go-live': '#059669',
+        'ms-type-default': '#94a3b8'
+    };
+    return colors[typeClass(type)] || '#94a3b8';
+}
+
+/* ===========================================
+   STATS HELPERS
+   =========================================== */
+function countUpcomingGoLive(ms) {
+    var today = new Date();
+    var count = 0;
+    ms.forEach(function(m) {
+        if (m.dateObj >= today && m.type.toLowerCase().indexOf('go live') >= 0) count++;
+    });
+    return count;
+}
+
+/* ===========================================
+   TOOLTIP
+   =========================================== */
+var tooltipEl = document.getElementById('tooltip');
+
+function showTooltip(e, m) {
+    tooltipEl.innerHTML = '<div class="tt-type">' + escapeHtml(m.type) + '</div>' +
+        '<div class="tt-date">' + escapeHtml(m.date) + '</div>' +
+        '<div class="tt-title">' + escapeHtml(m.title || '') + '</div>';
+    tooltipEl.style.display = 'block';
+    var rect = e.target.getBoundingClientRect();
+    var left = rect.left;
+    var top = rect.bottom + 6;
+    if (left + 260 > window.innerWidth - 12) left = rect.right - 260;
+    if (top + 80 > window.innerHeight - 12) top = rect.top - 90;
+    if (left < 12) left = 12;
+    tooltipEl.style.left = left + 'px';
+    tooltipEl.style.top = top + 'px';
+}
+
+function hideTooltip() { tooltipEl.style.display = 'none'; }
+
+/* ===========================================
+   RENDER
+   =========================================== */
+function render() {
+    var container = document.getElementById('categoryContainer');
+    var months = buildMonths();
+
+    // --- Stats ---
+    var totalProjects = 0;
+    MILESTONE_DATA.forEach(function(cat) { totalProjects += (cat.projects || []).length; });
+    var upcoming = countUpcomingGoLive(ALL_MS);
+
+    var statsHtml = '';
+    var statsData = [
+        { value: totalProjects, label: 'Total Projects' },
+        { value: ALL_MS.length, label: 'Total Milestones' },
+        { value: upcoming, label: 'Upcoming Go Lives' },
+        { value: MILESTONE_DATA.length, label: 'Categories' }
+    ];
+    statsData.forEach(function(s) {
+        statsHtml += '<div class="stat-card"><div class="stat-value">' + s.value + '</div><div class="stat-label">' + s.label + '</div></div>';
+    });
+    document.getElementById('statsContainer').innerHTML = statsHtml;
+    document.getElementById('totalProjects').textContent = totalProjects;
+
+    // --- Legend ---
+    var legendItems = [
+        { label: 'Req. Lock', color: '#6366f1' },
+        { label: 'Req. Spec', color: '#a855f7' },
+        { label: 'MVP Design', color: '#8b5cf6' },
+        { label: 'MVP Finish', color: '#ec4899' },
+        { label: 'SIT', color: '#f59e0b' },
+        { label: 'UAT', color: '#10b981' },
+        { label: 'Go Live', color: '#059669' }
+    ];
+    document.getElementById('legendBar').innerHTML =
+        '<span class="legend-title">Legend</span>' +
+        '<div class="legend-items">' +
+        legendItems.map(function(i) {
+            return '<span class="legend-item"><span class="legend-dot" style="background:' + i.color + '"></span>' + i.label + '</span>';
+        }).join('') +
+        '</div>';
+
+    // --- Category Sections ---
+    var html = '';
+    MILESTONE_DATA.forEach(function(cat) {
+        var projects = cat.projects || [];
+        if (!projects.length) return;
+
+        var cssClass = cat.className || 'cat-default';
+
+        html += '<div class="category-section ' + cssClass + '">';
+        html += '<div class="category-header">' + escapeHtml(cat.name) + '<span class="count">' + projects.length + ' projects</span></div>';
+        html += '<div class="gantt-card">';
+
+        // Month header
+        html += '<div class="timeline-months">';
+        html += '<div class="project-col">Project</div>';
+        html += '<div class="status-col">Status</div>';
+        html += '<div class="months-row">';
+        months.forEach(function(m) { html += '<span>' + m + '</span>'; });
+        html += '</div>';
+        html += '<div class="owner-col">Owner</div>';
+        html += '</div>';
+
+        // Rows
+        html += '<div class="gantt-rows" id="rows-' + cat.id + '">';
+        projects.forEach(function(proj) {
+            var msJson = JSON.stringify(proj.milestones || []).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
+            var st = (proj.status || '').toLowerCase();
+            var statusClass = 'status-default';
+            if (st === 'green') statusClass = 'status-Green';
+            else if (st === 'yellow') statusClass = 'status-Yellow';
+            else if (st === 'red') statusClass = 'status-Red';
+            else if (st === 'grey' || st === 'gray') statusClass = 'status-Grey';
+            var rowKey = cat.id + '-' + slugify(proj.name);
+            var savedStatus = localStorage.getItem('status-' + rowKey) || '';
+            html += '<div class="project-row">';
+            html += '<div class="project-name" title="' + escapeHtml(proj.name) + '">' + escapeHtml(proj.name) + '</div>';
+            html += '<div class="project-status ' + statusClass + '" contenteditable="true" data-key="' + rowKey + '" data-original="' + escapeHtml(proj.status || '') + '">' + escapeHtml(savedStatus) + '</div>';
+            html += '<div class="project-timeline" data-milestones=\'' + msJson + '\' data-proj-name=\'' + escapeHtml(proj.name) + '\'></div>';
+            html += '<div class="project-owner">' + escapeHtml(proj.assignee || '—') + '</div>';
+            html += '</div>';
+        });
+        html += '</div>'; // gantt-rows
+
+        html += '</div>'; // gantt-card
+        html += '</div>'; // category-section
+    });
+
+    container.innerHTML = html;
+
+    // Render markers & today line
+    renderMarkers();
+    renderTodayLine();
+}
+
+function renderMarkers() {
+    document.querySelectorAll('.project-timeline').forEach(function(tl) {
+        var raw = tl.getAttribute('data-milestones');
+        if (!raw) return;
+        var milestones;
+        try { milestones = JSON.parse(raw); } catch(e) { return; }
+        var projectName = tl.getAttribute('data-proj-name') || '';
+
+        var valid = milestones.filter(function(m) { return validDate(m.date); });
+        if (!valid.length) return;
+
+        // Sort by date
+        valid.sort(function(a, b) { return parseDate(a.date) - parseDate(b.date); });
+
+        var dateSlots = {};
+        valid.forEach(function(m) {
+            if (!dateSlots[m.date]) dateSlots[m.date] = 0;
+            m._row = dateSlots[m.date];
+            dateSlots[m.date]++;
+        });
+
+        // Render markers
+        valid.forEach(function(m) {
+            var p = pct(m.date);
+            if (p === null || p === undefined) return;
+
+            var marker = document.createElement('div');
+            marker.className = 'milestone-marker ' + typeClass(m.type);
+            marker.style.left = p + '%';
+            marker.style.background = milestoneColor(m.type);
+
+            marker.addEventListener('mouseenter', function(e) {
+                showTooltip(e, m);
+            });
+            marker.addEventListener('mouseleave', hideTooltip);
+
+            tl.appendChild(marker);
+        });
+
+        // Draw connector lines for milestones that are close (< 30% apart)
+        for (var i = 0; i < valid.length - 1; i++) {
+            var p1 = pct(valid[i].date);
+            var p2 = pct(valid[i + 1].date);
+            if (p1 === null || p2 === null) continue;
+            if (p2 - p1 > 30) continue;
+
+            var conn = document.createElement('div');
+            conn.className = 'ms-connector active';
+            conn.style.left = p1 + '%';
+            conn.style.width = (p2 - p1) + '%';
+            conn.style.background = '#e2e8f0';
+            tl.appendChild(conn);
+        }
+    });
+}
+
+function renderTodayLine() {
+    var today = new Date();
+    var days = (today - START) / (1000 * 60 * 60 * 24);
+    var position = days / TOTAL_DAYS;
+    if (position < 0 || position > 1) return;
+
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var dd = String(today.getDate()).padStart(2, '0');
+
+    // Calculate today-line position using pixel offsets from the months-row,
+    // so it aligns with milestone markers inside .project-timeline
+    document.querySelectorAll('.gantt-card').forEach(function(card) {
+        var monthsRow = card.querySelector('.months-row');
+        var ganttRows = card.querySelector('.gantt-rows');
+        if (!monthsRow || !ganttRows) return;
+
+        var cardRect = card.getBoundingClientRect();
+        var monthsRect = monthsRow.getBoundingClientRect();
+        var offsetLeft = monthsRect.left - cardRect.left;
+        var timelineWidth = monthsRect.width;
+
+        var lineX = offsetLeft + position * timelineWidth;
+
+        var line = document.createElement('div');
+        line.className = 'today-line';
+        line.style.left = lineX + 'px';
+
+        var dot = document.createElement('div');
+        dot.className = 'today-dot';
+        line.appendChild(dot);
+
+        var label = document.createElement('div');
+        label.className = 'today-label';
+        label.textContent = 'Today ' + yyyy + '-' + mm + '-' + dd;
+        line.appendChild(label);
+
+        ganttRows.appendChild(line);
+    });
+}
+
+/* ===========================================
+   EXPORT / SAVE
+   =========================================== */
+function clearAllStatus() {
+    if (!confirm('Clear all status entries?')) return;
+    document.querySelectorAll('.project-status[contenteditable]').forEach(function(el) {
+        el.textContent = '';
+        var key = el.getAttribute('data-key');
+        if (key) localStorage.removeItem('status-' + key);
+    });
+}
+
+function exportHTML() {
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ukm-milestones.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+}
+
+/* ===========================================
+   INIT
+   =========================================== */
+document.getElementById('updateDate').textContent = fmtDisplay(new Date());
+render();
+setupStatusAutoSave();
+
+// Keyboard shortcut: Ctrl+S to save
+document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        exportHTML();
+    }
+});
+
+function setupStatusAutoSave() {
+    document.querySelectorAll('.project-status[contenteditable]').forEach(function(el) {
+        el.addEventListener('input', function() {
+            var key = el.getAttribute('data-key');
+            if (key) {
+                localStorage.setItem('status-' + key, el.textContent.trim());
+            }
+        });
+    });
+}
+</script>
+</body>
+</html>
